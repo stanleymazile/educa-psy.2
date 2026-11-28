@@ -43,6 +43,22 @@ function initFormulaireContact() {
         date: Timestamp.now(),
         lu: false
       });
+
+      // Copie courriel vers l'équipe Educa-Psy (FormSubmit) : facultative,
+      // elle ne bloque jamais l'enregistrement du message ci-dessus.
+      fetch("https://formsubmit.co/ajax/educapsyhaiti@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: `Nouveau message Educa-Psy — ${sujet || "Sans sujet"} (${nom})`,
+          _replyto: email,
+          _template: "table",
+          Nom: nom,
+          "E-mail": email,
+          Sujet: sujet,
+          Message: message
+        })
+      }).catch(() => {});
       form.reset();
       messageZone.innerHTML = `<div class="formulaire-message succes">${t("contact_succes")}</div>`;
     } catch (err) {

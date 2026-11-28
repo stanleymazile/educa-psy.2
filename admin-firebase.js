@@ -5,7 +5,7 @@
 import { db, auth, storage, ADMIN_EMAILS } from "./firebase-config.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
 import {
-  collection, getDocs, doc, setDoc, addDoc, deleteDoc, query, orderBy, Timestamp
+  collection, getDocs, doc, setDoc, addDoc, deleteDoc, query, orderBy, Timestamp, updateDoc
 } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
 import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-storage.js";
 
@@ -101,6 +101,7 @@ function initAccesAdmin() {
       rafraichirListeEmplois();
       rafraichirMessages();
       rafraichirNewsletter();
+      rafraichirTableauDeBord();
     } else {
       if (contenu) contenu.style.display = "none";
       if (refuse) refuse.style.display = "block";
@@ -511,7 +512,7 @@ async function enregistrerEmploi(e) {
 }
 
 /* ============================================================
-   MESSAGES & NEWSLETTER (Lecture Seule)
+   MESSAGES & NEWSLETTER
    ============================================================ */
 
 async function rafraichirMessages() {
@@ -519,18 +520,62 @@ async function rafraichirMessages() {
   if (!zone) return;
   try {
     const snap = await getDocs(query(collection(db, "messages"), orderBy("date", "desc")));
-    const messages = snap.docs.map(d => d.data());
-    zone.innerHTML = messages.map(m => `
+    const messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    zone.innerHTML = messages.map(m => {
+      const badge = m.repondu
+        ? `<span class="msg-badge repondu">Répondu${m.dateReponse ? " le " + formaterDateAffichage(m.dateReponse) : ""}</span>`
+        : (m.lu ? `<span class="msg-badge lu">Lu</span>` : `<span class="msg-badge attente">En attente</span>`);
+      const boutons = [];
+      if (!m.repondu) boutons.push(`<button type="button" class="util-btn" data-action="repondu" data-id="${m.id}">Marquer comme répondu</button>`);
+      if (!m.lu && !m.repondu) boutons.push(`<button type="button" class="util-btn" data-action="lu" data-id="${m.id}">Marquer comme lu</button>`);
+      return `
       <div class="admin-liste-item">
         <div>
-          <div class="admin-liste-item-titre">${echapperHTML(m.nom)} — ${echapperHTML(m.email)}</div>
+          <div class="admin-liste-item-titre">${echapperHTML(m.nom)} — ${echapperHTML(m.email)}${badge}</div>
           <div class="admin-liste-item-meta">${echapperHTML(m.sujet) || "(sans sujet)"} · ${formaterDateAffichage(m.date)}</div>
           <p style="font-family:var(--police-lecture); margin-top:4px;">${echapperHTML(m.message)}</p>
+          ${boutons.length ? `<div class="msg-actions">${boutons.join("")}</div>` : ""}
         </div>
-      </div>`).join("") || `<p class="empty-msg">Aucun message.</p>`;
+      </div>`;
+    }).join("") || `<p class="empty-msg">Aucun message.</p>`;
   } catch (err) {
     console.error("Erreur chargement messages :", err);
     zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${err.message}</p>`;
+  }
+}
+
+async function marquerMessage(id, action) {
+  try {
+    const maj = action === "repondu"
+      ? { repondu: true, lu: true, dateReponse: Timestamp.now() }
+      : { lu: true };
+    await updateDoc(doc(db, "messages", id), maj);
+    rafraichirMessages();
+    rafraichirTableauDeBord();
+  } catch (err) {
+    console.error("Erreur marquage message :", err);
+    alert("Impossible de mettre à jour ce message : " + err.message);
+  }
+}
+
+async function rafraichirTableauDeBord() {
+  if (!document.getElementById("tableau-de-bord")) return;
+  const definir = (id, valeur) => { const el = document.getElementById(id); if (el) el.textContent = valeur; };
+  try {
+    const [snapArticles, snapEmplois, snapMessages, snapNewsletter] = await Promise.all([
+      getDocs(collection(db, "articles")),
+      getDocs(collection(db, "emplois")),
+      getDocs(collection(db, "messages")),
+      getDocs(collection(db, "newsletter"))
+    ]);
+    const messages = snapMessages.docs.map(d => d.data());
+    definir("tdb-messages-total", messages.length);
+    definir("tdb-messages-attente", messages.filter(m => !m.repondu).length);
+    definir("tdb-articles", snapArticles.size);
+    definir("tdb-fiches", snapEmplois.size);
+    definir("tdb-abonnes", snapNewsletter.docs.map(d => d.data()).filter(a => a.actif !== false).length);
+  } catch (err) {
+    console.error("Erreur tableau de bord :", err);
   }
 }
 
@@ -568,5 +613,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const annulerEmploi = document.getElementById("annuler-emploi");
   if (annulerEmploi) annulerEmploi.addEventListener("click", reinitialiserFormEmploi);
+
+  const zoneMessages = document.getElementById("liste-messages");
+  if (zoneMessages) zoneMessages.addEventListener("click", (e) => {
+    const bouton = e.target.closest("button[data-action][data-id]");
+    if (bouton) marquerMessage(bouton.dataset.id, bouton.dataset.action);
+  });
 });
 
