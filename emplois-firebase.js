@@ -127,27 +127,6 @@ const FICHES_SAVOIR_INTEGREES = [
     datePublication: new Date("2026-11-25T11:00:00Z")
   },
   {
-    id: "baillement-contagieux",
-    titre: "Pourquoi bâillons-nous quand les autres bâillent ?",
-    titre_en: "Why Do We Yawn When Others Yawn?",
-    titre_ht: "Poukisa nou baye lè lòt moun ap baye ?",
-    titre_es: "¿Por qué bostezamos cuando otros bostezan?",
-    type: "Insolite",
-    organisation: "Stanley Mazile",
-    lieu: "Psychologie",
-    lieu_en: "Psychology",
-    lieu_ht: "Sikoloji",
-    lieu_es: "Psicología",
-    resume: "Il suffit parfois de voir un inconnu bâiller — ou simplement de lire ces quelques lignes — pour sentir sa propre mâchoire s'ouvrir. Ce réflexe banal cache un fascinant mécanisme social.",
-    resume_en: "Seeing someone yawn—or just reading about it—can trigger an immediate yawn. Behind this ordinary reflex lies an intriguing social brain mechanism.",
-    resume_ht: "Pafwa li sifi pou wè yon moun baye — oswa li yon fraz sou sa — pou machwè nou louvri tou. Dèyè reflèks sa a gen yon mekanis sosyal kaptivan.",
-    resume_es: "A veces basta con ver bostezar a alguien —o leer estas líneas— para sentir el impulso de bostezar. Detrás de este reflejo se esconde un mecanismo social fascinante.",
-    description: "Il suffit parfois de voir un inconnu bâiller — ou simplement de lire ces quelques lignes — pour sentir sa propre mâchoire s'ouvrir. Ce réflexe banal cache un fascinant mécanisme social.",
-    image: "/images/baillement-contagieux.webp",
-    url: "baillement-contagieux.html",
-    datePublication: new Date("2026-11-25T08:00:00Z")
-  },
-  {
     id: "dissonance-cognitive",
     titre: "La dissonance cognitive",
     titre_en: "Cognitive Dissonance",
