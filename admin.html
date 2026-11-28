@@ -253,6 +253,32 @@
               <div id="emploi-pdf-actuel"></div>
               <input type="file" id="emploi-pdf-fichier" accept="application/pdf,.pdf">
             </div>
+            <!-- ── Traductions ──────────────────────────────── -->
+            <details class="traductions-bloc">
+              <summary>🌐 Traductions (EN · HT · ES) — optionnel</summary>
+              <p class="aide" style="margin-bottom:1rem;">Si un champ est vide, la version française s'affiche par défaut.</p>
+
+              <div class="trad-groupe">
+                <h4>🇬🇧 English</h4>
+                <div class="champ"><label for="emploi-titre-en">Title</label><input type="text" id="emploi-titre-en" placeholder="English title"></div>
+                <div class="champ"><label for="emploi-lieu-en">Theme / Domain</label><input type="text" id="emploi-lieu-en" placeholder="English theme"></div>
+                <div class="champ"><label for="emploi-resume-en">Summary</label><textarea id="emploi-resume-en" rows="2" placeholder="English summary…"></textarea></div>
+              </div>
+
+              <div class="trad-groupe">
+                <h4>🇭🇹 Kreyòl ayisyen</h4>
+                <div class="champ"><label for="emploi-titre-ht">Tit</label><input type="text" id="emploi-titre-ht" placeholder="Tit an kreyòl"></div>
+                <div class="champ"><label for="emploi-lieu-ht">Tèm / Domèn</label><input type="text" id="emploi-lieu-ht" placeholder="Tèm an kreyòl"></div>
+                <div class="champ"><label for="emploi-resume-ht">Rezime</label><textarea id="emploi-resume-ht" rows="2" placeholder="Rezime an kreyòl…"></textarea></div>
+              </div>
+
+              <div class="trad-groupe">
+                <h4>🇪🇸 Español</h4>
+                <div class="champ"><label for="emploi-titre-es">Título</label><input type="text" id="emploi-titre-es" placeholder="Título en español"></div>
+                <div class="champ"><label for="emploi-lieu-es">Tema / Ámbito</label><input type="text" id="emploi-lieu-es" placeholder="Tema en español"></div>
+                <div class="champ"><label for="emploi-resume-es">Resumen</label><textarea id="emploi-resume-es" rows="2" placeholder="Resumen en español…"></textarea></div>
+              </div>
+            </details>
             <div class="admin-form-actions">
               <button type="submit" id="emploi-submit" class="btn btn-primary">Enregistrer</button>
               <button type="button" id="annuler-emploi" class="btn btn-outline">Annuler / Nouveau</button>

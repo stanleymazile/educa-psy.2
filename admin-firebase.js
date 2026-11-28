@@ -327,6 +327,15 @@ function reinitialiserFormEmploi() {
 
   const elPdfActuel = document.getElementById("emploi-pdf-actuel");
   if (elPdfActuel) elPdfActuel.innerHTML = "";
+
+  for (const lg of LANGUES) {
+    const elT = document.getElementById(`emploi-titre-${lg}`);
+    const elL = document.getElementById(`emploi-lieu-${lg}`);
+    const elR = document.getElementById(`emploi-resume-${lg}`);
+    if (elT) elT.value = "";
+    if (elL) elL.value = "";
+    if (elR) elR.value = "";
+  }
 }
 
 function remplirFormEmploi(o) {
@@ -359,6 +368,15 @@ function remplirFormEmploi(o) {
   if (elResume) elResume.value = o.resume || "";
   if (elDesc) elDesc.value = Array.isArray(o.description) ? o.description.join("\n\n") : (o.description || "");
   if (elLien) elLien.value = o.lien || "";
+
+  for (const lg of LANGUES) {
+    const elT = document.getElementById(`emploi-titre-${lg}`);
+    const elL = document.getElementById(`emploi-lieu-${lg}`);
+    const elR = document.getElementById(`emploi-resume-${lg}`);
+    if (elT) elT.value = o[`titre_${lg}`] || "";
+    if (elL) elL.value = o[`lieu_${lg}`] || "";
+    if (elR) elR.value = o[`resume_${lg}`] || "";
+  }
 
   const elTitreForm = document.getElementById("titre-form-emploi");
   if (elTitreForm) elTitreForm.textContent = "Modifier la fiche Rubriques";
@@ -459,6 +477,20 @@ async function enregistrerEmploi(e) {
     if (pdfUrl) {
       donnees.pdfUrl = pdfUrl;
       donnees.pdfNom = pdfNom;
+    }
+
+    for (const lg of LANGUES) {
+      const elT = document.getElementById(`emploi-titre-${lg}`);
+      const elL = document.getElementById(`emploi-lieu-${lg}`);
+      const elR = document.getElementById(`emploi-resume-${lg}`);
+
+      const t = elT ? elT.value.trim() : "";
+      const l = elL ? elL.value.trim() : "";
+      const r = elR ? elR.value.trim() : "";
+
+      if (t) donnees[`titre_${lg}`] = t;
+      if (l) donnees[`lieu_${lg}`] = l;
+      if (r) donnees[`resume_${lg}`] = r;
     }
 
     if (emploiEnEdition) {
