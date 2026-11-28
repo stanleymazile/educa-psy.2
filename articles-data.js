@@ -30,6 +30,55 @@
 const articles = [
 
   {
+    id: 15,
+    categorie: "Psychologie",
+    titre: "Un adolescent sur sept souffre d'un trouble mental — et la plupart ne reçoivent aucune aide",
+    auteur: "Stanley Mazile",
+    date: "2026-11-28",
+    resume: "Un jeune sur sept. Derrière ce chiffre de l'Organisation mondiale de la Santé (OMS), des millions d'adolescents souffrent en silence — et le suicide est devenu la troisième cause de décès chez les 15-29 ans.",
+    contenu: [
+      "À l'échelle mondiale, un adolescent âgé de 10 à 19 ans sur sept (14 %) souffre d'un trouble mental, selon la fiche d'information de l'OMS publiée le 1er septembre 2025. Ces troubles représentent à eux seuls 15 % de la charge mondiale de morbidité dans cette tranche d'âge. Et pourtant, souligne l'OMS, ils restent « en général négligés et ne sont pas traités ».",
+      "Les troubles anxieux sont les plus répandus : ils touchent environ 4,1 % des 10-14 ans et 5,3 % des 15-19 ans. La dépression concerne, elle, 1,3 % des 10-14 ans et 3,4 % des 15-19 ans. Avec les troubles du comportement, ces affections figurent parmi les principales causes de morbidité et de handicap chez les adolescents. Et lorsque ces troubles ne sont pas pris en charge à l'adolescence, leurs conséquences se font sentir jusqu'à l'âge adulte : santé physique et mentale fragilisée, scolarité perturbée, possibilités réduites de mener une vie épanouissante.",
+      "Le chiffre le plus brutal tient en une phrase : le suicide est la troisième cause de décès chez les jeunes de 15 à 29 ans. Parmi les facteurs de risque identifiés par l'OMS figurent l'usage nocif de l'alcool, la maltraitance pendant l'enfance, la stigmatisation qui décourage de demander de l'aide et les obstacles à l'accès aux soins. Autrement dit, une partie de ces drames peut être évitée — à condition de repérer et d'accompagner à temps.",
+      "L'adolescence concentre les bouleversements : changements physiques, émotionnels et sociaux, exploration de l'identité, pression pour se conformer aux pairs. L'OMS cite aussi la pauvreté, la violence — en particulier la violence sexuelle et le harcèlement — et une éducation sévère parmi les risques connus. Plus les facteurs de risque s'accumulent, plus l'impact potentiel sur la santé mentale est important. À l'inverse, un environnement protecteur et favorable au sein de la famille, de l'école et de la communauté joue un rôle déterminant.",
+      "Pour l'OMS, la réponse tient en trois axes : promouvoir l'apprentissage socioaffectif et le bien-être psychologique, détecter tôt les troubles, et privilégier les approches non pharmacologiques, dans le respect des droits de l'enfant. L'initiative « Helping Adolescents Thrive » (HAT), menée conjointement par l'OMS et l'UNICEF, aide les pays à renforcer leurs politiques et leurs programmes en ce sens. Le message est clair : attendre que « ça passe » n'est pas une stratégie. Écouter, repérer, orienter — c'est dès l'adolescence que beaucoup se joue.",
+      "Sources :\n[1] Organisation mondiale de la Santé (OMS). « Santé mentale des adolescentes et des adolescents », fiche d'information, 1er septembre 2025. https://www.who.int/fr/news-room/fact-sheets/detail/adolescent-mental-health\n[2] Institute for Health Metrics and Evaluation (IHME). *Global Burden of Disease (GBD) 2021*, base de données en ligne, Seattle, 2024 (données citées par l'OMS). https://vizhub.healthdata.org/gbd-results/"
+    ]
+  },
+
+  {
+    id: 14,
+    categorie: "Psychologie",
+    titre: "12 milliards de journées de travail perdues chaque année : le prix silencieux de la dépression et de l'anxiété",
+    auteur: "Stanley Mazile",
+    date: "2026-11-28",
+    resume: "C'est un absentéisme massif, mais invisible : selon l'OMS, la dépression et l'anxiété coûtent chaque année 12 milliards de journées de travail à l'économie mondiale — 1 000 milliards de dollars de productivité perdue.",
+    contenu: [
+      "Le calcul donne le vertige. À l'échelle mondiale, on estime que 12 milliards de journées de travail sont perdues chaque année à cause de la dépression et de l'anxiété, selon la fiche d'information de l'OMS sur la santé mentale au travail, mise à jour le 15 septembre 2026. Le coût : 1 000 milliards de dollars américains de productivité perdue — chaque année.",
+      "En 2023, environ 16 % des adultes en âge de travailler vivaient avec un trouble mental, selon les estimations reprises par l'OMS. Près de 60 % de la population mondiale occupe un emploi : la santé mentale au travail n'est donc pas un sujet de niche, mais un enjeu qui traverse toutes les entreprises, toutes les administrations, tous les métiers. L'OMS rappelle qu'un travail décent peut protéger la santé mentale — revenu, sentiment de confiance et d'utilité, relations positives, routines structurées — mais que de mauvaises conditions produisent l'effet inverse.",
+      "Parmi les risques psychosociaux recensés par l'OMS figurent les charges de travail excessives, les horaires longs ou rigides, le manque d'autonomie, l'insécurité de l'emploi et les rémunérations insuffisantes, mais aussi la violence, le harcèlement, la discrimination et le faible soutien des collègues ou de la hiérarchie. L'Organisation souligne en outre que plus de la moitié de la main-d'œuvre mondiale travaille dans l'économie informelle, sans protection réglementaire en matière de santé et de sécurité, souvent avec de longues heures et peu ou pas d'accès aux protections sociales ou financières.",
+      "L'OMS ne se contente pas de constater. Ses lignes directrices sur la santé mentale au travail recommandent notamment de former les managers à repérer un collaborateur en détresse et à y répondre, de former les travailleurs pour améliorer les connaissances et réduire la stigmatisation, et d'aménager concrètement le travail : horaires flexibles, temps supplémentaire pour certaines tâches, programmes de retour progressif après un arrêt lié à la santé mentale. Le message adressé aux dirigeants comme aux États est limpide : prévenir coûte infiniment moins cher que de perdre des milliards de journées.",
+      "Sources :\n[1] Organisation mondiale de la Santé (OMS). « Mental health at work » (La santé mentale au travail), fiche d'information, mise à jour du 15 septembre 2026. https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work\n[2] Organisation mondiale de la Santé (OMS). *WHO guidelines on mental health at work* (Lignes directrices de l'OMS sur la santé mentale au travail), Genève, 2022 — recommandations présentées dans la fiche d'information ci-dessus."
+    ]
+  },
+
+  {
+    id: 13,
+    categorie: "Éducation",
+    titre: "Un élève sur trois est harcelé chaque mois : l'UNESCO tire la sonnette d'alarme",
+    auteur: "Stanley Mazile",
+    date: "2026-11-28",
+    resume: "Un élève sur trois, chaque mois. Le harcèlement scolaire n'est pas une affaire de cour de récréation : c'est un phénomène mondial, documenté par l'UNESCO, qui abîme les apprentissages, la santé mentale — et parfois des vies.",
+    contenu: [
+      "Près d'un élève sur trois dans le monde déclare avoir été agressé physiquement au moins une fois au cours de l'année. Et chaque mois, le harcèlement touche un élève sur trois. Ces chiffres proviennent du rapport mondial de l'UNESCO « Apprendre et s'épanouir en sécurité », présenté en novembre 2024 à l'occasion de la Journée internationale contre la violence et le harcèlement en milieu scolaire. Le cyberharcèlement, lui, est de plus en plus répandu : il touche désormais un enfant sur dix, et il ne s'arrête plus aux portes de l'école — il se poursuit et s'amplifie en ligne.",
+      "Les conséquences ne se mesurent pas seulement en résultats scolaires. Selon l'UNESCO, les victimes de harcèlement sont deux fois plus susceptibles de souffrir de solitude grave, d'insomnie et de pensées suicidaires. La violence à l'école affecte en outre de manière disproportionnée certains groupes d'élèves, en fonction de leur sexe, de leur statut socio-économique ou d'autres marqueurs identitaires : les filles restent particulièrement vulnérables aux violences basées sur le genre.",
+      "Face à ce constat, l'arsenal juridique reste étonnamment mince : seuls 32 États — 16 % des pays — se sont dotés d'un cadre juridique complet pour lutter contre la violence à l'école. « À l'école, chaque enfant devrait se sentir respecté, accepté et en sécurité, afin de pouvoir apprendre et s'épanouir », a déclaré Audrey Azoulay, Directrice générale de l'UNESCO, en appelant à ériger cette lutte au rang de priorité éducative.",
+      "L'UNESCO promeut une approche qui implique toutes les parties prenantes : les élèves, les enseignants, les familles et la communauté locale dans son ensemble, pour créer des environnements d'apprentissage sûrs et respectueux. Politiques publiques, formation des enseignants, contenus éducatifs qui promeuvent la paix et le respect d'autrui : la réponse est collective ou ne sera pas. Instaurée par l'UNESCO en 2019, la Journée internationale contre la violence et le harcèlement en milieu scolaire se tient chaque premier jeudi du mois de novembre — un rappel annuel que derrière chaque statistique, il y a un enfant qui a besoin d'être protégé.",
+      "Sources :\n[1] UNESCO. « Apprendre et s'épanouir en sécurité : mettre fin à la violence scolaire dans et par l'éducation » (*Safe to learn and thrive*), rapport publié en novembre 2024 — présenté par ONU Info, « Violences et harcèlement scolaires : un élève sur trois est harcelé chaque mois, l'UNESCO appelle à les protéger », 6 novembre 2024. https://news.un.org/fr/story/2024/11/1150361\n[2] UNESCO. *Au-delà des chiffres : en finir avec la violence et le harcèlement à l'école* (*Behind the numbers*), Paris, UNESCO, 2019. https://unesdoc.unesco.org/ark:/48223/pf0000368997"
+    ]
+  },
+
+  {
     id: 12,
     categorie: "Psychologie",
     titre: "Reconnaître les signes de détresse psychologique chez un proche",

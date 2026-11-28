@@ -62,6 +62,36 @@
 
   <!-- Articles Éditoriaux Statiques (Optimisés Google Search, Google Actualités & Discover) -->
   <url>
+    <loc>https://educa-psy.web.app/sante-mentale-adolescents.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/APG_STEM_Expo_hosts_400_local_ninth-grade_students_141118-A-BX117-017.jpg/1280px-APG_STEM_Expo_hosts_400_local_ninth-grade_students_141118-A-BX117-017.jpg</image:loc>
+      <image:title>Un adolescent sur sept souffre d'un trouble mental — et la plupart ne reçoivent aucune aide</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://educa-psy.web.app/sante-mentale-travail.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Depressed_middle-aged_businesswoman_working_late_at_night_struggles_with_tasks_in_front_of_laptop_while_holding_head_with_hands.jpg/1280px-Depressed_middle-aged_businesswoman_working_late_at_night_struggles_with_tasks_in_front_of_laptop_while_holding_head_with_hands.jpg</image:loc>
+      <image:title>12 milliards de journées de travail perdues chaque année : le prix silencieux de la dépression et de l'anxiété</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://educa-psy.web.app/harcelement-scolaire-unesco.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Anti-bullying_rally_in_Lansing_-_October_2011_-_02.jpg/1280px-Anti-bullying_rally_in_Lansing_-_October_2011_-_02.jpg</image:loc>
+      <image:title>Un élève sur trois est harcelé chaque mois : l'UNESCO tire la sonnette d'alarme</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://educa-psy.web.app/changer-une-habitude.html</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>

@@ -6,12 +6,42 @@
     <description>Actualités et ressources en éducation et psychologie.</description>
     <language>fr</language>
     <atom:link href="https://educa-psy.web.app/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 25 Nov 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 16:00:00 GMT</lastBuildDate>
     <image>
       <url>https://educa-psy.web.app/logo.png</url>
       <title>Educa-Psy</title>
       <link>https://educa-psy.web.app/</link>
     </image>
+
+    <item>
+      <title>Un adolescent sur sept souffre d'un trouble mental — et la plupart ne reçoivent aucune aide</title>
+      <link>https://educa-psy.web.app/sante-mentale-adolescents.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/sante-mentale-adolescents.html</guid>
+      <pubDate>Sat, 28 Nov 2026 16:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Psychologie</category>
+      <description><![CDATA[Un jeune sur sept. Derrière ce chiffre de l'Organisation mondiale de la Santé (OMS), des millions d'adolescents souffrent en silence — et le suicide est devenu la troisième cause de décès chez les 15-29 ans.]]></description>
+    </item>
+
+    <item>
+      <title>12 milliards de journées de travail perdues chaque année : le prix silencieux de la dépression et de l'anxiété</title>
+      <link>https://educa-psy.web.app/sante-mentale-travail.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/sante-mentale-travail.html</guid>
+      <pubDate>Sat, 28 Nov 2026 15:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Psychologie</category>
+      <description><![CDATA[C'est un absentéisme massif, mais invisible : selon l'OMS, la dépression et l'anxiété coûtent chaque année 12 milliards de journées de travail à l'économie mondiale — 1 000 milliards de dollars de productivité perdue.]]></description>
+    </item>
+
+    <item>
+      <title>Un élève sur trois est harcelé chaque mois : l'UNESCO tire la sonnette d'alarme</title>
+      <link>https://educa-psy.web.app/harcelement-scolaire-unesco.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/harcelement-scolaire-unesco.html</guid>
+      <pubDate>Sat, 28 Nov 2026 14:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Éducation</category>
+      <description><![CDATA[Un élève sur trois, chaque mois. Le harcèlement scolaire n'est pas une affaire de cour de récréation : c'est un phénomène mondial, documenté par l'UNESCO, qui abîme les apprentissages, la santé mentale — et parfois des vies.]]></description>
+    </item>
 
     <item>
       <title>Pourquoi il est si difficile de changer une habitude</title>
