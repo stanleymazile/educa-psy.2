@@ -30,6 +30,50 @@
 const articles = [
 
   {
+    id: 18,
+    categorie: "Psychologie",
+    titre: "Filles, garçons : ce n'est pas (que) l'apparence qui fait l'estime de soi des adolescents",
+    auteur: "Stanley Mazile",
+    date: "2026-11-28",
+    resume: "On répète souvent que les adolescentes jugent leur valeur à leur apparence. Une étude menée auprès de 1 427 adolescents québécois, publiée en 2004 dans la revue Enfance, nuance fortement cette idée reçue : la compétence scolaire pèse au moins aussi lourd dans l'estime de soi des jeunes.",
+    contenu: [
+      "Comment les adolescents se perçoivent-ils — compétents ou non à l'école, en sport, dans leurs amitiés, dans leur apparence — et qu'est-ce qui nourrit le plus leur estime de soi globale ? Amélie Seidah, Thérèse Bouffard et Carole Vezeau ont posé la question à 840 filles et 587 garçons de première, troisième et cinquième secondaire (environ 12 à 17 ans), à l'aide du Profil des perceptions de soi à l'adolescence de Susan Harter, un questionnaire de référence en psychologie du développement.",
+      "Trois résultats ressortent. D'abord, il existe bien des différences entre filles et garçons : elles apparaissent dans l'estime de soi générale et dans trois domaines particuliers de perception de soi. Ensuite — et c'est le résultat le plus intéressant — l'hypothèse selon laquelle l'apparence physique serait le domaine le plus fortement lié à l'estime de soi des jeunes n'a été que partiellement confirmée : les relations observées avec l'apparence sont élevées, mais pas davantage que celles observées avec la compétence scolaire. Autrement dit, se sentir capable de réussir à l'école compte au moins autant que l'image que l'on a de son corps. Enfin, chez les garçons, le lien entre l'estime de soi et le sentiment de compétence sociale semble s'accroître avec l'âge, alors qu'aucune relation de ce type n'a été observée pour le domaine des relations sentimentales.",
+      "Pour les parents et les enseignants, le message est double. Valoriser un adolescent ne passe pas seulement par des compliments sur son apparence — terrain fragile à cet âge — mais aussi, et peut-être surtout, par des expériences de réussite scolaire réelles et reconnues. Et parce que les profils diffèrent selon le sexe et l'âge, une même parole n'aura pas le même effet sur une fille de 13 ans et sur un garçon de 17 ans : c'est en observant dans quel domaine un jeune se sent fragile que l'on peut l'aider le plus juste.",
+      "Sources :\n[1] Seidah, A., Bouffard, T. & Vezeau, C. (2004). « Perceptions de soi à l'adolescence : différences entre filles et garçons ». Enfance, 56(4), 405–420. Presses Universitaires de France. DOI : 10.3917/enf.564.0405 — repéré et vérifié sur Cairn.info. https://shs.cairn.info/revue-enfance1-2004-4-page-405?lang=fr"
+    ]
+  },
+  {
+    id: 17,
+    categorie: "Éducation",
+    titre: "Réussir à l'école malgré un milieu défavorisé : ce que la famille change vraiment",
+    auteur: "Stanley Mazile",
+    date: "2026-11-28",
+    resume: "Pourquoi certains adolescents de milieux défavorisés réussissent-ils brillamment à l'école, là où le déterminisme social prédirait l'échec ? En 1997, deux chercheuses ont étudié 317 collégiens en réussite scolaire issus de milieux défavorisés : leurs pratiques éducatives familiales, leur estime de soi et leurs compétences cognitives racontent une tout autre histoire que celle des « dons ».",
+    contenu: [
+      "On parle habituellement d'échec plutôt que de réussite, écrivent Nathalie Oubrayrie et Odette Lescarret en ouverture de leur article publié en 1997 dans Spirale — Revue de recherches en éducation. Or les situations de « réussite paradoxale » existent, et elles interrogent : si tout n'est pas « joué avant six ans », qu'est-ce qui, à l'adolescence, fait la différence ? Les auteures se sont centrées sur l'interaction entre trois facteurs : les pratiques éducatives des parents, le niveau d'estime de soi des adolescents et leurs compétences cognitives — définies ici par le style cognitif de dépendance/indépendance à l'égard du champ, c'est-à-dire la capacité à analyser une situation en se dégageant de son contexte immédiat.",
+      "Le point de départ des auteures est clair : l'estime de soi et les compétences cognitives constituent deux dimensions essentielles de la « personnalisation » de l'adolescent, et elles s'avèrent très tôt déterminantes dans la réussite scolaire. La question devient alors pratique : en quoi les pratiques éducatives de la famille facilitent-elles ou freinent-elles la dynamique de ces processus psychologiques ? En étudiant des adolescents qui réussissent malgré un contexte social défavorable, l'étude montre que la famille conserve un rôle propre dans le rapport de l'enfant au savoir : elle met en place — ou non — des « fonctions éducatives favorables aux stratégies de réussite ». La réussite de ces collégiens ne s'explique donc ni par un don inné, ni par la seule école : elle se construit aussi dans la manière dont la famille accompagne, valorise et structure le travail et la confiance de l'adolescent.",
+      "Pour les familles, c'est une nouvelle encourageante et exigeante à la fois : nul besoin d'être fortuné ou diplômé pour soutenir la réussite de son enfant — ce qui compte, ce sont des pratiques : l'intérêt porté au travail scolaire, la valorisation des efforts, un cadre qui développe l'autonomie de pensée. Pour les écoles, l'étude rappelle que l'adolescence n'est pas un âge où « tout est joué » : estime de soi et compétences de contrôle cognitif y prennent une dynamique telle que la suite du parcours peut encore s'en infléchir — à condition d'être accompagnées.",
+      "Sources :\n[1] Oubrayrie, N. & Lescarret, O. (1997). « Pratiques éducatives, estime de soi et compétences cognitives : étude de la réussite scolaire des adolescents issus de milieux défavorisés ». Spirale — Revue de recherches en éducation, n° 20, 7–24 — repéré et vérifié sur Persée. https://www.persee.fr/doc/spira_0994-3722_1997_num_20_1_1589"
+    ]
+  },
+  {
+    id: 16,
+    categorie: "Psychologie",
+    titre: "« Il suffit d'y croire » ? Ce que 365 915 élèves révèlent sur l'état d'esprit de croissance",
+    auteur: "Stanley Mazile",
+    date: "2026-11-28",
+    resume: "Croire que l'intelligence se développe par l'effort rendrait les élèves meilleurs : c'est la promesse séduisante de l'« état d'esprit de croissance » (growth mindset). En 2018, deux méta-analyses publiées dans Psychological Science ont passé 273 études au crible. Verdict : l'effet existe, mais il est faible — sauf, peut-être, pour les élèves qui en ont le plus besoin.",
+    contenu: [
+      "Les « états d'esprit » (ou théories implicites) sont les croyances que l'on entretient sur la nature de nos aptitudes : l'intelligence est-elle fixe, ou peut-elle se développer avec l'effort ? Selon la théorie, les élèves dotés d'un état d'esprit de croissance obtiendraient de meilleurs résultats scolaires que ceux qui croient leurs capacités figées. Victoria Sisk et ses collègues (Case Western Reserve University et Michigan State University) ont voulu mesurer cet effet sans complaisance, à travers deux méta-analyses — des études qui combinent statistiquement les résultats de centaines de recherches antérieures.",
+      "La première méta-analyse, qui regroupe 273 études et 365 915 participants, a mesuré la force du lien entre état d'esprit et réussite scolaire : ce lien existe, mais il est faible. La seconde, portant sur 43 études et 57 155 participants, a évalué l'efficacité des interventions destinées à enseigner un état d'esprit de croissance : leur effet moyen sur la réussite est petit. Les auteures concluent sans détour que les effets globaux sont faibles pour les deux méta-analyses. Un résultat nuance toutefois ce tableau : certains éléments soutiennent l'idée que les élèves de milieu socio-économique défavorisé ou en risque d'échec scolaire pourraient tirer davantage de bénéfice de ces interventions.",
+      "Pour les écoles et les familles, la leçon n'est pas d'abandonner l'idée, mais de la remettre à sa juste place. Encourager un élève à voir l'effort comme un levier reste une posture saine — elle ne remplace ni l'enseignement, ni l'entraînement, ni l'accompagnement. Et si des programmes « état d'esprit » doivent être financés, la recherche suggère de les cibler en priorité sur les élèves les plus fragiles, plutôt que de les déployer partout avec des promesses exagérées. En science comme en éducation, les solutions miracles n'existent pas : il y a des effets réels, modestes, et des contextes où ils comptent davantage.",
+      "Sources :\n[1] Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L. & Macnamara, B. N. (2018). « To What Extent and Under Which Circumstances Are Growth Mind-Sets Important to Academic Achievement? Two Meta-Analyses ». Psychological Science, 29(4), 549–571. DOI : 10.1177/0956797617739704 — repéré via Google Scholar, vérifié sur PubMed (PMID : 29505339). https://pubmed.ncbi.nlm.nih.gov/29505339/ et https://doi.org/10.1177/0956797617739704"
+    ]
+  },
+
+
+  {
     id: 15,
     categorie: "Psychologie",
     titre: "Un adolescent sur sept souffre d'un trouble mental — et la plupart ne reçoivent aucune aide",

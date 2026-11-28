@@ -6,12 +6,42 @@
     <description>Actualités et ressources en éducation et psychologie.</description>
     <language>fr</language>
     <atom:link href="https://educa-psy.web.app/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 28 Nov 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 18:20:00 GMT</lastBuildDate>
     <image>
       <url>https://educa-psy.web.app/logo.png</url>
       <title>Educa-Psy</title>
       <link>https://educa-psy.web.app/</link>
     </image>
+
+    <item>
+      <title>Filles, garçons : ce n'est pas (que) l'apparence qui fait l'estime de soi des adolescents</title>
+      <link>https://educa-psy.web.app/estime-de-soi-adolescents.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/estime-de-soi-adolescents.html</guid>
+      <pubDate>Sat, 28 Nov 2026 18:20:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Psychologie</category>
+      <description><![CDATA[On répète souvent que les adolescentes jugent leur valeur à leur apparence. Une étude menée auprès de 1 427 adolescents québécois, publiée en 2004 dans la revue Enfance, nuance fortement cette idée reçue : la compétence scolaire pèse au moins aussi lourd dans l'estime de soi des jeunes.]]></description>
+    </item>
+
+    <item>
+      <title>Réussir à l'école malgré un milieu défavorisé : ce que la famille change vraiment</title>
+      <link>https://educa-psy.web.app/reussite-scolaire-milieux-defavorises.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/reussite-scolaire-milieux-defavorises.html</guid>
+      <pubDate>Sat, 28 Nov 2026 18:10:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Éducation</category>
+      <description><![CDATA[Pourquoi certains adolescents de milieux défavorisés réussissent-ils brillamment à l'école, là où le déterminisme social prédirait l'échec ? En 1997, deux chercheuses ont étudié 317 collégiens en réussite scolaire issus de milieux défavorisés : leurs pratiques éducatives familiales, leur estime de soi et leurs compétences cognitives racontent une tout autre histoire que celle des « dons ».]]></description>
+    </item>
+
+    <item>
+      <title>« Il suffit d'y croire » ? Ce que 365 915 élèves révèlent sur l'état d'esprit de croissance</title>
+      <link>https://educa-psy.web.app/etat-esprit-croissance-eleves.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/etat-esprit-croissance-eleves.html</guid>
+      <pubDate>Sat, 28 Nov 2026 18:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Psychologie</category>
+      <description><![CDATA[Croire que l'intelligence se développe par l'effort rendrait les élèves meilleurs : c'est la promesse séduisante de l'« état d'esprit de croissance » (growth mindset). En 2018, deux méta-analyses publiées dans Psychological Science ont passé 273 études au crible. Verdict : l'effet existe, mais il est faible — sauf, peut-être, pour les élèves qui en ont le plus besoin.]]></description>
+    </item>
 
     <item>
       <title>Un adolescent sur sept souffre d'un trouble mental — et la plupart ne reçoivent aucune aide</title>
