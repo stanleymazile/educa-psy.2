@@ -3,203 +3,115 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://educa-psy.web.app/ia-voix-depression.html</loc>
+    <loc>https://educa-psy.web.app/sante-mentale-adolescents.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T17:00:00Z</news:publication_date>
-      <news:title>Une IA peut détecter la dépression dans ta voix</news:title>
-      <news:keywords>biomarqueurs vocaux, intelligence artificielle, dépression, anxiété, dépistage précoce, NYU Langone Health</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>Un adolescent sur sept souffre d&#x27;un trouble mental — et la plupart ne reçoivent aucune aide</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/ia-voix-depression.webp</image:loc>
-      <image:title>Personne parlant devant un microphone lors d'une analyse acoustique de la voix</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/APG_STEM_Expo_hosts_400_local_ninth-grade_students_141118-A-BX117-017.jpg/1280px-APG_STEM_Expo_hosts_400_local_ninth-grade_students_141118-A-BX117-017.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/parole-par-la-pensee.html</loc>
+    <loc>https://educa-psy.web.app/harcelement-scolaire-unesco.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T15:30:00Z</news:publication_date>
-      <news:title>Un homme paralysé « parle » par la pensée, avec 97 % de précision</news:title>
-      <news:keywords>interface cerveau-machine, neuroprothèse vocale, maladie de Charcot, SLA, UC Davis, NEJM</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>Un élève sur trois est harcelé chaque mois : l&#x27;UNESCO tire la sonnette d&#x27;alarme</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/parole-pensee-bci.webp</image:loc>
-      <image:title>Échange entre un patient et un neuroscientifique dans un laboratoire de neuroprothèse</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Anti-bullying_rally_in_Lansing_-_October_2011_-_02.jpg/1280px-Anti-bullying_rally_in_Lansing_-_October_2011_-_02.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/tuteur-ia-harvard.html</loc>
+    <loc>https://educa-psy.web.app/243-000-eleves-prives-d-ecole-l-education-l-autre-urgence-humanitaire-d-haiti.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T14:00:00Z</news:publication_date>
-      <news:title>Un tuteur IA a fait mieux qu'un cours en classe</news:title>
-      <news:keywords>tuteur IA, Harvard, pédagogie active, apprentissage socratique, éducation, Scientific Reports</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>243 000 élèves privés d&#x27;école : l&#x27;éducation, l&#x27;autre urgence humanitaire d&#x27;Haïti</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/tuteur-ia-harvard.webp</image:loc>
-      <image:title>Étudiant résolvant des équations de physique avec un tuteur IA</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Defense.gov_photo_essay_110616-D-BC253-012.jpg/1280px-Defense.gov_photo_essay_110616-D-BC253-012.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/cerveau-lavage-sommeil.html</loc>
+    <loc>https://educa-psy.web.app/estime-de-soi-adolescents.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T12:30:00Z</news:publication_date>
-      <news:title>Pendant que tu dors, ton cerveau se « lave »</news:title>
-      <news:keywords>système glymphatique, sommeil profond, noradrénaline, nettoyage cérébral, zolpidem, Cell</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>Filles, garçons : ce n&#x27;est pas (que) l&#x27;apparence qui fait l&#x27;estime de soi des adolescents</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/cerveau-lavage-sommeil.webp</image:loc>
-      <image:title>Illustration scientifique de la circulation du liquide cérébral pendant le sommeil profond</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Group_photograph_of_high_school_students_at_Dongshan_River_Water_Park_circa_1997.jpg/1280px-Group_photograph_of_high_school_students_at_Dongshan_River_Water_Park_circa_1997.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/rejoyn-application-depression.html</loc>
+    <loc>https://educa-psy.web.app/sante-mentale-travail.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T11:00:00Z</news:publication_date>
-      <news:title>La première application sur ordonnance contre la dépression</news:title>
-      <news:keywords>Rejoyn, thérapie numérique, dépression, FDA, exercices cognitifs et émotionnels, santé mentale</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>12 milliards de journées de travail perdues chaque année : le prix silencieux de la dépression et de l&#x27;anxiété</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/rejoyn-therapie-numerique.webp</image:loc>
-      <image:title>Smartphone affichant des exercices de thérapie numérique sur un bureau lumineux</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Depressed_middle-aged_businesswoman_working_late_at_night_struggles_with_tasks_in_front_of_laptop_while_holding_head_with_hands.jpg/1280px-Depressed_middle-aged_businesswoman_working_late_at_night_struggles_with_tasks_in_front_of_laptop_while_holding_head_with_hands.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/changer-une-habitude.html</loc>
+    <loc>https://educa-psy.web.app/etat-esprit-croissance-eleves.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T16:00:00Z</news:publication_date>
-      <news:title>Pourquoi il est si difficile de changer une habitude</news:title>
-      <news:keywords>habitudes, psychologie comportementale, changer une habitude, automatisme, cerveau, motivation</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>« Il suffit d&#x27;y croire » ? Ce que 365 915 élèves révèlent sur l&#x27;état d&#x27;esprit de croissance</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/changer-habitude.webp</image:loc>
-      <image:title>Carnet d'habitudes et café du matin sur un bureau en bois</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Smiling_Student_Working_on_Assignments_at_Desk.jpg/1280px-Smiling_Student_Working_on_Assignments_at_Desk.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/stress-pas-toujours-ennemi.html</loc>
+    <loc>https://educa-psy.web.app/reussite-scolaire-milieux-defavorises.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T14:00:00Z</news:publication_date>
-      <news:title>Le stress n'est pas toujours un ennemi</news:title>
-      <news:keywords>stress, eustress, cortisol, stress chronique, psychologie, récupération, santé mentale</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>Réussir à l&#x27;école malgré un milieu défavorisé : ce que la famille change vraiment</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/stress-energie.webp</image:loc>
-      <image:title>Athlète concentré sur la ligne de départ prêt à s'élancer</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/In_Zaporizhzhia%2C_the_President_Visited_an_Underground_School_and_Spoke_with_Children_on_December_12%2C_2024_-_16.jpg/1280px-In_Zaporizhzhia%2C_the_President_Visited_an_Underground_School_and_Spoke_with_Children_on_December_12%2C_2024_-_16.jpg</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/devoirs-utiles-ou-pas.html</loc>
+    <loc>https://educa-psy.web.app/sante-mentale-en-haiti-l-urgence-invisible-au-c-ur-de-la-crise-humanitaire.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-25T12:00:00Z</news:publication_date>
-      <news:title>Les devoirs : utiles ou pas ? Ce que montrent les recherches</news:title>
-      <news:keywords>devoirs scolaires, éducation, pédagogie, réussite scolaire, primaire, collège, lycée</news:keywords>
+      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
+      <news:title>Santé mentale en Haïti : l&#x27;urgence invisible au cœur de la crise humanitaire</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/devoirs-ecole.webp</image:loc>
-      <image:title>Sac d'école, cahier ouvert et stylo posés pour les devoirs</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/dormir-pour-apprendre.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-25T10:00:00Z</news:publication_date>
-      <news:title>Dormir pour apprendre : le rôle du sommeil dans la mémoire</news:title>
-      <news:keywords>sommeil, mémoire, apprentissage, consolidation mnésique, sommeil profond, sommeil paradoxal, psychologie</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/sommeil-memoire.webp</image:loc>
-      <image:title>Repos et récupération nocturne pour la consolidation de la mémoire</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/baillement-contagieux.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-25T08:00:00Z</news:publication_date>
-      <news:title>Pourquoi bâillons-nous quand les autres bâillent ?</news:title>
-      <news:keywords>bâillement contagieux, neurones miroirs, empathie, insolite, psychologie sociale, vigilance cérébrale</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/baillement-contagieux.webp</image:loc>
-      <image:title>Nourrisson en train de bâiller largement</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/gta-6-psychologie.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-24T12:00:00Z</news:publication_date>
-      <news:title>GTA 6 : pourquoi le monde entier a attendu 13 ans — et ce que la psychologie nous dit de cette fièvre</news:title>
-      <news:keywords>GTA 6, Grand Theft Auto VI, psychologie, jeu vidéo, dopamine, flow, trouble du jeu vidéo OMS</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/gta6-lancement.webp</image:loc>
-      <image:title>Lancement mondial de Grand Theft Auto VI le 19 novembre 2026</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/gta6-vice-city-miami.webp</image:loc>
-      <image:title>Ocean Drive la nuit à Miami Beach, inspiration de Vice City</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/gta6-manette-ps5.webp</image:loc>
-      <image:title>Manette PlayStation 5 DualSense</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/biais-psychologiques.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-24T00:00:00Z</news:publication_date>
-      <news:title>Pourquoi votre cerveau vous trompe : 5 biais psychologiques qui guident vos choix sans que vous le sachiez</news:title>
-      <news:keywords>biais cognitifs, biais psychologiques, biais de confirmation, effet d'ancrage, Dunning-Kruger, psychologie</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/biais-psychologiques-couverture.webp</image:loc>
-      <image:title>Pions d'échecs en noir et blanc illustrant les biais psychologiques et nos choix</image:title>
+      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Haiti_Relief_efforts_DVIDS241099.jpg/1280px-Haiti_Relief_efforts_DVIDS241099.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

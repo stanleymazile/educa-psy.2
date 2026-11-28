@@ -952,11 +952,92 @@ async function main() {
     }
   }
 
-  /* --- Sitemap --- */
+  /* --- Sitemap, news sitemap et RSS --- */
   regenererSitemap(articles, fiches);
+  regenererNewsSitemap(articles);
+  regenererRss(articles);
 
   console.log(`Terminé : ${fichiersEcrits.length} fichiers écrits.`);
   for (const f of fichiersEcrits) console.log("  " + f);
 }
 
 main().catch(e => { console.error("ÉCHEC :", e); process.exit(1); });
+
+/* ------------- News sitemap (articles de moins de 48 h) ------------- */
+function regenererNewsSitemap(articles) {
+  const limite = Date.now() - 48 * 3600 * 1000;
+  const recents = articles.filter(a => {
+    const t = new Date(dateISO(a.date) || 0).getTime();
+    return t && t <= Date.now() + 3600 * 1000 && t >= limite;
+  });
+  const entrees = recents.map(a => {
+    const iso = dateISO(a.date);
+    const image = absolutiserImage(obtenirImageArticle(a));
+    const imageAbs = image && image.startsWith("http") ? image : (image ? SITE + image : "");
+    return `  <url>
+    <loc>${SITE}/${a._page}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Educa-Psy</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>${iso}</news:publication_date>
+      <news:title>${esc(a.titre)}</news:title>${a.motsCles ? `
+      <news:keywords>${esc(a.motsCles)}</news:keywords>` : ""}
+    </news:news>${imageAbs ? `
+    <image:image>
+      <image:loc>${esc(imageAbs)}</image:loc>
+    </image:image>` : ""}
+  </url>`;
+  });
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${entrees.join("\n")}
+</urlset>
+`;
+  ecrire("news-sitemap.xml", xml);
+  console.log(`News sitemap : ${recents.length} articles de moins de 48 h.`);
+}
+
+/* ------------- Flux RSS (tous les articles, plus récents d'abord) ------------- */
+function regenererRss(articles) {
+  const maintenant = new Date().toUTCString();
+  const items = articles.map(a => {
+    const iso = dateISO(a.date);
+    const pub = iso ? new Date(iso).toUTCString() : maintenant;
+    const url = `${SITE}/${a._page}`;
+    const resume = String(a.resume || "").replace(/]]>/g, "]] >");
+    return `    <item>
+      <title>${esc(a.titre)}</title>
+      <link>${url}</link>
+      <guid isPermaLink="true">${url}</guid>
+      <pubDate>${pub}</pubDate>
+      <dc:creator>${esc(a.auteur || "Stanley Mazile")}</dc:creator>
+      <category>${esc(a.categorie || "")}</category>
+      <description><![CDATA[${resume}]]></description>
+    </item>`;
+  });
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Educa-Psy — Éducation et Psychologie</title>
+    <link>https://educa-psy.web.app/</link>
+    <description>Actualités et ressources en éducation et psychologie.</description>
+    <language>fr</language>
+    <atom:link href="https://educa-psy.web.app/rss.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>${maintenant}</lastBuildDate>
+    <image>
+      <url>https://educa-psy.web.app/logo.png</url>
+      <title>Educa-Psy</title>
+      <link>https://educa-psy.web.app/</link>
+    </image>
+
+${items.join("\n\n")}
+  </channel>
+</rss>
+`;
+  ecrire("rss.xml", xml);
+  console.log(`RSS : ${articles.length} articles.`);
+}
