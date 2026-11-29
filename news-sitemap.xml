@@ -3,6 +3,20 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://educa-psy.web.app/une-personne-sur-six-se-sent-seule-dans-le-monde-l-oms-tire-la-sonnette-d-alarme.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Educa-Psy</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-29T00:00:00.000Z</news:publication_date>
+      <news:title>Une personne sur six se sent seule dans le monde : l&#x27;OMS tire la sonnette d&#x27;alarme</news:title>
+    </news:news>
+    <image:image>
+      <image:loc>https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Having_a_laugh_on_the_trail_%2853450801837%29.jpg/1280px-Having_a_laugh_on_the_trail_%2853450801837%29.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://educa-psy.web.app/sante-mentale-adolescents.html</loc>
     <news:news>
       <news:publication>

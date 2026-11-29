@@ -6,12 +6,22 @@
     <description>Actualités et ressources en éducation et psychologie.</description>
     <language>fr</language>
     <atom:link href="https://educa-psy.web.app/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 28 Nov 2026 21:52:45 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:38:35 GMT</lastBuildDate>
     <image>
       <url>https://educa-psy.web.app/logo.png</url>
       <title>Educa-Psy</title>
       <link>https://educa-psy.web.app/</link>
     </image>
+
+    <item>
+      <title>Une personne sur six se sent seule dans le monde : l&#x27;OMS tire la sonnette d&#x27;alarme</title>
+      <link>https://educa-psy.web.app/une-personne-sur-six-se-sent-seule-dans-le-monde-l-oms-tire-la-sonnette-d-alarme.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/une-personne-sur-six-se-sent-seule-dans-le-monde-l-oms-tire-la-sonnette-d-alarme.html</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Psychologie</category>
+      <description><![CDATA[Selon le rapport mondial de l'OMS publié le 30 juin 2025, une personne sur six dans le monde se sent seule. La solitude serait liée à plus de 871 000 décès par an. Les jeunes et les habitants des pays à faible revenu sont les plus touchés.]]></description>
+    </item>
 
     <item>
       <title>Un adolescent sur sept souffre d&#x27;un trouble mental — et la plupart ne reçoivent aucune aide</title>
