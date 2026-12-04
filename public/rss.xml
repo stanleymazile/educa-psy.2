@@ -6,12 +6,23 @@
     <description>Actualités et ressources en éducation et psychologie.</description>
     <language>fr</language>
     <atom:link href="https://educa-psy.web.app/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 25 Nov 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 25 Nov 2026 17:00:00 GMT</lastBuildDate>
     <image>
       <url>https://educa-psy.web.app/logo.png</url>
       <title>Educa-Psy</title>
       <link>https://educa-psy.web.app/</link>
     </image>
+
+    <item>
+      <title>Une IA peut détecter la dépression dans ta voix</title>
+      <link>https://educa-psy.web.app/ia-voix-depression.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/ia-voix-depression.html</guid>
+      <pubDate>Wed, 25 Nov 2026 17:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Savoir</category>
+      <enclosure url="https://educa-psy.web.app/images/ia-voix-depression.webp" length="82376" type="image/webp" />
+      <description><![CDATA[Des algorithmes analysent les micro-variations de la voix — rythme, pauses, tonalité — pour détecter des signes de dépression et d'anxiété avec une précision proche des questionnaires cliniques.]]></description>
+    </item>
 
     <item>
       <title>Pourquoi il est si difficile de changer une habitude</title>
@@ -22,6 +33,17 @@
       <category>Psychologie</category>
       <enclosure url="https://educa-psy.web.app/images/changer-habitude.webp" length="54738" type="image/webp" />
       <description><![CDATA[On sait ce qu'il faudrait faire. On ne le fait pas. Ce n'est pas un manque de volonté : c'est le fonctionnement normal du cerveau. Voici ce que dit la psychologie et trois leviers qui fonctionnent.]]></description>
+    </item>
+
+    <item>
+      <title>Un homme paralysé « parle » par la pensée, avec 97 % de précision</title>
+      <link>https://educa-psy.web.app/parole-par-la-pensee.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/parole-par-la-pensee.html</guid>
+      <pubDate>Wed, 25 Nov 2026 15:30:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Insolite</category>
+      <enclosure url="https://educa-psy.web.app/images/parole-pensee-bci.webp" length="96886" type="image/webp" />
+      <description><![CDATA[Atteint de la maladie de Charcot, Casey Harrell retrouve l'usage de la parole grâce à une interface cerveau-ordinateur atteignant environ 97 % de précision dès les premiers jours.]]></description>
     </item>
 
     <item>
@@ -36,6 +58,28 @@
     </item>
 
     <item>
+      <title>Un tuteur IA a fait mieux qu'un cours en classe</title>
+      <link>https://educa-psy.web.app/tuteur-ia-harvard.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/tuteur-ia-harvard.html</guid>
+      <pubDate>Wed, 25 Nov 2026 14:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Savoir</category>
+      <enclosure url="https://educa-psy.web.app/images/tuteur-ia-harvard.webp" length="118974" type="image/webp" />
+      <description><![CDATA[À Harvard, des étudiants en physique accompagnés par un tuteur IA socratique ont appris plus du double en moins de temps qu'en cours actif classique.]]></description>
+    </item>
+
+    <item>
+      <title>Pendant que tu dors, ton cerveau se « lave »</title>
+      <link>https://educa-psy.web.app/cerveau-lavage-sommeil.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/cerveau-lavage-sommeil.html</guid>
+      <pubDate>Wed, 25 Nov 2026 12:30:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Insolite</category>
+      <enclosure url="https://educa-psy.web.app/images/cerveau-lavage-sommeil.webp" length="66282" type="image/webp" />
+      <description><![CDATA[Pendant le sommeil profond, des vagues de noradrénaline contractent les vaisseaux toutes les 50 secondes pour évacuer les déchets cérébraux. Un somnifère courant perturbe ce mécanisme.]]></description>
+    </item>
+
+    <item>
       <title>Les devoirs : utiles ou pas ? Ce que montrent les recherches</title>
       <link>https://educa-psy.web.app/devoirs-utiles-ou-pas.html</link>
       <guid isPermaLink="true">https://educa-psy.web.app/devoirs-utiles-ou-pas.html</guid>
@@ -44,6 +88,17 @@
       <category>Éducation</category>
       <enclosure url="https://educa-psy.web.app/images/devoirs-ecole.webp" length="45792" type="image/webp" />
       <description><![CDATA[C'est le débat qui revient chaque année à la maison comme à l'école. La recherche, elle, donne une réponse nuancée : tout dépend de l'âge et de la qualité du retour.]]></description>
+    </item>
+
+    <item>
+      <title>La première application sur ordonnance contre la dépression</title>
+      <link>https://educa-psy.web.app/rejoyn-application-depression.html</link>
+      <guid isPermaLink="true">https://educa-psy.web.app/rejoyn-application-depression.html</guid>
+      <pubDate>Wed, 25 Nov 2026 11:00:00 GMT</pubDate>
+      <dc:creator>Stanley Mazile</dc:creator>
+      <category>Savoir</category>
+      <enclosure url="https://educa-psy.web.app/images/rejoyn-therapie-numerique.webp" length="63090" type="image/webp" />
+      <description><![CDATA[Rejoyn est devenue en mars 2024 la première thérapie numérique autorisée sur ordonnance par la FDA pour le trouble dépressif majeur, en complément d'un antidépresseur.]]></description>
     </item>
 
     <item>

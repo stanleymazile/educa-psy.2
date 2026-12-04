@@ -1,23 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- Pages Principales -->
   <url>
     <loc>https://educa-psy.web.app/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://educa-psy.web.app/og-image.png</image:loc>
+      <image:title>Educa-Psy — Éducation et psychologie</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://educa-psy.web.app/articles.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://educa-psy.web.app/emplois.html</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -44,20 +47,6 @@
     <lastmod>2026-11-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
-  </url>
-
-  <!-- Catégories Thématiques d'Articles -->
-  <url>
-    <loc>https://educa-psy.web.app/articles.html?cat=%C3%89ducation</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/articles.html?cat=Psychologie</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
   </url>
 
   <!-- Articles Éditoriaux Statiques (Optimisés Google Search, Google Actualités & Discover) -->
@@ -140,19 +129,7 @@
     </image:image>
   </url>
 
-  <!-- Rubriques (Insolite / Savoir) -->
-  <url>
-    <loc>https://educa-psy.web.app/emplois.html?type=Insolite</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/emplois.html?type=Savoir</loc>
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <!-- Fiches Rubriques (Savoir / Insolite) -->
   <url>
     <loc>https://educa-psy.web.app/ia-voix-depression.html</loc>
     <lastmod>2026-11-25</lastmod>
@@ -208,5 +185,9 @@
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://educa-psy.web.app/og-image.png</image:loc>
+      <image:title>La dissonance cognitive — Educa-Psy</image:title>
+    </image:image>
   </url>
 </urlset>

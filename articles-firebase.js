@@ -779,7 +779,7 @@ function genererFilArianeArticleHTML(article, titre) {
   let position = 1;
   let itemsHtml = `
     <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a class="breadcrumb-link" href="index.html" itemprop="item">
+      <a class="breadcrumb-link" href="/" itemprop="item">
         <span itemprop="name" data-i18n="nav_accueil">${labelAccueil}</span>
       </a>
       <meta itemprop="position" content="${position++}">
@@ -834,7 +834,7 @@ function mettreAJourFilArianeArticles(catActuelle) {
 
   let itemsHtml = `
     <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a class="breadcrumb-link" href="index.html" itemprop="item">
+      <a class="breadcrumb-link" href="/" itemprop="item">
         <span itemprop="name" data-i18n="nav_accueil">${labelAccueil}</span>
       </a>
       <meta itemprop="position" content="1">
@@ -910,9 +910,10 @@ function carteArticleHTML(article, featured = false) {
   const hrefArticle = urlArticleCanonique(article);
   const imageUrl = obtenirImageArticle(article);
   const estImageSvg = /\.svg(?:[?#].*)?$/i.test(imageUrl || "");
+  const imgLoading = featured ? `fetchpriority="high" decoding="sync"` : `loading="lazy" decoding="async"`;
   const image = imageUrl ? `
     <a href="${hrefArticle}" class="article-card-media${estImageSvg ? " article-card-media--svg" : ""}" aria-label="${titre || ''}">
-      <img class="article-card-image" src="${imageUrl}" alt="${titre || ''}" loading="lazy" decoding="async" width="1280" height="720" onerror="this.onerror=null;this.src='images/logo.webp'">
+      <img class="article-card-image" src="${imageUrl}" alt="${titre || ''}" ${imgLoading} width="1280" height="720" onerror="this.onerror=null;this.src='images/logo.webp'">
     </a>` : "";
   return `
     <article class="article-card ${featured ? "article-card--featured" : ""} cat-${slug}">
@@ -930,7 +931,7 @@ function articleIntrouvableHTML() {
     <div class="article-not-found">
       <h1>Article introuvable</h1>
       <p>L'article que vous cherchez n'existe pas ou a été déplacé.</p>
-      <a class="btn btn-primary" href="index.html">← Retour à l'accueil</a>
+      <a class="btn btn-primary" href="/">← Retour à l'accueil</a>
     </div>`;
 }
 
@@ -948,14 +949,18 @@ async function initAccueilFirebase() {
   if (zoneFeatured && !zoneFeatured.children.length) {
     zoneFeatured.innerHTML = squeletteCarteHTML();
   }
-  zoneRecents.innerHTML = squelettesGrilleHTML(NB_RECENTS_ACCUEIL);
+  if (!zoneRecents.querySelector(".article-card:not(.squelette-carte)")) {
+    zoneRecents.innerHTML = squelettesGrilleHTML(NB_RECENTS_ACCUEIL);
+  }
 
   let tous;
   try {
     tous = await chargerArticles();
   } catch (err) {
     console.error("Erreur Firestore (chargerArticles) :", err);
-    zoneRecents.innerHTML = erreurChargementHTML();
+    if (!zoneRecents.querySelector(".article-card:not(.squelette-carte)")) {
+      zoneRecents.innerHTML = erreurChargementHTML();
+    }
     return;
   }
 
@@ -979,14 +984,18 @@ async function initArticlesListePage() {
   const grille = document.getElementById("articles-grid");
   if (!grille) return; // pas sur la page articles.html
 
-  grille.innerHTML = squelettesGrilleHTML(TAILLE_PAGE_ARTICLES);
+  if (!grille.querySelector(".article-card:not(.squelette-carte)")) {
+    grille.innerHTML = squelettesGrilleHTML(TAILLE_PAGE_ARTICLES);
+  }
 
   let tous;
   try {
     tous = await chargerArticles();
   } catch (err) {
     console.error("Erreur Firestore (chargerArticles) :", err);
-    grille.innerHTML = erreurChargementHTML();
+    if (!grille.querySelector(".article-card:not(.squelette-carte)")) {
+      grille.innerHTML = erreurChargementHTML();
+    }
     return;
   }
 
@@ -1270,6 +1279,7 @@ async function initArticlePageFirebase() {
   const id = params.get("id") || zone.dataset.articleId || "";
 
   if (!id) {
+    definirOuCreerMeta("name", "robots", "noindex, nofollow");
     zone.innerHTML = articleIntrouvableHTML();
     document.title = "Article introuvable — Educa-Psy";
     return;
@@ -1292,11 +1302,14 @@ async function initArticlePageFirebase() {
 
   if (!article) {
     if (!estPreRenduFr) {
+      definirOuCreerMeta("name", "robots", "noindex, nofollow");
       zone.innerHTML = articleIntrouvableHTML();
       document.title = "Article introuvable — Educa-Psy";
     }
     return;
   }
+
+  definirOuCreerMeta("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
   const langue = localStorage.getItem("educapsy-langue") || "fr";
   const t = (cle, defaut) => (window.EducaPsyI18n ? window.EducaPsyI18n.texte(cle) : defaut);
@@ -1325,7 +1338,7 @@ async function initArticlePageFirebase() {
     const estHeroSvg = /\.svg(?:[?#].*)?$/i.test(imageUrl || "");
     const imageHero = imageUrl
       ? `<figure class="article-hero${estHeroSvg ? " article-hero--svg" : ""}">
-          <img class="article-image" src="${imageUrl}" alt="${article.imageAlt || titre || ""}" fetchpriority="high" onerror="this.onerror=null;this.src='images/logo.webp'">
+          <img class="article-image" src="${imageUrl}" alt="${article.imageAlt || titre || ""}" fetchpriority="high" decoding="sync" width="1280" height="720" onerror="this.onerror=null;this.src='images/logo.webp'">
          </figure>`
       : "";
 

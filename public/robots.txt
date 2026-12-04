@@ -1,9 +1,15 @@
 User-agent: *
 Allow: /
-Disallow: /connexion.html
-Disallow: /admin.html
-Disallow: /desabonnement.html
-Disallow: /404.html
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
 
 Sitemap: https://educa-psy.web.app/sitemap.xml
 Sitemap: https://educa-psy.web.app/news-sitemap.xml
+Sitemap: https://educa-psy.web.app/rss.xml

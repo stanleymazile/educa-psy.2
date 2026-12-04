@@ -467,7 +467,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   border-bottom: 3px double var(--couleur-ligne);
   padding-bottom: var(--e6);
   margin-bottom: var(--e6);
+  min-height: 480px;
 }
+#articles-recents, #articles-grid { min-height: 360px; }
 .article-card--featured { border-top-width: 6px; padding-top: 16px; border-bottom: none; margin-bottom: 0; }
 .article-card--featured .article-card-title { font-size: 2.3rem; }
 .article-card--featured .article-card-resume { font-size: 1.08rem; }
@@ -484,6 +486,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--e5);
+  min-height: 280px;
 }
 .emplois-grid { padding: var(--e3) 0 var(--e8); }
 
@@ -1524,6 +1527,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   white-space: nowrap;
   position: relative;
   border-bottom: 1px solid rgba(184,145,47,0.3);
+  min-height: 33px;
 }
 .ticker-bar::after {
   content: "";
@@ -1534,7 +1538,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   pointer-events: none;
   z-index: 2;
 }
-.ticker-inner { display: flex; align-items: center; }
+.ticker-inner { display: flex; align-items: center; min-height: 33px; }
 .ticker-label {
   flex-shrink: 0;
   display: flex;

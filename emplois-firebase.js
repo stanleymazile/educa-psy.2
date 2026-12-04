@@ -189,7 +189,9 @@ async function initAccueilEmplois() {
   const zone = document.getElementById("opportunites-apercu");
   if (!zone) return;
 
-  zone.innerHTML = squelettesHTML(NB_APERCU_ACCUEIL);
+  if (!zone.querySelector(".job-card:not(.squelette)")) {
+    zone.innerHTML = squelettesHTML(NB_APERCU_ACCUEIL);
+  }
   try {
     const tous = await chargerEmplois();
     const recents = tous.slice(0, NB_APERCU_ACCUEIL);
@@ -200,7 +202,9 @@ async function initAccueilEmplois() {
     zone.innerHTML = recents.map(o => carteEmploiHTML(o, true)).join("");
   } catch (err) {
     console.error("Erreur Firestore (Rubriques accueil) :", err);
-    zone.innerHTML = `<p class="empty-msg">Contenu « Rubriques » temporairement indisponible.</p>`;
+    if (!zone.querySelector(".job-card:not(.squelette)")) {
+      zone.innerHTML = `<p class="empty-msg">Contenu « Rubriques » temporairement indisponible.</p>`;
+    }
   }
 }
 
@@ -226,14 +230,18 @@ async function initEmploisListePage() {
     tab.classList.toggle("active", estActif);
   });
 
-  grid.innerHTML = squelettesHTML(6);
+  if (!grid.querySelector(".job-card:not(.squelette)")) {
+    grid.innerHTML = squelettesHTML(6);
+  }
 
   let tous = [];
   try {
     tous = await chargerEmplois();
   } catch (err) {
     console.error("Erreur Firestore (liste Rubriques) :", err);
-    grid.innerHTML = `<p class="empty-msg">Impossible de charger les fiches « Rubriques » pour le moment.</p>`;
+    if (!grid.querySelector(".job-card:not(.squelette)")) {
+      grid.innerHTML = `<p class="empty-msg">Impossible de charger les fiches « Rubriques » pour le moment.</p>`;
+    }
     return;
   }
 
@@ -407,6 +415,8 @@ async function initEmploiDetailPage() {
   const id = params.get("id");
 
   if (!id) {
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute("content", "noindex, nofollow");
     zone.innerHTML = `<div class="article-not-found"><h1>Contenu introuvable</h1><p>Aucune fiche « Rubriques » spécifiée.</p><a href="emplois.html" class="btn btn-primary">Voir les rubriques</a></div>`;
     return;
   }
@@ -448,6 +458,8 @@ async function initEmploiDetailPage() {
     return;
   }
 
+  const robots = document.querySelector('meta[name="robots"]');
+  if (robots) robots.setAttribute("content", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
   majMetaSEOEmploi(item);
 
   const slug = slugifyType(item.type);
@@ -471,7 +483,7 @@ async function initEmploiDetailPage() {
     <article class="single-article">
       <nav class="breadcrumb-nav" aria-label="Fil d'Ariane">
         <ol class="breadcrumb-list">
-          <li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html">Accueil</a></li>
+          <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Accueil</a></li>
           <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></li>
           <li class="breadcrumb-item"><a class="breadcrumb-link" href="emplois.html">Rubriques</a></li>
           <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></li>

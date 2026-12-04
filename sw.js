@@ -2,7 +2,7 @@
    EDUCA-PSY — sw.js (Service Worker PWA)
    ============================================================ */
 
-const CACHE_NAME = 'educapsy-v20';
+const CACHE_NAME = 'educapsy-v19';
 const ASSETS_A_METTRE_EN_CACHE = [
   '/',
   '/index.html',
@@ -22,12 +22,6 @@ const ASSETS_A_METTRE_EN_CACHE = [
   '/cerveau-lavage-sommeil.html',
   '/rejoyn-application-depression.html',
   '/dissonance-cognitive.html',
-  '/sante-mentale-adolescents.html',
-  '/sante-mentale-travail.html',
-  '/harcelement-scolaire-unesco.html',
-  '/estime-de-soi-adolescents.html',
-  '/reussite-scolaire-milieux-defavorises.html',
-  '/etat-esprit-croissance-eleves.html',
   '/a-propos.html',
   '/contact.html',
   '/connexion.html',
