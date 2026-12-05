@@ -116,6 +116,69 @@ function obtenirImageArticle(article) {
   return "images/image2.webp";
 }
 
+const DIMENSIONS_IMAGES_CONNUES = {
+  "09685jfPoblacion_Schools_Floods_Children_Highway_Moncada_Tarlacfvf_33.JPG": [1280, 960],
+  "Defense.gov_photo_essay_110616-D-BC253-012.jpg": [1280, 853],
+  "Haiti_Relief_efforts_DVIDS241099.jpg": [1280, 852],
+  "Having_a_laugh_on_the_trail_(53450801837).jpg": [1280, 853],
+  "People_walking_on_a_street_in_Copenhagen.jpg": [1280, 720],
+  "Primary_Laos.jpg": [1280, 960],
+  "White_House_wearing_AIDS_red_ribbon_on_2021_World_AIDS_Day.jpg": [1280, 853],
+  "/images/Ecole.webp": [1280, 853],
+  "/images/baillement-contagieux.webp": [1280, 853],
+  "/images/biais-psychologiques-couverture.webp": [1280, 853],
+  "/images/cerveau-lavage-sommeil.webp": [1280, 714],
+  "/images/changer-habitude.webp": [1280, 853],
+  "/images/devoirs-ecole.webp": [1280, 961],
+  "/images/education1.webp": [1280, 804],
+  "/images/education2.webp": [1280, 738],
+  "/images/education4.webp": [1280, 853],
+  "/images/gta6-lancement.webp": [1280, 853],
+  "/images/haiti-depression-reseaux.webp": [1280, 720],
+  "/images/haiti-medecins-psychologues.webp": [1280, 720],
+  "/images/ia-voix-depression.webp": [1280, 714],
+  "/images/image2.webp": [1080, 1080],
+  "/images/parole-pensee-bci.webp": [1280, 714],
+  "/images/rejoyn-therapie-numerique.webp": [1280, 714],
+  "/images/sommeil-memoire.webp": [1280, 853],
+  "/images/stress-energie.webp": [1280, 853],
+  "/images/tuteur-ia-harvard.webp": [1280, 714]
+};
+
+function dimensionsImageArticle(article, imageAbs) {
+  if (article && article.imageWidth && article.imageHeight) {
+    return { width: Number(article.imageWidth), height: Number(article.imageHeight) };
+  }
+  if (imageAbs) {
+    if (DIMENSIONS_IMAGES_CONNUES[imageAbs]) {
+      const [w, h] = DIMENSIONS_IMAGES_CONNUES[imageAbs];
+      return { width: w, height: h };
+    }
+    for (const [cle, [w, h]] of Object.entries(DIMENSIONS_IMAGES_CONNUES)) {
+      if (imageAbs.includes(cle)) return { width: w, height: h };
+    }
+  }
+  return { width: Number((article && article.imageWidth) || 1280), height: Number((article && article.imageHeight) || 720) };
+}
+
+function motsClesArticle(article, langue) {
+  const local = champ(article, "motsCles", langue);
+  if (local) return local;
+  const titre = champ(article, "titre", langue);
+  const cat = article.categorie === "Éducation"
+    ? texteUI(langue, "nav_education", article.categorie)
+    : article.categorie === "Psychologie"
+      ? texteUI(langue, "nav_psychologie", article.categorie)
+      : (article.categorie || "");
+  const motsTitre = String(titre || "")
+    .replace(/[«»"'’(),.:;!?—–-]/g, " ")
+    .split(/\s+/)
+    .filter(m => m.length >= 4)
+    .slice(0, 6);
+  const liste = [cat, ...motsTitre, "Educa-Psy"].filter(Boolean);
+  return [...new Set(liste)].join(", ");
+}
+
 /* --------- Extraction d'un tableau littéral dans un fichier JS --------- */
 function extraireLitteral(source, nomVariable) {
   const decl = source.indexOf(`const ${nomVariable}`);
@@ -370,18 +433,21 @@ function carteArticleHTML(article, featured, langue) {
   const hrefArticle = article._page;
   const imageUrl = absolutiserImage(obtenirImageArticle(article));
   const estImageSvg = /\.svg(?:[?#].*)?$/i.test(imageUrl || "");
+  const imgLoading = featured ? `fetchpriority="high" decoding="sync"` : `loading="lazy" decoding="async"`;
   const image = imageUrl ? `
     <a href="${hrefArticle}" class="article-card-media${estImageSvg ? " article-card-media--svg" : ""}" aria-label="${esc(titre)}">
-      <img class="article-card-image" src="${esc(imageUrl)}" alt="${esc(titre)}" loading="lazy" decoding="async" width="1280" height="720" onerror="this.onerror=null;this.src='${langue === "fr" ? "images/logo.webp" : "/images/logo.webp"}'">
+      <img class="article-card-image" src="${esc(imageUrl)}" alt="${esc(titre)}" ${imgLoading} width="1280" height="720" onerror="this.onerror=null;this.src='${langue === "fr" ? "images/logo.webp" : "/images/logo.webp"}'">
     </a>` : "";
+  const catLabel = article.categorie === "Éducation" ? texteUI(langue, "nav_education", article.categorie) : article.categorie === "Psychologie" ? texteUI(langue, "nav_psychologie", article.categorie) : (article.categorie || "");
+  const lireArticle = langue === "fr" ? "Lire l'article →" : texteUI(langue, "lire_la_suite", "Lire la suite →");
   return `
     <article class="article-card ${featured ? "article-card--featured" : ""} cat-${slug}">
       ${image}
-      <span class="tag tag-${slug}">${esc(article.categorie || "")}</span>
+      <span class="tag tag-${slug}">${esc(catLabel)}</span>
       <h2 class="article-card-title"><a href="${hrefArticle}">${esc(titre) || "(sans titre)"}</a></h2>
       <p class="article-card-resume">${esc(resume || "")}</p>
       <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>${esc(article.auteur || "Équipe Educa-Psy")} · ${formaterDate(article.date, langue)}</span></div>
-      <a class="read-more" href="${hrefArticle}">Lire l'article →</a>
+      <a class="read-more" href="${hrefArticle}">${esc(lireArticle)}</a>
     </article>`;
 }
 function slugifyType(type) {
@@ -489,15 +555,63 @@ function absolutiserRessources(html) {
   html = html.replace(/href="(contact\.html|a-propos\.html|connexion\.html|abonnement\.html|politique-de-confidentialite\.html|desabonnement\.html)"/g, 'href="/$1"');
   return html;
 }
+function assurerMeta(html, attr, valeur, contenu, ancreRegex) {
+  const re = new RegExp(`<meta\\s+${attr}="${valeur}"[^>]*>`);
+  const balise = `<meta ${attr}="${valeur}" content="${esc(contenu)}">`;
+  if (re.test(html)) {
+    return html.replace(re, balise);
+  }
+  if (ancreRegex && ancreRegex.test(html)) {
+    return html.replace(ancreRegex, `$&\n${balise}`);
+  }
+  return html.replace("</head>", `${balise}\n</head>`);
+}
 function definirMeta(html, attr, valeur, contenu) {
-  const re = new RegExp(`(<meta ${attr}="${valeur}" content=")[^"]*(")`);
-  return html.replace(re, `$1${esc(contenu)}$2`);
+  return assurerMeta(html, attr, valeur, contenu, /<meta\s+name="description"[^>]*>/);
 }
 function retirerMeta(html, attr, valeur) {
-  return html.replace(new RegExp(`\\n\\s*<meta ${attr}="${valeur}"[^>]*>`, "g"), "");
+  return html.replace(new RegExp(`\\n?\\s*<meta\\s+${attr}="${valeur}"[^>]*>`, "g"), "");
 }
 function definirOg(html, prop, contenu) {
-  return definirMeta(html, "property", prop, contenu);
+  return assurerMeta(html, "property", prop, contenu, /<meta\s+property="og:image"[^>]*>/);
+}
+function normaliserLiensAccueil(html, langue) {
+  const cible = langue === "fr" ? "/" : `/${langue}/`;
+  let res = html
+    .replace(/<img class="logo-mark"([^>]*)>\s*>/g, '<img class="logo-mark"$1>')
+    .replace(/href="index\.html"/g, `href="${cible}"`)
+    .replace(/<img class="logo-mark" src="([^"]+)" alt="([^"]*)"(?!\s[^>]*width=)[^>]*>/g, '<img class="logo-mark" src="$1" alt="$2" decoding="async" width="46" height="46">');
+  if (langue !== "fr") {
+    res = res.replace(/href="\/"/g, `href="${cible}"`);
+  }
+  return res;
+}
+function selectionnerSimilaires(article, tousArticles, max = 2) {
+  if (!Array.isArray(tousArticles) || !tousArticles.length) return [];
+  const selection = [];
+  const prior = Array.isArray(article.articlesSimilairesIds) ? article.articlesSimilairesIds : [];
+  for (const pid of prior) {
+    const m = tousArticles.find(a => a.id === pid && a.id !== article.id);
+    if (m && !selection.some(s => s.id === m.id)) selection.push(m);
+  }
+  const catNorm = slugifyCategorie(article.categorie || "");
+  for (const a of tousArticles) {
+    if (selection.length >= max) break;
+    if (a.id !== article.id && !selection.some(s => s.id === a.id) && slugifyCategorie(a.categorie || "") === catNorm) {
+      selection.push(a);
+    }
+  }
+  for (const a of tousArticles) {
+    if (selection.length >= max) break;
+    if (a.id !== article.id && !selection.some(s => s.id === a.id)) selection.push(a);
+  }
+  return selection.slice(0, max);
+}
+function rendreSimilairesHTML(article, langue, tousArticles) {
+  const similaires = selectionnerSimilaires(article, tousArticles, 2);
+  if (!similaires.length) return "";
+  const titreSection = texteUI(langue, "articles_similaires", "Articles similaires");
+  return `<h3>${esc(titreSection)}</h3>\n          <div class="articles-grid articles-grid--compact">\n            ${similaires.map(a => carteArticleHTML(a, false, langue)).join("\n            ")}\n          </div>`;
 }
 
 /* ---------------- Page article ---------------- */
@@ -508,6 +622,8 @@ function jsonLdArticle(article, langue, url) {
   const contenu = (langue === "fr" ? article.contenu : article[`contenu_${langue}`]) || article.contenu || [];
   const image = absolutiserImage(obtenirImageArticle(article));
   const imageAbs = image.startsWith("http") ? image : SITE + image;
+  const dims = dimensionsImageArticle(article, image);
+  const motsCles = motsClesArticle(article, langue);
   const iso = dateISO(article.date);
   const isoModif = dateISO(article.dateModif) || iso;
   const mots = contenu.filter(b => typeof b === "string").join(" ").split(/\s+/).filter(Boolean).length;
@@ -521,16 +637,26 @@ function jsonLdArticle(article, langue, url) {
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     headline: titre,
     description: resume,
-    image: [{ "@type": "ImageObject", url: imageAbs, ...(article.imageWidth ? { width: article.imageWidth, height: article.imageHeight || 720 } : {}) }],
+    image: [{ "@type": "ImageObject", url: imageAbs, width: dims.width, height: dims.height }],
     datePublished: iso,
     dateModified: isoModif,
     articleSection: categorie,
-    ...(article.motsCles ? { keywords: article.motsCles } : {}),
+    keywords: motsCles,
     inLanguage: langue,
     isAccessibleForFree: true,
     wordCount: mots,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: [".article-title", ".article-chapeau"]
+    },
     author: [{ "@type": "Person", name: article.auteur || "Stanley Mazile", url: `${SITE}/a-propos.html`, image: `${SITE}/images/stanley-mazile.webp` }],
-    publisher: { "@type": "NewsMediaOrganization", name: "Educa-Psy", url: `${SITE}/`, logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 640, height: 640 } }
+    publisher: {
+      "@type": "NewsMediaOrganization",
+      name: "Educa-Psy",
+      url: `${SITE}/`,
+      publishingPrinciples: `${SITE}/a-propos.html`,
+      logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 640, height: 640 }
+    }
   };
   const fil = {
     "@type": "BreadcrumbList",
@@ -543,7 +669,86 @@ function jsonLdArticle(article, langue, url) {
   };
   return `<script type="application/ld+json" id="jsonld-article">\n${JSON.stringify({ "@context": "https://schema.org", "@graph": [newsArticle, fil] }, null, 2)}\n</script>`;
 }
-function construirePageArticle(article, langue, gabarit) {
+
+function appliquerSeoEnTeteArticle(html, article, langue, url) {
+  const titre = champ(article, "titre", langue);
+  const resume = champ(article, "resume", langue);
+  const fichier = article._page;
+  const categorie = article.categorie || "";
+  const iso = dateISO(article.date);
+  const isoModif = dateISO(article.dateModif) || iso;
+  const image = absolutiserImage(obtenirImageArticle(article));
+  const imageAbs = image.startsWith("http") ? image : SITE + image;
+  const dims = dimensionsImageArticle(article, image);
+  const altImage = article.imageAlt || titre;
+  const motsCles = motsClesArticle(article, langue);
+  const auteur = article.auteur || "Stanley Mazile";
+
+  html = html.replace(/<html lang="[^"]*">/, `<html lang="${langue}">`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(titre)} — Educa-Psy</title>`);
+  html = assurerMeta(html, "name", "description", resume, /<title>[\s\S]*?<\/title>/);
+  html = assurerMeta(html, "name", "keywords", motsCles, /<meta\s+name="description"[^>]*>/);
+  html = assurerMeta(html, "name", "news_keywords", motsCles, /<meta\s+name="keywords"[^>]*>/);
+  html = assurerMeta(html, "name", "author", auteur, /<meta\s+name="news_keywords"[^>]*>/);
+  html = assurerMeta(html, "name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1", /<meta\s+name="author"[^>]*>/);
+
+  html = assurerMeta(html, "property", "og:title", `${titre} — Educa-Psy`, /<meta\s+property="og:site_name"[^>]*>/);
+  html = assurerMeta(html, "property", "og:description", resume, /<meta\s+property="og:title"[^>]*>/);
+  html = assurerMeta(html, "property", "og:image", imageAbs, /<meta\s+property="og:description"[^>]*>/);
+  html = assurerMeta(html, "property", "og:image:width", String(dims.width), /<meta\s+property="og:image"[^>]*>/);
+  html = assurerMeta(html, "property", "og:image:height", String(dims.height), /<meta\s+property="og:image:width"[^>]*>/);
+  html = assurerMeta(html, "property", "og:image:alt", altImage, /<meta\s+property="og:image:height"[^>]*>/);
+  html = assurerMeta(html, "property", "og:url", url, /<meta\s+property="og:image:alt"[^>]*>/);
+  html = assurerMeta(html, "property", "og:locale", OG_LOCALES[langue], /<meta\s+property="og:url"[^>]*>/);
+  html = assurerMeta(html, "property", "article:published_time", iso, /<meta\s+property="og:locale"[^>]*>/);
+  html = assurerMeta(html, "property", "article:modified_time", isoModif, /<meta\s+property="article:published_time"[^>]*>/);
+  html = assurerMeta(html, "property", "article:section", categorie, /<meta\s+property="article:modified_time"[^>]*>/);
+  html = assurerMeta(html, "property", "article:tag", motsCles, /<meta\s+property="article:section"[^>]*>/);
+  html = assurerMeta(html, "property", "article:author", auteur, /<meta\s+property="article:tag"[^>]*>/);
+
+  html = assurerMeta(html, "name", "twitter:card", "summary_large_image", /<meta\s+property="article:author"[^>]*>/);
+  html = assurerMeta(html, "name", "twitter:site", "@educapsyhaiti", /<meta\s+name="twitter:card"[^>]*>/);
+  html = assurerMeta(html, "name", "twitter:creator", "@educapsyhaiti", /<meta\s+name="twitter:site"[^>]*>/);
+  html = assurerMeta(html, "name", "twitter:title", `${titre} — Educa-Psy`, /<meta\s+name="twitter:creator"[^>]*>/);
+  html = assurerMeta(html, "name", "twitter:description", resume, /<meta\s+name="twitter:title"[^>]*>/);
+  html = assurerMeta(html, "name", "twitter:image", imageAbs, /<meta\s+name="twitter:description"[^>]*>/);
+  html = assurerMeta(html, "name", "twitter:image:alt", altImage, /<meta\s+name="twitter:image"[^>]*>/);
+
+  html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  html = html.replace(/<script type="application\/ld\+json" id="jsonld-article">[\s\S]*?<\/script>/, jsonLdArticle(article, langue, url));
+  html = injecterHreflang(html, fichier, article._langues);
+  if (langue !== "fr" && !html.includes(`localStorage.setItem("educapsy-langue","${langue}")`)) {
+    html = html.replace("</head>", scriptLangue(langue) + "\n</head>");
+  }
+  return html;
+}
+
+function ameliorerPageArticleExistante(article, gabarit, tousArticles) {
+  const url = urlPage("fr", article._page);
+  const image = absolutiserImage(obtenirImageArticle(article));
+  const dims = dimensionsImageArticle(article, image);
+  let html = appliquerSeoEnTeteArticle(gabarit, article, "fr", url);
+  html = html.replace(
+    /<img class="article-image"([^>]*)>/,
+    (_, attrs) => {
+      let clean = attrs
+        .replace(/\s+loading="[^"]*"/g, "")
+        .replace(/\s+fetchpriority="[^"]*"/g, "")
+        .replace(/\s+decoding="[^"]*"/g, "")
+        .replace(/\s+width="[^"]*"/g, "")
+        .replace(/\s+height="[^"]*"/g, "");
+      return `<img class="article-image"${clean} fetchpriority="high" decoding="sync" width="${dims.width}" height="${dims.height}">`;
+    }
+  );
+  const similairesHtml = rendreSimilairesHTML(article, "fr", tousArticles);
+  if (similairesHtml && html.includes('id="articles-similaires"')) {
+    html = remplacerContenuConteneur(html, "articles-similaires", similairesHtml);
+  }
+  html = normaliserLiensAccueil(html, "fr");
+  return html;
+}
+
+function construirePageArticle(article, langue, gabarit, tousArticles = []) {
   const titre = champ(article, "titre", langue);
   const resume = champ(article, "resume", langue);
   const contenu = (langue === "fr" ? article.contenu : article[`contenu_${langue}`]) || article.contenu || [];
@@ -552,44 +757,14 @@ function construirePageArticle(article, langue, gabarit) {
   const categorie = article.categorie || "";
   const slugCat = slugifyCategorie(categorie);
   const iso = dateISO(article.date);
-  const isoModif = dateISO(article.dateModif) || iso;
   const image = absolutiserImage(obtenirImageArticle(article));
-  const imageAbs = image.startsWith("http") ? image : SITE + image;
+  const dims = dimensionsImageArticle(article, image);
   const altImage = article.imageAlt || titre;
   const minutes = tempsLectureMinutes(contenu);
   const catLabel = categorie === "Éducation" ? texteUI(langue, "nav_education", categorie) : categorie === "Psychologie" ? texteUI(langue, "nav_psychologie", categorie) : categorie;
   const cleI18nCat = slugCat === "education" ? "nav_education" : slugCat === "psychologie" ? "nav_psychologie" : "";
 
-  let html = gabarit;
-  /* ----- Tête ----- */
-  html = html.replace(/<html lang="[^"]*">/, `<html lang="${langue}">`);
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(titre)} — Educa-Psy</title>`);
-  html = definirMeta(html, "name", "description", resume);
-  if (article.motsCles) html = definirMeta(html, "name", "news_keywords", article.motsCles);
-  else html = retirerMeta(html, "name", "news_keywords");
-  html = definirOg(html, "og:title", `${titre} — Educa-Psy`);
-  html = definirOg(html, "og:description", resume);
-  html = definirOg(html, "og:image", imageAbs);
-  if (article.imageWidth) {
-    html = definirOg(html, "og:image:width", String(article.imageWidth));
-    html = definirOg(html, "og:image:height", String(article.imageHeight || 720));
-  } else {
-    html = retirerMeta(html, "property", "og:image:width");
-    html = retirerMeta(html, "property", "og:image:height");
-  }
-  html = definirOg(html, "og:image:alt", altImage);
-  html = definirOg(html, "og:url", url);
-  html = definirOg(html, "og:locale", OG_LOCALES[langue]);
-  html = definirOg(html, "article:published_time", iso);
-  html = definirOg(html, "article:modified_time", isoModif);
-  html = definirOg(html, "article:section", categorie);
-  html = definirMeta(html, "name", "twitter:title", `${titre} — Educa-Psy`);
-  html = definirMeta(html, "name", "twitter:description", resume);
-  html = definirMeta(html, "name", "twitter:image", imageAbs);
-  html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
-  html = html.replace(/<script type="application\/ld\+json" id="jsonld-article">[\s\S]*?<\/script>/, jsonLdArticle(article, langue, url));
-  html = injecterHreflang(html, fichier, article._langues);
-  if (langue !== "fr") html = html.replace("</head>", scriptLangue(langue) + "\n</head>");
+  let html = appliquerSeoEnTeteArticle(gabarit, article, langue, url);
 
   /* ----- Corps : reconstruction de la zone article ----- */
   const iZone = html.indexOf('<div id="article-content"');
@@ -614,15 +789,16 @@ function construirePageArticle(article, langue, gabarit) {
   }
   const hero = image ? `
             <figure class="article-hero">
-              <img class="article-image" src="${esc(image)}" alt="${esc(altImage)}" fetchpriority="high"${article.imageWidth ? ` width="${article.imageWidth}" height="${article.imageHeight || 720}"` : ""}>
+              <img class="article-image" src="${esc(image)}" alt="${esc(altImage)}" fetchpriority="high" decoding="sync" width="${dims.width}" height="${dims.height}">
             </figure>` : "";
+  const accueilHref = langue === "fr" ? "/" : `/${langue}/`;
   const zone = `<div id="article-content" data-article-id="${esc(article._dataId)}" data-prerendered="1">
           <article class="single-article">
             <nav class="breadcrumb-nav" aria-label="Fil d'Ariane">
               <ol class="breadcrumb-list">
-                <li class="breadcrumb-item"><a class="breadcrumb-link" href="index.html" data-i18n="nav_accueil">Accueil</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="${accueilHref}" data-i18n="nav_accueil">${esc(texteUI(langue, "nav_accueil", "Accueil"))}</a></li>
                 ${SEP_FIL}
-                <li class="breadcrumb-item"><a class="breadcrumb-link" href="articles.html" data-i18n="nav_articles">Articles</a></li>
+                <li class="breadcrumb-item"><a class="breadcrumb-link" href="articles.html" data-i18n="nav_articles">${esc(texteUI(langue, "nav_articles", "Articles"))}</a></li>
                 ${SEP_FIL}
                 <li class="breadcrumb-item"><a class="breadcrumb-link" href="articles.html?cat=${enc(categorie)}"${cleI18nCat ? ` data-i18n="${cleI18nCat}"` : ""}>${esc(catLabel)}</a></li>
                 ${SEP_FIL}
@@ -662,7 +838,7 @@ function construirePageArticle(article, langue, gabarit) {
                   <span class="meta-separator" aria-hidden="true">·</span>
                   <span class="article-readtime">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                    <span>${minutes} <span data-i18n="temps_lecture_suffixe">min de lecture</span></span>
+                    <span>${minutes} <span data-i18n="temps_lecture_suffixe">${esc(texteUI(langue, "temps_lecture_suffixe", "min de lecture"))}</span></span>
                   </span>
                 </div>
               </div>
@@ -676,7 +852,15 @@ ${corps}
             ${cta}
           `;
   html = avant + zone + apres;
-  if (langue !== "fr") html = absolutiserRessources(html);
+  const similairesHtml = rendreSimilairesHTML(article, langue, tousArticles);
+  if (similairesHtml && html.includes('id="articles-similaires"')) {
+    html = remplacerContenuConteneur(html, "articles-similaires", similairesHtml);
+  }
+  if (langue !== "fr") {
+    html = remplacerTextesI18n(html, langue);
+    html = absolutiserRessources(html);
+  }
+  html = normaliserLiensAccueil(html, langue);
   return html;
 }
 
@@ -849,6 +1033,7 @@ function construireListe(fichier, langue, articles, fiches) {
     html = remplacerTextesI18n(html, langue);
     html = absolutiserRessources(html);
   }
+  html = normaliserLiensAccueil(html, langue);
   html = injecterHreflangListe(html, fichier, LANGUES);
   return html;
 }
@@ -862,11 +1047,12 @@ function entreesSitemap(fichier, langues, lastmod, urlFn) {
 
 function regenererSitemap(articles, fiches) {
   const ancien = existe("sitemap.xml") ? lire("sitemap.xml") : "";
-  const pagesGerees = new Set([
-    `${SITE}/`, `${SITE}/articles.html`, `${SITE}/emplois.html`,
-    ...articles.map(a => `${SITE}/${a._page}`),
-    ...fiches.map(f => `${SITE}/${f._page}`),
-  ]);
+  const pagesGerees = new Set();
+  for (const l of LANGUES) {
+    for (const f of ["index.html", "articles.html", "emplois.html"]) pagesGerees.add(urlListe(l, f));
+    for (const a of articles) pagesGerees.add(urlPage(l, a._page));
+    for (const f of fiches) pagesGerees.add(urlPage(l, f._page));
+  }
   const blocsConserves = [];
   for (const bloc of ancien.match(/<url>[\s\S]*?<\/url>/g) || []) {
     const loc = (bloc.match(/<loc>([^<]*)<\/loc>/) || [])[1];
@@ -925,11 +1111,11 @@ async function main() {
   for (const a of articles) {
     const pageExiste = existe(a._page);
     const gabarit = pageExiste ? lire(a._page) : gabaritDefaut;
-    if (!pageExiste) ecrire(a._page, construirePageArticle(a, "fr", gabaritDefaut));
-    else ecrire(a._page, injecterHreflang(gabarit, a._page, a._langues));
+    if (!pageExiste) ecrire(a._page, construirePageArticle(a, "fr", gabaritDefaut, articles));
+    else ecrire(a._page, ameliorerPageArticleExistante(a, gabarit, articles));
     for (const l of a._langues) {
       if (l === "fr") continue;
-      ecrire(`${l}/${a._page}`, construirePageArticle(a, l, pageExiste ? lire(a._page) : gabaritDefaut));
+      ecrire(`${l}/${a._page}`, construirePageArticle(a, l, pageExiste ? lire(a._page) : gabaritDefaut, articles));
     }
   }
 

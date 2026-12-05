@@ -3,129 +3,48 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://educa-psy.web.app/une-personne-sur-six-se-sent-seule-dans-le-monde-l-oms-tire-la-sonnette-d-alarme.html</loc>
+    <loc>https://educa-psy.web.app/gta-6-psychologie.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-29T00:00:00.000Z</news:publication_date>
-      <news:title>Une personne sur six se sent seule dans le monde : l&#x27;OMS tire la sonnette d&#x27;alarme</news:title>
+      <news:publication_date>2026-12-05T12:00:00.000Z</news:publication_date>
+      <news:title>GTA 6 : quand l&#x27;apprentissage du jeu devient une addiction sur TikTok</news:title>
+      <news:keywords>GTA 6, TikTok, addiction jeu vidéo, apprentissage, attention, mémoire, dopamine, trouble du jeu vidéo OMS, Educa-Psy</news:keywords>
     </news:news>
     <image:image>
-      <image:loc>https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Having_a_laugh_on_the_trail_%2853450801837%29.jpg/1280px-Having_a_laugh_on_the_trail_%2853450801837%29.jpg</image:loc>
+      <image:loc>https://educa-psy.web.app/images/gta6-lancement.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/sante-mentale-adolescents.html</loc>
+    <loc>https://educa-psy.web.app/crises-en-haiti-depression-idees-suicidaires-reseaux-sociaux.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>Un adolescent sur sept souffre d&#x27;un trouble mental — et la plupart ne reçoivent aucune aide</news:title>
+      <news:publication_date>2026-12-05T10:00:00.000Z</news:publication_date>
+      <news:title>Crises en Haïti : les posts liés à la dépression et aux idées suicidaires se multiplient sur les réseaux sociaux</news:title>
+      <news:keywords>Haïti, crise, dépression, idées suicidaires, réseaux sociaux, santé mentale, jeunesse haïtienne, ligne 8840, OIM, OMS, soutien psychosocial, Educa-Psy</news:keywords>
     </news:news>
     <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/APG_STEM_Expo_hosts_400_local_ninth-grade_students_141118-A-BX117-017.jpg/1280px-APG_STEM_Expo_hosts_400_local_ninth-grade_students_141118-A-BX117-017.jpg</image:loc>
+      <image:loc>https://educa-psy.web.app/images/haiti-depression-reseaux.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://educa-psy.web.app/harcelement-scolaire-unesco.html</loc>
+    <loc>https://educa-psy.web.app/haiti-medecins-et-psychologues-penurie-critique.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>Un élève sur trois est harcelé chaque mois : l&#x27;UNESCO tire la sonnette d&#x27;alarme</news:title>
+      <news:publication_date>2026-12-04T12:00:00.000Z</news:publication_date>
+      <news:title>Haïti : le pays compte 0,3 médecin pour 1 000 habitants et 1 à 2 psychologues pour 100 000</news:title>
+      <news:keywords>Haïti, médecins, psychologues, Banque mondiale, OMS, OPS, pénurie soignants, santé mentale, fuite des cerveaux, formation médicale, Educa-Psy</news:keywords>
     </news:news>
     <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Anti-bullying_rally_in_Lansing_-_October_2011_-_02.jpg/1280px-Anti-bullying_rally_in_Lansing_-_October_2011_-_02.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/243-000-eleves-prives-d-ecole-l-education-l-autre-urgence-humanitaire-d-haiti.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>243 000 élèves privés d&#x27;école : l&#x27;éducation, l&#x27;autre urgence humanitaire d&#x27;Haïti</news:title>
-    </news:news>
-    <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Defense.gov_photo_essay_110616-D-BC253-012.jpg/1280px-Defense.gov_photo_essay_110616-D-BC253-012.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/estime-de-soi-adolescents.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>Filles, garçons : ce n&#x27;est pas (que) l&#x27;apparence qui fait l&#x27;estime de soi des adolescents</news:title>
-    </news:news>
-    <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Group_photograph_of_high_school_students_at_Dongshan_River_Water_Park_circa_1997.jpg/1280px-Group_photograph_of_high_school_students_at_Dongshan_River_Water_Park_circa_1997.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/sante-mentale-travail.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>12 milliards de journées de travail perdues chaque année : le prix silencieux de la dépression et de l&#x27;anxiété</news:title>
-    </news:news>
-    <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Depressed_middle-aged_businesswoman_working_late_at_night_struggles_with_tasks_in_front_of_laptop_while_holding_head_with_hands.jpg/1280px-Depressed_middle-aged_businesswoman_working_late_at_night_struggles_with_tasks_in_front_of_laptop_while_holding_head_with_hands.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/etat-esprit-croissance-eleves.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>« Il suffit d&#x27;y croire » ? Ce que 365 915 élèves révèlent sur l&#x27;état d&#x27;esprit de croissance</news:title>
-    </news:news>
-    <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Smiling_Student_Working_on_Assignments_at_Desk.jpg/1280px-Smiling_Student_Working_on_Assignments_at_Desk.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/reussite-scolaire-milieux-defavorises.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>Réussir à l&#x27;école malgré un milieu défavorisé : ce que la famille change vraiment</news:title>
-    </news:news>
-    <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/In_Zaporizhzhia%2C_the_President_Visited_an_Underground_School_and_Spoke_with_Children_on_December_12%2C_2024_-_16.jpg/1280px-In_Zaporizhzhia%2C_the_President_Visited_an_Underground_School_and_Spoke_with_Children_on_December_12%2C_2024_-_16.jpg</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/sante-mentale-en-haiti-l-urgence-invisible-au-c-ur-de-la-crise-humanitaire.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-11-28T00:00:00.000Z</news:publication_date>
-      <news:title>Santé mentale en Haïti : l&#x27;urgence invisible au cœur de la crise humanitaire</news:title>
-    </news:news>
-    <image:image>
-      <image:loc>https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Haiti_Relief_efforts_DVIDS241099.jpg/1280px-Haiti_Relief_efforts_DVIDS241099.jpg</image:loc>
+      <image:loc>https://educa-psy.web.app/images/haiti-medecins-psychologues.webp</image:loc>
     </image:image>
   </url>
 </urlset>

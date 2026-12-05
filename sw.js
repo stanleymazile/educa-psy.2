@@ -2,7 +2,7 @@
    EDUCA-PSY — sw.js (Service Worker PWA)
    ============================================================ */
 
-const CACHE_NAME = 'educapsy-v19';
+const CACHE_NAME = 'educapsy-v21';
 const ASSETS_A_METTRE_EN_CACHE = [
   '/',
   '/index.html',
@@ -14,6 +14,8 @@ const ASSETS_A_METTRE_EN_CACHE = [
   '/dormir-pour-apprendre.html',
   '/baillement-contagieux.html',
   '/gta-6-psychologie.html',
+  '/crises-en-haiti-depression-idees-suicidaires-reseaux-sociaux.html',
+  '/haiti-medecins-et-psychologues-penurie-critique.html',
   '/biais-psychologiques.html',
   '/emplois.html',
   '/ia-voix-depression.html',
@@ -45,6 +47,8 @@ const ASSETS_A_METTRE_EN_CACHE = [
   '/images/gta6-lancement.webp',
   '/images/gta6-vice-city-miami.webp',
   '/images/gta6-manette-ps5.webp',
+  '/images/haiti-depression-reseaux.webp',
+  '/images/haiti-medecins-psychologues.webp',
   '/images/biais-psychologiques-couverture.webp',
   '/images/stanley-mazile.webp',
   '/assets/aistudio/Biais_de_confirmation_12554662.svg',
