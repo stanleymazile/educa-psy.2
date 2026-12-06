@@ -3,6 +3,36 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://educa-psy.web.app/10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Educa-Psy</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T16:20:00.000Z</news:publication_date>
+      <news:title>10 règles pour arrêter le scroll et devenir plus productif</news:title>
+      <news:keywords>arrêter le scroll, productivité, concentration, attention, smartphone, dopamine, détox numérique, résidu d&#x27;attention, psychologie cognitive, Educa-Psy</news:keywords>
+    </news:news>
+    <image:image>
+      <image:loc>https://educa-psy.web.app/images/arreter-scroll-productivite.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://educa-psy.web.app/l-intelligence-artificielle-s-apprend-des-l-age-de-6-ans-en-chine.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Educa-Psy</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-05T15:00:00.000Z</news:publication_date>
+      <news:title>L&#x27;intelligence artificielle s&#x27;apprend dès l&#x27;âge de 6 ans en Chine</news:title>
+      <news:keywords>intelligence artificielle, Chine, Pékin, école primaire, 6 ans, Ministère de l&#x27;Éducation, éducation numérique, IA générative, UNESCO, esprit critique, Educa-Psy</news:keywords>
+    </news:news>
+    <image:image>
+      <image:loc>https://educa-psy.web.app/images/chine-ia-ecole-primaire.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://educa-psy.web.app/gta-6-psychologie.html</loc>
     <news:news>
       <news:publication>

@@ -74,7 +74,26 @@ const ARTICLES_REMPLACES_IDS = new Set([
   "QEs26nevr56n4DcEqDLU", // Ancien article archivé
   "BGKD1Wsb689SDnNBftAY", // Ancien article GTA 6 remplacé par la nouvelle enquête sur l'apprentissage du jeu et l'addiction sur TikTok
   "g4uAUT6aEheuPJ7boFfN", // Ancien article OMS remplacé par l'article sur la dépression et les idées suicidaires sur les réseaux sociaux en Haïti
-  "VWs1ensdbM0xPgA4LnQp"  // Ancien article Sommet de Santiago remplacé par l'article sur la pénurie de médecins et de psychologues en Haïti
+  "VWs1ensdbM0xPgA4LnQp", // Ancien article Sommet de Santiago remplacé par l'article sur la pénurie de médecins et de psychologues en Haïti
+  "akt5RsrVb8bmQMjct2IK", // Ancien article sur les 7 000 pas par jour remplacé par l'article sur l'apprentissage de l'IA dès 6 ans en Chine
+  "R6Rzgxhcheq21eEtMycz", // Ancien article sur les 273 millions d'enfants hors de l'école remplacé par l'article sur les 10 règles pour arrêter le scroll et devenir plus productif
+  "1ZSdmhszWeh8n67e6Kkp", // Ancien article archivé (santé mentale adolescents)
+  "2ypyzNF82Wzn5bB8Oeqd", // Ancien article archivé (harcèlement scolaire UNESCO)
+  "5wSMMN8scBbkpgmEJiIP", // Ancien article archivé (stress pas toujours ennemi)
+  "8hkNX9CfpQt6fz6cVu1V", // Ancien article archivé (dormir pour apprendre)
+  "8oFJN01y0HvaJClxbVEH", // Ancien article archivé (bâillement contagieux)
+  "98cOL1f03l82I3jwY6Ko", // Ancien article archivé (climat et scolarité 171M élèves)
+  "A3zr5HFP5WLhYZqki8S4", // Ancien article archivé (243 000 élèves privés d'école en Haïti)
+  "GgnPv9V65XYOABxDWXXI", // Ancien article archivé (estime de soi adolescents)
+  "SpX7usOO2IeJ04MUPV0b", // Ancien article archivé (santé mentale au travail)
+  "U1ARYygd2jn9lOizd4yi", // Ancien article archivé (état d'esprit de croissance)
+  "Yz5rXK0iRXRJq4EZGZAu", // Ancien article archivé (changer une habitude)
+  "aYeMtEEDgJhNXxX3lIaA", // Ancien article archivé (Journée mondiale sida 2026)
+  "i6XhjNmpfYxmYlZCjJcl", // Ancien article archivé (réussite scolaire milieux défavorisés)
+  "o0Cjbd65xLllH8eVUrjf", // Ancien article archivé (5 biais psychologiques)
+  "pcB2bkSWnlggt7LJQzOX", // Ancien article archivé (devoirs utiles ou pas)
+  "pfLJKfGkGNXjfNx9xF4X", // Ancien article archivé (une personne sur six seule OMS)
+  "rMkOjBx8e70CUa0ag7A8"  // Ancien article archivé (santé mentale Haïti urgence invisible)
 ]);
 
 function urlArticleCanonique(article) {
@@ -429,70 +448,223 @@ const ARTICLES_PUBLIES_LOCAUX = [
       "Garantizar la seguridad de facultades y hospitales docentes, descentralizar la atención primaria en salud mental y respaldar a los jóvenes profesionales resulta vital para reconstruir la capacidad sanitaria de Haití.",
       "Sources :\n[1] Banco Mundial / OMS — Médicos por cada 1.000 habitantes en Haití (aprox. 0,23 a 0,3).\n[2] OPS/OMS — Personal de salud en las Américas (umbral de 44,5 frente a 6,38 por 10.000 en Haití).\n[3] OMS — IESM-OMS / Atlas de Salud Mental — Haití (~194 psicólogos y ~27 psiquiatras).\n[4] Naciones Unidas y UNICEF (2024-2026) — Salida de cerca del 40 % del personal sanitario.\n[5] OPS/OMS, CICR y MSPP Haití (2024-2026)."
     ]
+  },
+  {
+    id: "chine-ia-6-ans",
+    urlStatique: "l-intelligence-artificielle-s-apprend-des-l-age-de-6-ans-en-chine.html",
+    aLaUne: false,
+    categorie: "Éducation",
+    auteur: "Stanley Mazile",
+    date: "2026-12-05T15:00:00.000Z",
+    dateModif: "2026-12-05T15:00:00.000Z",
+    image: "/images/chine-ia-ecole-primaire.webp",
+    imageWidth: 1280,
+    imageHeight: 720,
+    imageAlt: "Élèves chinois d'environ 6 ans en classe primaire découvrant l'intelligence artificielle avec une tablette éducative et un robot pédagogique, guidés par leur enseignante",
+    motsCles: "intelligence artificielle, Chine, Pékin, école primaire, 6 ans, Ministère de l'Éducation, éducation numérique, IA générative, UNESCO, esprit critique, Educa-Psy",
+    titre: "L'intelligence artificielle s'apprend dès l'âge de 6 ans en Chine",
+    resume: "Depuis la rentrée de septembre 2025 à Pékin, plus de 1 400 écoles primaires et secondaires doivent dispenser au moins huit heures de cours d'intelligence artificielle par an, dès la première année du primaire (6 ans). Mais derrière cette généralisation programmée pour 2030, la Chine pose aussi des garde-fous stricts contre l'usage autonome des robots conversationnels par les plus jeunes.",
+    contenu: [
+      "En Chine, apprendre à comprendre l'intelligence artificielle commence désormais au même âge que l'apprentissage de la lecture. Impulsée par le **ministère chinois de l'Éducation (MOE)** dès novembre 2024 et concrétisée à grande échelle par la **Commission municipale de l'éducation de Pékin** à la rentrée de septembre 2025, la réforme impose aux plus de **1 400 écoles primaires et secondaires** de la capitale — soit environ **1,83 million d'élèves** — d'intégrer **au moins huit heures de cours d'IA par année scolaire**, dès l'entrée en première année du primaire, vers **6 ans**.",
+      "L'ambition dépasse largement Pékin : selon la feuille de route officielle du ministère de l'Éducation publiée sur les portails gouvernementaux chinois, l'objectif est de rendre l'éducation générale à l'intelligence artificielle **quasiment universelle dans toutes les écoles primaires et secondaires du pays d'ici 2030**. Une transformation pédagogique majeure qui soulève autant d'enthousiasme technologique que de questions psychologiques et éducatives.",
+      "## 1. Un programme progressif dès 6 ans : découvrir avant de programmer",
+      "Contrairement à une idée reçue, les cours d'IA destinés aux enfants de six ans ne consistent pas à écrire des lignes de code complexes ni à déléguer leurs exercices à un assistant conversationnel. Les directives nationales publiées en mai 2025 (*Guidelines for Artificial Intelligence General Education in Primary and Secondary Schools*) découpent l'apprentissage en trois paliers adaptés au développement cognitif de l'élève :",
+      "* **À l'école primaire (dès 6 ans) :** Priorité aux **cours expérientiels et ludiques**. Les plus jeunes observent comment une machine reconnaît une image ou une voix, classent des objets et comprennent par des activités concrètes qu'un algorithme suit des règles et des données — et non une « conscience » humaine.",
+      "* **Au collège :** Place aux **cours cognitifs et logiques**. Les élèves analysent le fonctionnement de l'apprentissage automatique (*machine learning*), apprennent à croiser des sources et développent leur esprit critique face aux biais et à la désinformation.",
+      "* **Au lycée :** Passage à la **pratique avancée et à l'innovation**, avec la conception de projets interdisciplinaires, la modélisation algorithmique et l'évaluation éthique de systèmes d'IA appliqués à des problèmes réels.",
+      "## 2. Des garde-fous stricts contre la « paresse cognitive »",
+      "Fait marquant souvent occulté dans les débats rapides sur les réseaux sociaux : au moment même où Pékin rendait l'initiation à l'IA obligatoire dès 6 ans, le ministère chinois de l'Éducation publiait en mai 2025 un second texte de cadrage — le *Guide d'utilisation de l'intelligence artificielle générative par les élèves du primaire et du secondaire*.",
+      "Ce document **interdit explicitement aux élèves du primaire d'utiliser seuls des outils d'IA générative ouverts** pour réaliser leurs devoirs, rédiger des textes ou produire des travaux évalués. Les autorités éducatives ciblent un risque bien identifié par la psychologie cognitive : la **sous-traitance cognitive** (*cognitive offloading*), c'est-à-dire la tentation de laisser la machine réfléchir à la place de l'enfant au moment précis où son cerveau construit sa mémoire de travail, son langage et son autonomie intellectuelle. Le guide rappelle également que les enseignants ne doivent jamais remplacer leur rôle pédagogique ni l'interaction humaine par des outils automatisés.",
+      "## 3. Ce que disent les recherches en éducation et l'UNESCO sur l'initiation précoce",
+      "L'initiative chinoise rejoint une préoccupation mondiale formalisée par l'**UNESCO** dans son *Référentiel de compétences en IA pour les élèves* (publié en août 2024). L'organisation onusienne recommande d'initier les élèves dès l'école primaire à la littératie numérique et à l'IA autour de quatre piliers indissociables : **une posture centrée sur l'humain**, l'**éthique de l'IA** (vie privée, équité, responsabilité), la **compréhension technique de base** et la **conception créative**.",
+      "Sur le plan psychopédagogique, les spécialistes soulignent une distinction essentielle pour les parents et les enseignants :",
+      "* **Expliquer la machine protège l'enfant :** Comprendre dès 6–8 ans qu'un robot ou un écran ne ressent pas d'émotions et peut commettre des erreurs aide l'enfant à ne pas anthropomorphiser les agents numériques et renforce son discernement.",
+      "* **Préserver les apprentissages fondamentaux :** Entre 6 et 11 ans, la manipulation physique, le jeu libre, la lecture sur papier et les échanges en face à face restent irremplaçables pour le développement attentionnel et socio-émotionnel. C'est pourquoi ces 8 heures annuelles à Pékin peuvent être intégrées aux cours de sciences ou de technologies de l'information, sans chasser les disciplines de base.",
+      "## Un miroir pour les systèmes éducatifs du monde entier",
+      "Au-delà de la compétition technologique entre grandes puissances, l'expérience chinoise pose une question universelle à chaque école : **comment préparer les enfants d'aujourd'hui à vivre dans un monde saturé d'algorithmes sans fragiliser leur capacité à penser par eux-mêmes ?** Démystifier tôt le fonctionnement des machines tout en encadrant strictement l'usage des générateurs de réponses apparaît aujourd'hui comme l'un des équilibres les plus décisifs de l'éducation contemporaine.",
+      "Sources :\n[1] Ministère de l'Éducation de la République populaire de Chine (MOE, novembre 2024). « Notice on Strengthening Artificial Intelligence Education in Primary and Secondary Schools » — Objectif de généralisation nationale à l'horizon 2030. http://www.moe.gov.cn/\n[2] Conseil des affaires d'État de la République populaire de Chine (www.gov.cn / SCIO, 2025). « Beijing launches comprehensive AI courses for primary, secondary schools » — Obligation d'au moins 8 heures par an à partir de septembre 2025 dans plus de 1 400 écoles.\n[3] China Daily (mars & mai 2025). « Beijing schools to introduce mandatory AI education from autumn semester » (environ 1,83 million d'élèves concernés dès la première année du primaire).\n[4] Ministère de l'Éducation de Chine (MOE, mai 2025). « Guidelines for Artificial Intelligence General Education in Primary and Secondary Schools (2025 Edition) » & « Guide to Using Generative Artificial Intelligence by Primary and Secondary School Students (2025 Edition) ».\n[5] UNESCO (août 2024). « AI competency framework for students » — Quatre dimensions centrées sur l'humain et l'éthique dès le primaire. https://www.unesco.org/en/articles/ai-competency-framework-students"
+    ],
+    titre_en: "In China, Children Start Learning Artificial Intelligence at Age 6",
+    resume_en: "Starting in September 2025, more than 1,400 primary and secondary schools in Beijing are required to teach at least eight hours of artificial intelligence per year from first grade (age 6). Yet alongside this push toward nationwide AI literacy by 2030, China has imposed strict guardrails barring primary pupils from using generative AI independently.",
+    contenu_en: [
+      "In China, learning how artificial intelligence works now begins at the same age as learning to read. Backed by China's **Ministry of Education (MOE)** in a November 2024 directive and rolled out across the capital by the **Beijing Municipal Education Commission** in September 2025, the policy requires more than **1,400 primary and secondary schools** in Beijing — serving roughly **1.83 million students** — to deliver **at least eight class hours of AI instruction per academic year**, starting in **first grade (around age 6)**.",
+      "The scope goes well beyond the capital: according to official Ministry of Education roadmaps published on Chinese government portals, the national goal is to make general AI education **basically universal across all primary and secondary schools by 2030**.",
+      "## 1. A Spiral Curriculum Starting at Age 6: Discovery Before Coding",
+      "Contrary to common assumptions, AI lessons for six-year-olds are not about advanced programming or outsourcing homework to chatbots. Under the national **Guidelines for Artificial Intelligence General Education in Primary and Secondary Schools (2025 Edition)** released in May 2025, instruction follows three developmental stages:",
+      "* **Primary school (from age 6):** Focuses on **hands-on, experiential awareness**. Young pupils explore simple voice or image classification activities to grasp that software relies on data and rules rather than human feelings or consciousness.",
+      "* **Junior high school:** Shifts toward **cognitive understanding and critical evaluation**, helping adolescents grasp machine learning logic, assess reliability, and spot misinformation.",
+      "* **Senior high school:** Emphasizes **applied design and innovation**, including interdisciplinary projects, algorithmic modeling, and social impact analysis.",
+      "## 2. Strict Guardrails Against 'Cognitive Offloading'",
+      "Crucially, at the same time it mandated early AI literacy, the Ministry of Education issued a companion **Guide to Using Generative Artificial Intelligence by Primary and Secondary School Students (2025 Edition)**.",
+      "These rules **explicitly prohibit primary school pupils from using open generative AI tools independently** for coursework or formal evaluations, and remind teachers never to substitute automated tools for human instruction. Educational psychologists warn that unchecked chatbot use in early childhood encourages **cognitive offloading** — weakening working memory, reading stamina, and independent problem-solving.",
+      "## 3. Global Benchmarks: UNESCO's Human-Centered AI Framework",
+      "China's rollout mirrors broader global debates captured in **UNESCO's AI Competency Framework for Students** (August 2024), which advises introducing age-appropriate AI education from primary school around four pillars: **a human-centered mindset**, **AI ethics** (privacy, fairness, accountability), **foundational techniques**, and **system design**.",
+      "Psychopedagogical research highlights why teaching *about* AI early differs from passive screen use: when six-to-eight-year-olds learn how machines work and why they make mistakes, they are less likely to anthropomorphize digital tools—while keeping hands-on play, reading, and face-to-face classroom interaction at the center of childhood.",
+      "Sources :\n[1] Ministry of Education of the People's Republic of China (MOE, November 2024). Notice on Strengthening Artificial Intelligence Education in Primary and Secondary Schools (2030 universal literacy goal).\n[2] State Council of China / SCIO (www.gov.cn, 2025). Beijing launches comprehensive AI courses across 1,400+ schools (minimum 8 class hours per year from September 2025).\n[3] China Daily (2025). Beijing introduces compulsory AI education from first grade (~1.83 million students).\n[4] Ministry of Education of China (May 2025). Guidelines for Artificial Intelligence General Education in Primary and Secondary Schools & Guide to Using Generative AI by Students (2025 Editions).\n[5] UNESCO (August 2024). AI Competency Framework for Students. https://www.unesco.org/en/articles/ai-competency-framework-students"
+    ],
+    titre_ht: "Nan peyi Lachin, timoun yo kòmanse aprann entèlijans atifisyèl depi laj 6 an",
+    resume_ht: "Depi rantre septanm 2025 nan vil Peken, plis pase 1 400 lekòl primè ak segondè dwe bay omwen uit èdtan kou sou entèlijans atifisyèl chak ane, depi premye ane primè (laj 6 an). Men an menm tan, Lachin mete gwo règ ki entèdi timoun primè yo sèvi poukont yo ak zouti IA jeneratif pou fè devwa.",
+    contenu_ht: [
+      "Nan peyi Lachin, aprann konprann kijan entèlijans atifisyèl (IA) fonksyone kòmanse kounye a nan menm laj ak aprann li. Sou desizyon **Ministè Edikasyon Lachin (MOE)** an novanm 2024 ak plan **Komisyon Minisipal Edikasyon Peken** nan pou rantre septanm 2025 lan, plis pase **1 400 lekòl primè ak segondè** nan kapital la — ki gen anviwon **1,83 milyon elèv** — gen obligasyon pou bay **omwen uit èdtan kou IA chak ane**, depi premye ane primè a, vè **6 an**.",
+      "Dapre plan nasyonal Ministè Edikasyon an pibliye, objektif Lachin se fè edikasyon sou entèlijans atifisyèl vin jeneralize nan prèske tout lekòl primè ak segondè nan peyi a **nan lane 2030**.",
+      "## 1. Yon pwogram etap pa etap depi 6 an : dekouvri anvan pwograme",
+      "Dapre direktiv nasyonal me 2025 yo (*Guidelines for Artificial Intelligence General Education in Primary and Secondary Schools*), kou yo pa mande timoun 6 an ekri kòd konplèks :",
+      "* **Nan lekòl primè (depi 6 an) :** Elèv yo fè aktivite jwèt ak obsèvasyon pou konprann kijan yon machin rekonèt yon imaj oswa yon vwa ak pou yo wè yon algoritm pa gen santiman imen.",
+      "* **Nan kolèj :** Yo aprann lojik aprantisaj otomatik (*machine learning*) ak kijan pou yo verifye enfòmasyon kont fo nouvèl.",
+      "* **Nan lise :** Yo devlope pwojè pratik, modèl algoritmik ak refleksyon etik sou enpak teknoloji a.",
+      "## 2. Règ sevè kont « parès kognitif »",
+      "An me 2025 tou, Ministè Edikasyon Chinwa a pibliye yon gid espesyal sou IA jeneratif ki **entèdi elèv lekòl primè yo sèvi poukont yo ak IA jeneratif** pou fè devwa oswa ekri travay lekòl. Otorite yo vle evite sa sikoloji rele *cognitive offloading* — lè timoun nan kite machin nan reflechi nan plas li nan moman sèvo l ap bati memwa, langaj ak kapasite rezònman.",
+      "## 3. Sa UNESCO ak rechèch edikatif yo rekòmande",
+      "Nan kad *AI Competency Framework for Students* (out 2024), **UNESCO** ankouraje edikasyon sou IA depi primè sou kat poto : **yon vizyon ki mete moun nan sant la**, **etik ak vi prive**, **baz teknik yo** ak **kreyativite**. Konprann bonè ke yon robo se yon zouti ki ka fè erè pwoteje timoun nan, toutpandan jwèt reyèl, lekti sou papye ak prezans pwofesè a rete esansyèl.",
+      "Sources :\n[1] Ministè Edikasyon Repiblik Popilè Lachin (MOE, novanm 2024). Notice on Strengthening AI Education in Primary and Secondary Schools (objektif 2030).\n[2] Konsèy Zafè Leta Lachin / SCIO (www.gov.cn, 2025). Kou obligatwa IA omwen 8 èdtan chak ane nan Peken depi septanm 2025.\n[3] China Daily (2025). Plis pase 1 400 lekòl ak 1,83 milyon elèv nan Peken.\n[4] MOE Lachin (me 2025). Guidelines for AI General Education & Guide to Using Generative AI in Schools.\n[5] UNESCO (out 2024). AI Competency Framework for Students. https://www.unesco.org/en/articles/ai-competency-framework-students"
+    ],
+    titre_es: "En China, la inteligencia artificial se aprende desde los 6 años",
+    resume_es: "Desde septiembre de 2025 en Pekín, más de 1.400 escuelas primarias y secundarias deben impartir al menos ocho horas anuales de inteligencia artificial desde primer grado (6 años). Al mismo tiempo, China fija límites estrictos que prohíben al alumnado de primaria usar IA generativa de forma autónoma para sus tareas.",
+    contenu_es: [
+      "En China, aprender cómo funciona la inteligencia artificial comienza ahora a la misma edad que aprender a leer. Impulsada por el **Ministerio de Educación de China (MOE)** en noviembre de 2024 y desplegada por la **Comisión Municipal de Educación de Pekín** en septiembre de 2025, la medida exige a más de **1.400 escuelas primarias y secundarias** de la capital —con unos **1,83 millones de estudiantes**— ofrecer **al menos ocho horas lectivas de IA al año** desde el **primer curso de primaria, hacia los 6 años**.",
+      "Según la hoja de ruta oficial publicada por las autoridades educativas chinas, el objetivo nacional es lograr que la formación general en inteligencia artificial sea **prácticamente universal en todos los centros escolares del país para 2030**.",
+      "## 1. Un currículo progresivo desde los 6 años: descubrir antes de programar",
+      "De acuerdo con las directrices nacionales publicadas en mayo de 2025 (*Guidelines for Artificial Intelligence General Education in Primary and Secondary Schools*), la enseñanza se adapta al desarrollo cognitivo:",
+      "* **En primaria (desde los 6 años):** Predomina el **aprendizaje lúdico y experiencial**, observando cómo un sistema clasifica imágenes o sonidos para comprender que una máquina sigue datos y reglas, sin conciencia humana.",
+      "* **En secundaria básica:** Se profundiza en la **lógica del aprendizaje automático** y en el pensamiento crítico frente a sesgos y desinformación.",
+      "* **En bachillerato:** Se orienta hacia el **diseño práctico, la modelización algorítmica y la innovación ética**.",
+      "## 2. Límites estrictos frente a la «pereza cognitiva»",
+      "Al mismo tiempo, el Ministerio publicó en mayo de 2025 una guía específica sobre IA generativa que **prohíbe a los estudiantes de primaria utilizar herramientas de IA generativa abiertas por su cuenta** para deberes o evaluaciones escolares, y recuerda que la tecnología no debe sustituir al docente. La psicología educativa advierte contra la **descarga cognitiva excesiva**, que debilita la memoria de trabajo y la autonomía intelectual en plena infancia.",
+      "## 3. El respaldo del marco ético de la UNESCO",
+      "Esta estrategia dialoga con el *Marco de competencias en IA para estudiantes* de la **UNESCO** (agosto de 2024), que propone formar desde primaria en **mentalidad centrada en el ser humano**, **ética y privacidad**, **principios técnicos** y **diseño responsable**, preservando siempre la lectura, el juego y la interacción humana en el aula.",
+      "Sources :\n[1] Ministerio de Educación de China (MOE, noviembre de 2024). Notice on Strengthening AI Education in Primary and Secondary Schools (meta nacional 2030).\n[2] Consejo de Estado de China / SCIO (www.gov.cn, 2025). Cursos obligatorios de IA en Pekín (mínimo 8 horas anuales desde septiembre de 2025).\n[3] China Daily (2025). Más de 1.400 centros y ~1,83 millones de alumnos en Pekín.\n[4] MOE de China (mayo de 2025). Guidelines for AI General Education & Guide to Using Generative AI by Students.\n[5] UNESCO (agosto de 2024). AI Competency Framework for Students. https://www.unesco.org/en/articles/ai-competency-framework-students"
+    ]
+  },
+  {
+    id: "arreter-scroll-productivite",
+    urlStatique: "10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html",
+    aLaUne: false,
+    categorie: "Psychologie",
+    auteur: "Stanley Mazile",
+    date: "2026-12-05T16:20:00.000Z",
+    dateModif: "2026-12-05T16:20:00.000Z",
+    image: "/images/arreter-scroll-productivite.webp",
+    imageWidth: 1280,
+    imageHeight: 720,
+    imageAlt: "Personne concentrée à son bureau devant un carnet ouvert et un ordinateur portable, téléphone retourné et tenu à l'écart dans la lumière du matin",
+    motsCles: "arrêter le scroll, productivité, concentration, attention, smartphone, dopamine, détox numérique, résidu d'attention, psychologie cognitive, Educa-Psy",
+    titre: "10 règles pour arrêter le scroll et devenir plus productif",
+    resume: "Ouvrir son téléphone pour « deux minutes » et relever la tête quarante minutes plus tard : le défilement infini exploite nos circuits attentionnels. Voici 10 règles concrètes, appuyées par la psychologie cognitive et les neurosciences, pour reprendre le contrôle sur votre temps et retrouver une concentration durable.",
+    contenu: [
+      "Vous déverrouillez votre smartphone pour vérifier l'heure ou répondre à un message urgent, et trente minutes plus tard vous faites encore défiler des vidéos courtes sans vous rappeler pourquoi vous l'avez pris en main. Ce phénomène n'est pas un simple manque de volonté : les fils d'actualité infinis exploitent la **récompense variable**, le mécanisme même qui stimule la **dopamine** dans l'anticipation d'une nouveauté (Berridge et Robinson, 2016).",
+      "Bonne nouvelle : la psychologie expérimentale et les sciences du comportement ont testé des leviers simples pour casser cet automatisme sans renoncer à votre vie numérique. Voici **10 règles concrètes pour arrêter le scroll et devenir plus productif au quotidien**.",
+      "## 1. Éloigner physiquement le smartphone pendant les blocs de travail",
+      "Retourner son téléphone écran contre la table ne suffit pas. Dans une étude célèbre publiée dans le *Journal of the Association for Consumer Research*, Adrian Ward et ses collègues (2017) ont montré que la **simple présence du smartphone sur le bureau** — même éteint ou en silencieux — réduit la mémoire de travail et l'intelligence fluide disponible, car le cerveau dépense de l'énergie en continu pour inhiber l'envie de vérifier l'appareil. **Règle pratique :** posez votre téléphone dans une autre pièce ou dans un sac fermé pendant vos sessions de travail ou d'étude.",
+      "## 2. Passer l'écran en niveaux de gris (noir et blanc)",
+      "Les icônes rouges, badges de notification et vidéos saturées sont conçus pour capter le cortex visuel. Des études menées auprès d'étudiants (Holte et Ferraro, 2020 ; Dekker et Baumgartner, 2024) montrent que le passage en **mode niveaux de gris** réduit mécaniquement le temps d'écran quotidien de **20 à 38 minutes** et donne un plus grand sentiment de contrôle, car l'utilisateur referme plus vite chaque session devenue visuellement moins stimulante.",
+      "## 3. Couper toutes les notifications non humaines",
+      "Dans une expérience de Kostadin Kushlev, Jason Proulx et Elizabeth Dunn (2016), le simple fait de maintenir les alertes activées pendant une semaine provoque une hausse significative des symptômes d'**inattention** et d'agitation mentale, même chez des personnes sans trouble de l'attention. Désactivez toutes les alertes des réseaux sociaux, actualités et promotions ; ne conservez que les appels et messages directs de personnes réelles.",
+      "## 4. Éliminer le « résidu d'attention » grâce au monotâche",
+      "Chaque micro-coupure pour jeter un œil à un fil d'actualité coûte bien plus cher que les trente secondes passées sur l'écran. La chercheuse **Sophie Leroy** (2009) a démontré l'existence du **résidu d'attention** : lorsqu'on passe rapidement d'une tâche à une distraction puis qu'on revient à son travail, une partie de l'attention reste accrochée à la stimulation précédente, réduisant fortement la qualité de réflexion. Travaillez par blocs chronométrés (25 à 50 minutes) sur **une seule tâche définie**.",
+      "## 5. Remplacer la volonté par une règle « Si… alors… »",
+      "Se dire « je vais moins scroller aujourd'hui » reste trop vague pour résister à l'ennui ou au stress. En psychologie de l'autorégulation, **Peter Gollwitzer** (1999) a montré que les **intentions d'implémentation** sous forme *« Si X se produit, alors je fais Y »* décuplent la réussite. Exemple concret : *« Si je ressens l'envie d'ouvrir TikTok ou Instagram pendant mon travail, alors je bois un verre d'eau et j'écris la prochaine phrase de mon devoir. »*",
+      "## 6. Plafonner les réseaux sociaux à 30 minutes par jour",
+      "Plutôt qu'une interdiction totale souvent suivie d'un effet rebond, une étude expérimentale dirigée par Melissa Hunt et ses collègues (*Journal of Social and Clinical Psychology*, 2018) révèle que limiter l'usage des réseaux sociaux à environ **30 minutes par jour** pendant trois semaines entraîne une baisse significative de la **solitude** et des **symptômes dépressifs** tout en libérant plusieurs heures productives par semaine.",
+      "## 7. Ajouter une friction d'accès avant chaque application piège",
+      "Les applications les plus addictives sont accessibles en un seul tapotement sur l'écran d'accueil. Déplacez-les dans un dossier en dernière page, déconnectez-vous après usage ou imposez un minuteur d'ouverture de 10 secondes via le contrôle du temps d'écran : cette courte **friction intentionnelle** laisse le temps au cortex préfrontal de reprendre la main sur le réflexe automatique.",
+      "## 8. Préserver les 45 premières minutes du matin sans écran",
+      "Consulter son téléphone dès le réveil plonge immédiatement le cerveau en mode **réactif** (nouvelles anxiogènes, comparaisons sociales, messages des autres) avant même d'avoir fixé ses propres priorités. Consacrez les 30 à 45 premières minutes de la journée à l'hydratation, au mouvement, au petit-déjeuner ou à votre tâche la plus importante avant d'ouvrir le moindre fil social.",
+      "## 9. Instaurer un couvre-feu numérique avant de dormir",
+      "Le scroll nocturne dans le lit cumule deux effets délétères : la lumière des écrans retarde la sécrétion de **mélatonine** et fragmente le sommeil paradoxal (Chang et al., 2015, *PNAS*), tandis que la stimulation émotionnelle maintient l'éveil cognitif. Chargez votre téléphone hors de la chambre et remplacez les 30 dernières minutes par un livre papier ou quelques lignes dans un carnet. Un meilleur sommeil reste le premier multiplicateur de productivité du lendemain.",
+      "## 10. Reconstruire une « tolérance au calme » et remplacer l'habitude",
+      "On ne supprime pas une habitude de scroll par le vide : on la remplace par une récompense plus saine (carnet d'idées, marche de dix minutes, lecture, appel à un proche). Accepter deux minutes d'ennui dans une file d'attente sans sortir son téléphone réentraîne progressivement le cerveau à l'**attention profonde** — la compétence la plus rare et la plus rentable dans les études comme au travail.",
+      "Sources :\n[1] Ward, A. F., Duke, K., Gneezy, A. & Bos, M. W. (2017). « Brain Drain: The Mere Presence of One's Own Smartphone Reduces Available Cognitive Capacity », Journal of the Association for Consumer Research, 2(2), p. 140-154.\n[2] Kushlev, K., Proulx, J. & Dunn, E. W. (2016). « 'Silence Your Phones': Smartphone Notifications Increase Inattention and Hyperactivity Symptoms », Proceedings of the 2016 CHI Conference on Human Factors in Computing Systems.\n[3] Holte, A. J. & Ferraro, F. R. (2020) / Dekker, C. A. & Baumgartner, S. E. (2024). Études expérimentales sur la réduction du temps d'écran via le mode niveaux de gris.\n[4] Leroy, S. (2009). « Why is it so hard to do my work? The challenge of attention residue when switching between work tasks », Organizational Behavior and Human Decision Processes, 109(2), p. 168-181.\n[5] Hunt, M. G., Marx, R., Lipson, C. & Young, J. (2018). « No More FOMO: Limiting Social Media Decreases Loneliness and Depression », Journal of Social and Clinical Psychology, 37(10), p. 751-768.\n[6] Gollwitzer, P. M. (1999). « Implementation intentions: Strong effects of simple plans », American Psychologist, 54(7), p. 493-503.\n[7] Berridge, K. C. & Robinson, T. E. (2016). « Liking, wanting, and the incentive-sensitization theory of addiction », American Psychologist, 71(8), p. 670-679.\n[8] Chang, A.-M. et al. (2015). « Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness », PNAS, 112(4), p. 1232-1237."
+    ],
+    titre_en: "10 Science-Backed Rules to Stop Scrolling and Become More Productive",
+    resume_en: "Unlocking your phone 'for two minutes' and looking up forty minutes later is not a failure of willpower — infinite feeds exploit our attention circuitry. Here are 10 practical rules backed by cognitive psychology and neuroscience to break the scrolling habit and reclaim deep productivity.",
+    contenu_en: [
+      "You pick up your smartphone to check the time or answer one message, and thirty minutes later you are still swiping through short videos. Infinite feeds are engineered around **variable rewards**, driving **dopamine** anticipation loops (Berridge & Robinson, 2016). Fortunately, behavioral science offers concrete ways to break the loop and rebuild sustained focus.",
+      "## 1. Put Your Phone in Another Room During Focus Blocks",
+      "Even turned face down on your desk, a smartphone taxes working memory and fluid intelligence because your brain expends effort inhibiting the urge to check it (Ward et al., 2017, *Journal of the Association for Consumer Research*). Leave it in another room or inside a closed bag during study and deep-work blocks.",
+      "## 2. Switch Your Screen to Grayscale",
+      "Removing bright badges and saturated visuals weakens screen pull. Controlled experiments (Holte & Ferraro, 2020; Dekker & Baumgartner, 2024) show grayscale mode cuts daily screen time by roughly **20 to 38 minutes** and boosts perceived control.",
+      "## 3. Mute All Non-Human Notifications",
+      "Kushlev, Proulx, and Dunn (2016) demonstrated that active smartphone alerts trigger measurable spikes in **inattention and mental restlessness** even in healthy adults. Turn off social, news, and promo alerts; keep only real human calls and direct messages.",
+      "## 4. Protect Single-Tasking Against 'Attention Residue'",
+      "Every quick feed check leaves behind **attention residue** (Sophie Leroy, 2009), keeping part of your working memory stuck on the distraction instead of your main task. Use clear 25-to-50-minute single-task timers.",
+      "## 5. Replace Vague Willpower With an 'If–Then' Plan",
+      "Peter Gollwitzer (1999) showed that **implementation intentions** (*'If situation X occurs, then I do Y'*) dramatically improve self-regulation. Example: *'If I feel the urge to open social media during work, then I take a sip of water and write one sentence.'*",
+      "## 6. Cap Social Media at 30 Minutes a Day",
+      "In a randomized trial, Hunt et al. (2018) found that limiting social media to **30 minutes daily** for three weeks significantly reduced **loneliness and depressive symptoms** while freeing up hours each week.",
+      "## 7. Add Friction Before Tempting Apps",
+      "Move scrolling apps off your home screen, log out after sessions, or enable a 10-second app-delay timer so your deliberate goals override automatic thumb habits.",
+      "## 8. Keep the First 45 Minutes of Your Morning Screen-Free",
+      "Checking feeds upon waking pushes your brain into reactive stress before you set daily priorities. Protect your first morning window for movement, breakfast, or your top task.",
+      "## 9. Set a Digital Curfew Outside the Bedroom",
+      "Evening light-emitting screens suppress melatonin and impair next-morning alertness (Chang et al., 2015, *PNAS*). Charge your phone outside your bedroom and read on paper before sleep.",
+      "## 10. Rebuild Tolerance for Quiet Boredom",
+      "Instead of eliminating screen habits into a void, replace micro-scroll moments in queues or breaks with a small notebook, a short walk, or deep breathing—retraining your brain for sustained concentration.",
+      "Sources :\n[1] Ward, A. F., Duke, K., Gneezy, A. & Bos, M. W. (2017). « Brain Drain: The Mere Presence of One's Own Smartphone Reduces Available Cognitive Capacity », Journal of the Association for Consumer Research, 2(2).\n[2] Kushlev, K., Proulx, J. & Dunn, E. W. (2016). « Silence Your Phones: Smartphone Notifications Increase Inattention and Hyperactivity Symptoms », CHI 2016.\n[3] Holte, A. J. & Ferraro, F. R. (2020) / Dekker, C. A. & Baumgartner, S. E. (2024). Grayscale smartphone screen-time interventions.\n[4] Leroy, S. (2009). « Why is it so hard to do my work? The challenge of attention residue when switching between work tasks », OBHDP, 109(2).\n[5] Hunt, M. G. et al. (2018). « No More FOMO: Limiting Social Media Decreases Loneliness and Depression », Journal of Social and Clinical Psychology, 37(10).\n[6] Gollwitzer, P. M. (1999). « Implementation intentions: Strong effects of simple plans », American Psychologist, 54(7).\n[7] Chang, A.-M. et al. (2015). « Evening use of light-emitting eReaders negatively affects sleep », PNAS, 112(4)."
+    ],
+    titre_ht: "10 règ pou w sispann scrolle epi vin pi pwodiktif chak jou",
+    resume_ht: "Ou pran telefòn ou pou « de minit » epi ou leve tèt ou karant minit apre : defilman san fen an eksplwate sikui atansyon sèvo a. Men 10 règ konkrè ki baze sou sikoloji kognitif pou w reprann kontwòl tan w ak konsantrasyon w.",
+    contenu_ht: [
+      "Lè w louvri telefòn ou pou w gade lè a epi ou pase trant minit ap scrolle videyo, se pa sèlman yon pwoblèm volonte : rezo sosyal yo sèvi ak rekonpans enprevizib ki aktive **dopamine** (Berridge ak Robinson, 2016). Men **10 règ syantifik** pou w sispann scrolle epi vin pi pwodiktif :",
+      "## 1. Mete telefòn nan nan yon lòt chanm lè w ap travay",
+      "Menm lè l vire tèt anba sou biwo a, prezans telefòn nan pran yon pati nan memwa travay sèvo a (Ward et al., 2017). Kite l nan yon lòt chanm oswa nan yon sak fèmen pandan sesyon etid ou yo.",
+      "## 2. Mete ekran an an nwa e blan",
+      "Etid yo (Holte ak Ferraro, 2020 ; Dekker ak Baumgartner, 2024) montre mòd gri a koupe tan ekran chak jou ant **20 ak 38 minit** paske aplikasyon yo vin mwens atiran vizyèlman.",
+      "## 3. Koupe tout notifikasyon ki pa soti nan moun reyèl",
+      "Kushlev et al. (2016) montre alèt san rete yo ogmante mank konsantrasyon ak ajitasyon mantal. Kite sèlman apèl ak mesaj dirèk moun enpòtan yo.",
+      "## 4. Fè yon sèl travay alafwa pou evite « rès atansyon »",
+      "Chak ti koudèy sou telefòn nan kite yon **rès atansyon** (Sophie Leroy, 2009) ki ralanti sèvo a lè w retounen nan travay ou. Travay pa blòk 25 a 50 minit san koupe.",
+      "## 5. Sèvi ak yon règ « Si… lè sa a… »",
+      "Peter Gollwitzer (1999) montre plan presi *« Si mwen anvi louvri TikTok pandan m ap etidye, lè sa a m ap bwè yon vè dlo epi ekri yon fraz »* miltipliye siksè kont distraksyon.",
+      "## 6. Limite rezo sosyal yo a 30 minit pa jou",
+      "Hunt et al. (2018) demontre limite rezo sosyal a 30 minit pa jou pandan twa semèn diminye santiman solitid ak sentòm depresyon.",
+      "## 7. Ajoute friksyon anvan aplikasyon ki pi pran tan w yo",
+      "Retire yo sou premye ekran an oswa mete yon delè 10 segonn anvan yo louvri pou w ka reflechi anvan w antre.",
+      "## 8. Pwoteje premye 45 minit maten an san ekran",
+      "Evite plonje nan nouvèl ak mesaj lè w fèk leve anvan w kòmanse priyorite pa w pou jounen an.",
+      "## 9. Kite telefòn nan deyò chanm nan lannuit",
+      "Limyè ekran lannuit deregle melatonin ak dòmi (Chang et al., 2015, *PNAS*). Li yon liv sou papye anvan w dòmi pou w leve ak tout enèji w.",
+      "## 10. Ranplase abitid scroll la ak poz ki fè w byen",
+      "Pote yon ti kaye, fè yon ti mache oswa pran yon poz respirasyon olye w rale telefòn nan chak fwa w ap tann.",
+      "Sources :\n[1] Ward, A. F. et al. (2017). Journal of the Association for Consumer Research, 2(2).\n[2] Kushlev, K., Proulx, J. & Dunn, E. W. (2016). CHI 2016.\n[3] Holte, A. J. & Ferraro, F. R. (2020) / Dekker, C. A. & Baumgartner, S. E. (2024).\n[4] Leroy, S. (2009). OBHDP, 109(2).\n[5] Hunt, M. G. et al. (2018). Journal of Social and Clinical Psychology, 37(10).\n[6] Gollwitzer, P. M. (1999). American Psychologist, 54(7).\n[7] Chang, A.-M. et al. (2015). PNAS, 112(4)."
+    ],
+    titre_es: "10 reglas para dejar de hacer scroll y volverte más productivo",
+    resume_es: "Desbloquear el móvil «para dos minutos» y levantar la vista cuarenta minutos después no es solo falta de voluntad: el scroll infinito explota los circuitos de recompensa del cerebro. Aquí tienes 10 reglas respaldadas por la psicología cognitiva para recuperar tu enfoque y multiplicar tu productividad.",
+    contenu_es: [
+      "Desbloqueas el teléfono para mirar la hora y media hora después sigues deslizando vídeos cortos sin parar. Los feeds infinitos aprovechan las **recompensas variables** que disparan la **dopamina** (Berridge y Robinson, 2016). La psicología experimental ofrece estrategias claras para romper este automatismo.",
+      "## 1. Deja el teléfono en otra habitación mientras trabajas",
+      "Incluso boca abajo y en silencio sobre el escritorio, la mera presencia del móvil consume memoria de trabajo y capacidad cognitiva (Ward et al., 2017). Apártalo físicamente durante tus bloques de concentración.",
+      "## 2. Activa la pantalla en escala de grises",
+      "Eliminar colores llamativos e iconos saturados reduce el atractivo visual del dispositivo y recorta el uso diario entre **20 y 38 minutos** (Holte y Ferraro, 2020; Dekker y Baumgartner, 2024).",
+      "## 3. Silencia todas las notificaciones no humanas",
+      "Kushlev, Proulx y Dunn (2016) demostraron que las alertas continuas elevan la **inatención y la inquietud mental**. Conserva únicamente llamadas y mensajes directos de personas reales.",
+      "## 4. Protege el enfoque único frente al «residuo de atención»",
+      "Cada microinterrupción deja un **residuo de atención** (Sophie Leroy, 2009) que deteriora la tarea principal al volver. Trabaja en bloques cronometrados de 25 a 50 minutos sin cambiar de actividad.",
+      "## 5. Sustituye la fuerza de voluntad por un plan «Si… entonces…»",
+      "Peter Gollwitzer (1999) demostró que las **intenciones de implementación** (*«Si siento ganas de abrir redes mientras estudio, entonces bebo agua y escribo una frase más»*) multiplican el autocontrol.",
+      "## 6. Limita las redes sociales a 30 minutos al día",
+      "Hunt et al. (2018) observaron que restringir el uso a **30 minutos diarios** durante tres semanas reduce significativamente la **soledad y los síntomas depresivos**.",
+      "## 7. Añade fricción antes de abrir las aplicaciones adictivas",
+      "Quítalas de la pantalla principal o configura un retardo de 10 segundos para que tu decisión consciente frene el gesto automático.",
+      "## 8. Reserva los primeros 45 minutos de la mañana sin pantallas",
+      "Mirar el móvil nada más despertar pone al cerebro en modo reactivo antes de definir tus prioridades del día.",
+      "## 9. Establece un toque de queda digital fuera del dormitorio",
+      "La luz de las pantallas por la noche frena la melatonina y perjudica la alerta matutina (Chang et al., 2015, *PNAS*). Carga el teléfono fuera de tu cuarto y lee en papel antes de dormir.",
+      "## 10. Entrena la tolerancia al silencio y reemplaza el hábito",
+      "Sustituye los momentos de espera con una libreta, una breve caminata o lectura para devolverle al cerebro su capacidad de concentración profunda.",
+      "Sources :\n[1] Ward, A. F. et al. (2017). Journal of the Association for Consumer Research, 2(2).\n[2] Kushlev, K., Proulx, J. & Dunn, E. W. (2016). CHI 2016.\n[3] Holte, A. J. & Ferraro, F. R. (2020) / Dekker, C. A. & Baumgartner, S. E. (2024).\n[4] Leroy, S. (2009). OBHDP, 109(2).\n[5] Hunt, M. G. et al. (2018). Journal of Social and Clinical Psychology, 37(10).\n[6] Gollwitzer, P. M. (1999). American Psychologist, 54(7).\n[7] Chang, A.-M. et al. (2015). PNAS, 112(4)."
+    ]
   }
 ];
 // Migration terminée le 28 novembre 2026 : tous les articles vivent désormais
 // dans Firestore (collection « articles ») et sont gérés depuis la page admin.
 // Les pages statiques portent l’identifiant du document Firestore correspondant.
 
-const IMAGE_EDUCATION_PROVINCE_SVG = "images/education-province.svg";
-const ALT_EDUCATION_PROVINCE_FR = "Illustration de l'accès à l'éducation de qualité dans nos villes de province : élèves, salle de classe et livres ouverts";
-
-function estUrlImgbb(url) {
-  return typeof url === "string" && /https?:\/\/(?:i\.)?(?:ibb\.co|imgbb\.com)\//i.test(url);
-}
-
-function convertirLienLocalEnWebp(url) {
-  if (typeof url !== "string") return url;
-  return url.replace(
-    /(^|\/)(images\/(?:education[124]|gta6-lancement|gta6-manette-ps5|gta6-vice-city-miami))\.(?:png|jpe?g)(?=$|[?#])/gi,
-    "$1$2.webp"
-  );
-}
-
-function remplacerUrlImgbb(url, article) {
-  if (!estUrlImgbb(url)) return convertirLienLocalEnWebp(url);
-  if (/odd/i.test(url)) return IMAGE_EDUCATION_PROVINCE_SVG;
-  if (/education4/i.test(url)) return "images/education4.webp";
-  const slug = slugifyCategorie((article && article.categorie) || "");
-  return slug === "education" ? IMAGE_EDUCATION_PROVINCE_SVG : "images/image2.webp";
-}
-
-function nettoyerImgbbDansTexte(texte, article) {
-  if (typeof texte !== "string") return texte;
-  return texte
-    .replace(/!\[([^\]]*)\]\((https?:\/\/(?:i\.)?(?:ibb\.co|imgbb\.com)\/[^\s)]+)\)/gi, (_, altBrut, urlBrut) => {
-      const altPropre = (altBrut || "").trim();
-      const estArticleProvince = /province/i.test((article && article.titre) || "") || /odd/i.test(urlBrut);
-      const altFinal = (estArticleProvince && (!altPropre || /^éducation de qualité$/i.test(altPropre)))
-        ? ALT_EDUCATION_PROVINCE_FR
-        : (altPropre || ALT_EDUCATION_PROVINCE_FR);
-      return `![${altFinal}](${remplacerUrlImgbb(urlBrut, article)})`;
-    })
-    .replace(/https?:\/\/(?:i\.)?(?:ibb\.co|imgbb\.com)\/[^\s)"']+/gi, (urlBrut) => remplacerUrlImgbb(urlBrut, article))
-    .replace(/(\/?images\/(?:education[124]|gta6-lancement|gta6-manette-ps5|gta6-vice-city-miami))\.(?:png|jpe?g)/gi, "$1.webp");
-}
-
 function normaliserArticle(article) {
   if (!article) return article;
-  const articleNorm = {
+  return {
     ...article,
     categorie: normaliserCategorieArticle(article.categorie)
   };
-  if (typeof articleNorm.image === "string") {
-    articleNorm.image = estUrlImgbb(articleNorm.image)
-      ? remplacerUrlImgbb(articleNorm.image, articleNorm)
-      : convertirLienLocalEnWebp(articleNorm.image);
-  }
-  for (const champContenu of ["contenu", "contenu_en", "contenu_ht", "contenu_es"]) {
-    const val = articleNorm[champContenu];
-    if (Array.isArray(val)) {
-      articleNorm[champContenu] = val.map(bloc => nettoyerImgbbDansTexte(bloc, articleNorm));
-    } else if (typeof val === "string") {
-      articleNorm[champContenu] = nettoyerImgbbDansTexte(val, articleNorm);
-    }
-  }
-  return articleNorm;
 }
 
 function slugifyCategorie(categorie) {
@@ -518,25 +690,6 @@ function obtenirImageArticle(article) {
   if (article && article.image && typeof article.image === "string" && article.image.trim()) {
     return article.image.trim();
   }
-  const titre = ((article && article.titre) || "").toLowerCase();
-  if (titre.includes("fanm") || titre.includes("genre") || titre.includes("violence") || titre.includes("femme") || titre.includes("grand-goave")) {
-    return "images/Fanm.webp";
-  }
-  if (titre.includes("gpt") || titre.includes("astra") || titre.includes("ia") || titre.includes("intelligence artificielle") || titre.includes("affective") || titre.includes("dependance")) {
-    return "images/image2.webp";
-  }
-  if (titre.includes("kenscoff") || titre.includes("crise") || titre.includes("massacre") || titre.includes("etat")) {
-    return "images/Droit.webp";
-  }
-  if (titre.includes("rentree") || titre.includes("scolaire") || titre.includes("ecole")) {
-    return "images/Ecole.webp";
-  }
-
-  // Fallback par catégorie
-  const slug = slugifyCategorie((article && article.categorie) || "");
-  if (slug === "education") return "images/Ecole.webp";
-  if (slug === "psychologie") return "images/image2.webp";
-
   return "images/logo.webp";
 }
 

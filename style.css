@@ -157,7 +157,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .spectrum-seg.s-psychologie { background: var(--couleur-psychologie-texte); }
 
 /* ============================================================
-   ÉTIQUETTES (tags) DE RUBRIQUE / INSOLITE & SAVOIR
+   ÉTIQUETTES (tags) DE RUBRIQUE / ANNONCES, INSOLITE & BON À SAVOIR
    ============================================================ */
 .tag {
   display: inline-block;
@@ -172,6 +172,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .tag-education { background: var(--couleur-education-fond); color: var(--couleur-education-texte); }
 .tag-psychologie { background: var(--couleur-psychologie-fond); color: var(--couleur-psychologie-texte); }
+.tag-annonces { background: var(--couleur-bien-etre-fond); color: var(--couleur-bien-etre-texte); }
 .tag-savoir { background: var(--couleur-emploi-fond); color: var(--couleur-or-fonce); }
 .tag-insolite { background: var(--couleur-emotions-fond); color: var(--couleur-emotions-texte); }
 
@@ -499,6 +500,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   flex-direction: column;
 }
 .job-card--compact { background: var(--couleur-fond); }
+.job-card.type-annonces { border-top-color: var(--couleur-bien-etre-texte); }
 .job-card.type-savoir { border-top-color: var(--couleur-or-fonce); }
 .job-card.type-insolite { border-top-color: var(--couleur-emotions-texte); }
 

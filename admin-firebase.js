@@ -312,7 +312,7 @@ async function enregistrerArticle(e) {
 }
 
 /* ============================================================
-   RUBRIQUES (Collection Firestore "emplois" : Insolite / Savoir)
+   RUBRIQUES (Collection Firestore "emplois" : Annonces / Insolite / Bon à savoir)
    ============================================================ */
 
 let cacheEmplois = [];
@@ -353,7 +353,8 @@ function remplirFormEmploi(o) {
 
   if (elTitre) elTitre.value = o.titre || "";
   if (elType) {
-    const typeVal = o.type || "Insolite";
+    const brut = (o.type || "Insolite").trim();
+    const typeVal = brut.toLowerCase() === "savoir" ? "Bon à savoir" : brut;
     const existeOption = Array.from(elType.options).some(opt => opt.value === typeVal);
     if (!existeOption && typeVal) {
       const opt = document.createElement("option");
@@ -405,7 +406,7 @@ async function rafraichirListeEmplois() {
       <div class="admin-liste-item">
         <div>
           <div class="admin-liste-item-titre">${echapperHTML(o.titre) || "(sans titre)"}</div>
-          <div class="admin-liste-item-meta">${echapperHTML(o.type || "Savoir")}${o.organisation ? " · " + echapperHTML(o.organisation) : ""}${o.lieu ? " · " + echapperHTML(o.lieu) : ""} · ${formaterDateAffichage(o.datePublication)}</div>
+          <div class="admin-liste-item-meta">${echapperHTML(o.type === "Savoir" || !o.type ? "Bon à savoir" : o.type)}${o.organisation ? " · " + echapperHTML(o.organisation) : ""}${o.lieu ? " · " + echapperHTML(o.lieu) : ""} · ${formaterDateAffichage(o.datePublication)}</div>
         </div>
         <div class="admin-liste-actions">
           <button type="button" data-id="${o.id}" class="btn-modif-emp">Modifier</button>

@@ -2,22 +2,19 @@
    EDUCA-PSY — sw.js (Service Worker PWA)
    ============================================================ */
 
-const CACHE_NAME = 'educapsy-v21';
+const CACHE_NAME = 'educapsy-v23';
 const ASSETS_A_METTRE_EN_CACHE = [
   '/',
   '/index.html',
   '/article.html',
   '/articles.html',
-  '/changer-une-habitude.html',
-  '/stress-pas-toujours-ennemi.html',
-  '/devoirs-utiles-ou-pas.html',
-  '/dormir-pour-apprendre.html',
-  '/baillement-contagieux.html',
+  '/10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html',
+  '/l-intelligence-artificielle-s-apprend-des-l-age-de-6-ans-en-chine.html',
   '/gta-6-psychologie.html',
   '/crises-en-haiti-depression-idees-suicidaires-reseaux-sociaux.html',
   '/haiti-medecins-et-psychologues-penurie-critique.html',
-  '/biais-psychologiques.html',
   '/emplois.html',
+  '/education-numerique-bien-etre-ue-algorithmes-addictifs.html',
   '/ia-voix-depression.html',
   '/parole-par-la-pensee.html',
   '/tuteur-ia-harvard.html',
@@ -34,27 +31,20 @@ const ASSETS_A_METTRE_EN_CACHE = [
   '/favicon.ico',
   '/favicon-48.png',
   '/icon-192.png',
-  '/images/changer-habitude.webp',
-  '/images/stress-energie.webp',
-  '/images/devoirs-ecole.webp',
-  '/images/sommeil-memoire.webp',
-  '/images/baillement-contagieux.webp',
+  '/images/ue-algorithmes-addictifs.webp',
   '/images/ia-voix-depression.webp',
   '/images/parole-pensee-bci.webp',
   '/images/tuteur-ia-harvard.webp',
   '/images/cerveau-lavage-sommeil.webp',
   '/images/rejoyn-therapie-numerique.webp',
+  '/images/arreter-scroll-productivite.webp',
+  '/images/chine-ia-ecole-primaire.webp',
   '/images/gta6-lancement.webp',
   '/images/gta6-vice-city-miami.webp',
   '/images/gta6-manette-ps5.webp',
   '/images/haiti-depression-reseaux.webp',
   '/images/haiti-medecins-psychologues.webp',
-  '/images/biais-psychologiques-couverture.webp',
   '/images/stanley-mazile.webp',
-  '/assets/aistudio/Biais_de_confirmation_12554662.svg',
-  '/assets/aistudio/Biais_de_disponibilit__1e793a81.svg',
-  '/assets/aistudio/Biais_de_n_gativit__2031562b.svg',
-  '/assets/aistudio/Effet_Dunning-Kruger_a0d47c50.svg',
   '/manifest.json'
 ];
 

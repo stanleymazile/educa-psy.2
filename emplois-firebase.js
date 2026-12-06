@@ -1,5 +1,5 @@
 /* ============================================================
-   EDUCA-PSY — emplois-firebase.js (Rubriques : Insolite / Savoir)
+   EDUCA-PSY — emplois-firebase.js (Rubriques : Annonces / Insolite / Bon à savoir)
    ============================================================ */
 
 import { db } from "./firebase-config.js";
@@ -15,9 +15,29 @@ const MOIS_FR = [
 const NB_APERCU_ACCUEIL = 3;
 const TAILLE_PAGE_EMPLOIS = 9;
 
-const FICHES_SAVOIR_INTEGREES = [];
-// Migration terminée le 28 novembre 2026 : toutes les fiches Rubriques vivent
-// désormais dans Firestore (collection « emplois ») et sont gérées depuis la page admin.
+const FICHES_SAVOIR_INTEGREES = [
+  {
+    id: "ue-algorithmes-addictifs",
+    type: "Annonces",
+    url: "education-numerique-bien-etre-ue-algorithmes-addictifs.html",
+    image: "/images/ue-algorithmes-addictifs.webp",
+    organisation: "Educa-Psy",
+    lieu: "Éducation numérique & Bien-être",
+    lieu_en: "Digital Education & Well-being",
+    lieu_ht: "Edikasyon dijital ak Byennèt",
+    lieu_es: "Educación digital y Bienestar",
+    datePublication: "2026-12-05T16:45:00.000Z",
+    titre: "Éducation numérique et bien-être : l'Union européenne déclare la guerre aux algorithmes addictifs",
+    titre_en: "Digital education and well-being: the European Union declares war on addictive algorithms",
+    titre_ht: "Edikasyon dijital ak byennèt : Inyon Ewopeyèn deklare lagè kont algoritm ki kreye depandans yo",
+    titre_es: "Educación digital y bienestar: la Unión Europea declara la guerra a los algoritmos adictivos",
+    resume: "L'Union européenne renforce son action réglementaire contre le défilement infini, la lecture automatique et les flux algorithmiques addictifs afin de protéger l'attention et le bien-être numérique des jeunes.",
+    resume_en: "The European Union is stepping up regulatory action against infinite scroll, autoplay, and addictive algorithmic feeds to protect young people's attention and digital well-being.",
+    resume_ht: "Inyon Ewopeyèn ap ranfòse mezi regilasyon kont defilman san fen, lekti otomatik ak algoritm ki kreye depandans pou pwoteje atansyon ak byennèt dijital jèn yo.",
+    resume_es: "La Unión Europea refuerza su acción normativa contra el desplazamiento infinito, la reproducción automática y los algoritmos adictivos para proteger la atención y el bienestar digital de los jóvenes.",
+    description: "L'Union européenne accélère son offensive contre les interfaces numériques conçues pour capter l'attention de manière prolongée, en particulier auprès des enfants et des adolescents.\n\n## Les fonctionnalités directement visées par Bruxelles\n\nDans le cadre de l'application du règlement sur les services numériques (Digital Services Act — DSA), la Commission européenne cible plusieurs mécanismes jugés addictifs sur les grandes plateformes sociales et vidéo :\n\n- Le défilement infini (infinite scroll), qui supprime les points d'arrêt naturels de lecture ;\n- La lecture automatique des vidéos en continu (autoplay) ;\n- Les notifications push répétées destinées à provoquer un retour immédiat sur l'application ;\n- Les fils de recommandation hyper-personnalisés qui encouragent une navigation passive et prolongée ;\n- L'absence ou la faiblesse des réglages protecteurs activés par défaut pour les comptes de mineurs.\n\n## Des procédures déjà engagées et un cadre législatif renforcé\n\nEn 2026, la Commission européenne a franchi de nouvelles étapes dans ses procédures visant les grandes plateformes, à commencer par TikTok, ainsi que dans ses contrôles continus auprès d'acteurs majeurs comme Instagram, Facebook et YouTube. Bruxelles prépare également de nouveaux textes, dont le Digital Fairness Act et les travaux autour de la protection renforcée des mineurs en ligne, afin d'inscrire explicitement la lutte contre la conception addictive (addictive design) dans le droit européen.\n\n## Ce que cela change pour l'éducation numérique\n\n- Pour les élèves et les étudiants : des plateformes tenues de proposer des limites de temps effectives, des pauses visibles et des comptes moins intrusifs par défaut ;\n- Pour les familles et les écoles : des outils de contrôle parental et de gestion du temps d'écran plus clairs, accompagnés de repères pour favoriser un usage équilibré des écrans."
+  }
+];
 
 let cacheEmplois = null;
 let promesseChargement = null;
@@ -43,21 +63,31 @@ function retirerAccents(texte) {
   return String(texte || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
-function estTypeValide(type) {
+function normaliserCleType(type) {
   const norm = retirerAccents(type).toLowerCase().trim();
-  return norm === "insolite" || norm === "savoir";
+  if (norm === "annonces" || norm === "annonce") return "annonces";
+  if (norm === "insolite") return "insolite";
+  if (norm === "savoir" || norm === "bon a savoir") return "bon a savoir";
+  return norm;
+}
+
+function estTypeValide(type) {
+  const cle = normaliserCleType(type);
+  return cle === "annonces" || cle === "insolite" || cle === "bon a savoir";
 }
 
 function slugifyType(type) {
-  const norm = retirerAccents(type).toLowerCase().trim();
-  if (norm === "insolite") return "insolite";
+  const cle = normaliserCleType(type);
+  if (cle === "annonces") return "annonces";
+  if (cle === "insolite") return "insolite";
   return "savoir";
 }
 
 function libelleType(type) {
-  const norm = retirerAccents(type).toLowerCase().trim();
-  if (norm === "insolite") return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_insolite") : "Insolite";
-  return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_savoir") : "Savoir";
+  const cle = normaliserCleType(type);
+  if (cle === "annonces") return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_annonces") : "Annonces";
+  if (cle === "insolite") return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_insolite") : "Insolite";
+  return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_savoir") : "Bon à savoir";
 }
 
 function formaterDateFirestore(valeur) {
@@ -69,7 +99,7 @@ function formaterDateFirestore(valeur) {
 
 function correspondType(typeItem, typeFiltre) {
   if (!typeFiltre || typeFiltre === "Tous") return true;
-  return retirerAccents(typeItem).toLowerCase().trim() === retirerAccents(typeFiltre).toLowerCase().trim();
+  return normaliserCleType(typeItem) === normaliserCleType(typeFiltre);
 }
 
 function formaterInline(texte) {
@@ -422,13 +452,13 @@ async function initEmploiDetailPage() {
   }
 
   const redirectionsStatiques = {
+    "ue-algorithmes-addictifs": "education-numerique-bien-etre-ue-algorithmes-addictifs.html",
     "ia-voix-depression": "ia-voix-depression.html",
     "parole-par-la-pensee": "parole-par-la-pensee.html",
     "tuteur-ia-harvard": "tuteur-ia-harvard.html",
     "cerveau-lavage-sommeil": "cerveau-lavage-sommeil.html",
     "rejoyn-application-depression": "rejoyn-application-depression.html",
-    "dissonance-cognitive": "dissonance-cognitive.html",
-    "baillement-contagieux": "baillement-contagieux.html"
+    "dissonance-cognitive": "dissonance-cognitive.html"
   };
 
   if (redirectionsStatiques[id]) {
@@ -438,17 +468,19 @@ async function initEmploiDetailPage() {
 
   zone.innerHTML = `<div class="squelette"><div class="squelette-ligne courte"></div><div class="squelette-ligne titre"></div><div class="squelette-ligne"></div><div class="squelette-ligne"></div></div>`;
 
-  let item = null;
-  try {
-    const snap = await getDoc(doc(db, "emplois", id));
-    if (snap.exists()) {
-      const data = snap.data();
-      if (estTypeValide(data.type)) {
-        item = { id: snap.id, ...data };
+  let item = FICHES_SAVOIR_INTEGREES.find(f => f.id === id) || null;
+  if (!item) {
+    try {
+      const snap = await getDoc(doc(db, "emplois", id));
+      if (snap.exists()) {
+        const data = snap.data();
+        if (estTypeValide(data.type)) {
+          item = { id: snap.id, ...data };
+        }
       }
+    } catch (err) {
+      console.error("Erreur Firestore (détail Rubriques) :", err);
     }
-  } catch (err) {
-    console.error("Erreur Firestore (détail Rubriques) :", err);
   }
 
   if (!item) {
@@ -493,7 +525,7 @@ async function initEmploiDetailPage() {
 
       <header class="article-header">
         <div class="article-kicker-wrap">
-          <a href="emplois.html?type=${encodeURIComponent(item.type || "Savoir")}" class="article-kicker">
+          <a href="emplois.html?type=${encodeURIComponent(normaliserCleType(item.type) === "bon a savoir" ? "Bon à savoir" : (item.type || "Bon à savoir"))}" class="article-kicker">
             <span class="kicker-dot"></span>
             ${echapperHTML(badge)}
           </a>

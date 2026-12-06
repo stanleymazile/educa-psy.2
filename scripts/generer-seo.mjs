@@ -106,43 +106,21 @@ function absolutiserImage(url) {
 }
 function obtenirImageArticle(article) {
   if (article && article.image && typeof article.image === "string" && article.image.trim()) return article.image.trim();
-  const titre = ((article && article.titre) || "").toLowerCase();
-  if (titre.includes("fanm") || titre.includes("genre") || titre.includes("violence") || titre.includes("femme") || titre.includes("grand-goave")) return "images/Fanm.webp";
-  if (titre.includes("gpt") || titre.includes("astra") || titre.includes("ia") || titre.includes("intelligence artificielle")) return "images/image2.webp";
-  if (titre.includes("kenscoff") || titre.includes("crise") || titre.includes("massacre") || titre.includes("etat")) return "images/Droit.webp";
-  if (titre.includes("rentree") || titre.includes("scolaire") || titre.includes("ecole")) return "images/Ecole.webp";
-  const slug = slugifyCategorie((article && article.categorie) || "");
-  if (slug === "education") return "images/Ecole.webp";
-  return "images/image2.webp";
+  return "images/logo.webp";
 }
 
 const DIMENSIONS_IMAGES_CONNUES = {
-  "09685jfPoblacion_Schools_Floods_Children_Highway_Moncada_Tarlacfvf_33.JPG": [1280, 960],
-  "Defense.gov_photo_essay_110616-D-BC253-012.jpg": [1280, 853],
-  "Haiti_Relief_efforts_DVIDS241099.jpg": [1280, 852],
-  "Having_a_laugh_on_the_trail_(53450801837).jpg": [1280, 853],
-  "People_walking_on_a_street_in_Copenhagen.jpg": [1280, 720],
-  "Primary_Laos.jpg": [1280, 960],
-  "White_House_wearing_AIDS_red_ribbon_on_2021_World_AIDS_Day.jpg": [1280, 853],
-  "/images/Ecole.webp": [1280, 853],
-  "/images/baillement-contagieux.webp": [1280, 853],
-  "/images/biais-psychologiques-couverture.webp": [1280, 853],
+  "/images/arreter-scroll-productivite.webp": [1280, 720],
   "/images/cerveau-lavage-sommeil.webp": [1280, 714],
-  "/images/changer-habitude.webp": [1280, 853],
-  "/images/devoirs-ecole.webp": [1280, 961],
-  "/images/education1.webp": [1280, 804],
-  "/images/education2.webp": [1280, 738],
-  "/images/education4.webp": [1280, 853],
+  "/images/chine-ia-ecole-primaire.webp": [1280, 720],
   "/images/gta6-lancement.webp": [1280, 853],
   "/images/haiti-depression-reseaux.webp": [1280, 720],
   "/images/haiti-medecins-psychologues.webp": [1280, 720],
   "/images/ia-voix-depression.webp": [1280, 714],
-  "/images/image2.webp": [1080, 1080],
   "/images/parole-pensee-bci.webp": [1280, 714],
   "/images/rejoyn-therapie-numerique.webp": [1280, 714],
-  "/images/sommeil-memoire.webp": [1280, 853],
-  "/images/stress-energie.webp": [1280, 853],
-  "/images/tuteur-ia-harvard.webp": [1280, 714]
+  "/images/tuteur-ia-harvard.webp": [1280, 714],
+  "/images/ue-algorithmes-addictifs.webp": [1280, 714]
 };
 
 function dimensionsImageArticle(article, imageAbs) {
@@ -452,13 +430,21 @@ function carteArticleHTML(article, featured, langue) {
 }
 function slugifyType(type) {
   const norm = retirerAccents((type || "").toLowerCase()).trim();
+  if (norm === "annonces" || norm === "annonce") return "annonces";
   if (norm === "insolite") return "insolite";
-  if (norm === "savoir") return "savoir";
+  if (norm === "savoir" || norm === "bon a savoir") return "savoir";
   return slugify(type || "");
+}
+function libelleType(type, langue) {
+  const norm = retirerAccents((type || "").toLowerCase()).trim();
+  if (norm === "annonces" || norm === "annonce") return texteUI(langue, "type_annonces", "Annonces");
+  if (norm === "insolite") return texteUI(langue, "type_insolite", "Insolite");
+  if (norm === "savoir" || norm === "bon a savoir") return texteUI(langue, "type_savoir", "Bon à savoir");
+  return type || "";
 }
 function carteEmploiHTML(o, compact, langue) {
   const slug = slugifyType(o.type);
-  const badge = o.type || "";
+  const badge = libelleType(o.type, langue);
   const url = o._page || `emploi.html?id=${encodeURIComponent(o.id)}`;
   const titre = champ(o, "titre", langue) || "(sans titre)";
   const lieu = champ(o, "lieu", langue);
@@ -884,7 +870,11 @@ function construirePageFiche(fiche, langue) {
   html = html.replace(/(<h1 class="article-title">)[^<]*(<\/h1>)/, `$1${esc(titre)}$2`);
   html = html.replace(/(<span class="breadcrumb-current">)[^<]*(<\/span>)/, `$1${esc(titre)}$2`);
   html = html.replace(/(<div class="article-chapeau">\s*<p>)[^<]*(<\/p>)/, `$1${esc(resume)}$2`);
-  if (langue !== "fr") html = absolutiserRessources(html);
+  if (langue !== "fr") {
+    html = remplacerTextesI18n(html, langue);
+    html = absolutiserRessources(html);
+  }
+  html = normaliserLiensAccueil(html, langue);
   return html;
 }
 /* ---------------- Partie 4 : corpus, listes, sitemap, assemblage ---------------- */
@@ -992,10 +982,10 @@ const TEXTES_LISTES = {
     es: ["Todos los artículos — Educa-Psy", "Explora todos los artículos de Educa-Psy sobre educación y psicología."],
   },
   "emplois.html": {
-    fr: ["Rubriques — Educa-Psy", "Découvrez nos rubriques : faits insolites et savoirs utiles en éducation, psychologie, bien-être et santé mentale publiés par Educa-Psy."],
-    en: ["Features — Educa-Psy", "Discover our features: unusual facts and useful knowledge on education, psychology, well-being and mental health published by Educa-Psy."],
-    ht: ["Ribrik — Educa-Psy", "Dekouvri ribrik nou yo : fe ensolit ak konesans itil sou edikasyon, sikoloji, byennèt ak sante mantal, Educa-Psy pibliye."],
-    es: ["Secciones — Educa-Psy", "Descubre nuestras secciones: datos insólitos y conocimientos útiles sobre educación, psicología, bienestar y salud mental publicados por Educa-Psy."],
+    fr: ["Rubriques — Educa-Psy", "Découvrez nos rubriques : annonces, faits insolites et informations « bon à savoir » en éducation, psychologie, bien-être et santé mentale publiés par Educa-Psy."],
+    en: ["Sections — Educa-Psy", "Discover our sections: announcements, unusual facts, and good-to-know information on education, psychology, well-being, and mental health published by Educa-Psy."],
+    ht: ["Ribrik — Educa-Psy", "Dekouvri ribrik nou yo : anons, fe ensolit ak enfòmasyon « bon pou konnen » sou edikasyon, sikoloji, byennèt ak sante mantal, Educa-Psy pibliye."],
+    es: ["Secciones — Educa-Psy", "Descubre nuestras secciones: anuncios, datos insólitos e información útil sobre educación, psicología, bienestar y salud mental publicados por Educa-Psy."],
   },
 };
 
@@ -1056,7 +1046,9 @@ function regenererSitemap(articles, fiches) {
   const blocsConserves = [];
   for (const bloc of ancien.match(/<url>[\s\S]*?<\/url>/g) || []) {
     const loc = (bloc.match(/<loc>([^<]*)<\/loc>/) || [])[1];
-    if (loc && !pagesGerees.has(loc)) blocsConserves.push(bloc);
+    if (!loc || pagesGerees.has(loc)) continue;
+    const rel = loc.startsWith(SITE + "/") ? loc.slice(SITE.length + 1) : "";
+    if (!rel || existe(rel)) blocsConserves.push(bloc);
   }
   const aujourdhui = new Date().toISOString().slice(0, 10);
   const morceaux = [];
@@ -1107,7 +1099,7 @@ async function main() {
   console.log(`Corpus : ${articles.length} articles, ${fiches.length} fiches.`);
 
   /* --- Pages articles --- */
-  const gabaritDefaut = lire("harcelement-scolaire-unesco.html");
+  const gabaritDefaut = lire("gta-6-psychologie.html");
   for (const a of articles) {
     const pageExiste = existe(a._page);
     const gabarit = pageExiste ? lire(a._page) : gabaritDefaut;
