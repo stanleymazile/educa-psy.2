@@ -62,19 +62,4 @@
       <image:loc>https://educa-psy.web.app/images/haiti-depression-reseaux.webp</image:loc>
     </image:image>
   </url>
-  <url>
-    <loc>https://educa-psy.web.app/haiti-medecins-et-psychologues-penurie-critique.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-04T12:00:00.000Z</news:publication_date>
-      <news:title>Haïti : le pays compte 0,3 médecin pour 1 000 habitants et 1 à 2 psychologues pour 100 000</news:title>
-      <news:keywords>Haïti, médecins, psychologues, Banque mondiale, OMS, OPS, pénurie soignants, santé mentale, fuite des cerveaux, formation médicale, Educa-Psy</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/haiti-medecins-psychologues.webp</image:loc>
-    </image:image>
-  </url>
 </urlset>

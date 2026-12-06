@@ -22,7 +22,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-05T10:00:00.000Z">
 <meta property="article:modified_time" content="2026-12-05T10:00:00.000Z">
-<meta property="article:section" content="Psychologie">
+<meta property="article:section" content="Psychology">
 <meta property="article:tag" content="Haïti, crise, dépression, idées suicidaires, réseaux sociaux, santé mentale, jeunesse haïtienne, ligne 8840, OIM, OMS, soutien psychosocial, Educa-Psy">
 <meta property="article:author" content="Stanley Mazile">
 
@@ -76,7 +76,7 @@
       ],
       "datePublished": "2026-12-05T10:00:00.000Z",
       "dateModified": "2026-12-05T10:00:00.000Z",
-      "articleSection": "Psychologie",
+      "articleSection": "Psychology",
       "keywords": "Haïti, crise, dépression, idées suicidaires, réseaux sociaux, santé mentale, jeunesse haïtienne, ligne 8840, OIM, OMS, soutien psychosocial, Educa-Psy",
       "inLanguage": "en",
       "isAccessibleForFree": true,
@@ -92,7 +92,7 @@
         {
           "@type": "Person",
           "name": "Stanley Mazile",
-          "url": "https://educa-psy.web.app/a-propos.html",
+          "url": "https://educa-psy.web.app/en/stanley-mazile.html",
           "image": "https://educa-psy.web.app/images/stanley-mazile.webp"
         }
       ],
@@ -176,9 +176,9 @@
               <option value="es">ES</option>
             </select>
           </div>
-          <button id="theme-toggle" class="util-btn" type="button"><span class="icon">🌙</span><span class="label">Sombre</span></button>
+          <button id="theme-toggle" class="util-btn" type="button"><span class="icon">🌙</span><span class="label">Dark</span></button>
           <a href="articles.html#recherche-articles" class="util-icon-btn" aria-label="Rechercher"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
-          <a href="/connexion.html" class="topbar-auth" aria-label="Connexion"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
+          <a href="/connexion.html?lang=en" class="topbar-auth" aria-label="Connexion"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
           <span id="auth-zone" class="auth-zone"></span>
         </div>
       </div>
@@ -202,7 +202,7 @@
       <div class="mobile-quicknav">
         <a href="articles.html" data-i18n="nav_articles">Articles</a>
         <a href="emplois.html" data-i18n="nav_bon_a_savoir">Sections</a>
-        <a href="/abonnement.html" class="newsletter-mini-btn" data-i18n="nav_newsletter">Newsletter</a>
+        <a href="/abonnement.html?lang=en" class="newsletter-mini-btn" data-i18n="nav_newsletter">Newsletter</a>
       </div>
       <ul class="nav-links" id="nav-links">
         <li><a href="/en/" data-i18n="nav_accueil">Home</a></li>
@@ -223,8 +223,15 @@
             <li><a href="emplois.html?type=Bon+%C3%A0+savoir" data-i18n="type_savoir">Good to know</a></li>
           </ul>
         </li>
-        <li><a href="/a-propos.html" data-i18n="nav_apropos">About</a></li>
-        <li><a href="/contact.html" data-i18n="nav_contact">Contact</a></li>
+        <li class="nav-dropdown">
+          <a href="/a-propos.html?lang=en" data-i18n="nav_apropos">About</a>
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="Sous-menu À propos">▾</button>
+          <ul class="nav-submenu">
+            <li><a href="/a-propos.html?lang=en" data-i18n="nav_apropos">About</a></li>
+            <li><a href="stanley-mazile.html" data-i18n="nav_auteur">Stanley Mazile</a></li>
+          </ul>
+        </li>
+        <li><a href="/contact.html?lang=en" data-i18n="nav_contact">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -250,7 +257,7 @@
       <section class="article-page">
         <div id="article-content" data-article-id="haiti-depression-reseaux-sociaux" data-prerendered="1">
           <article class="single-article">
-            <nav class="breadcrumb-nav" aria-label="Fil d'Ariane">
+            <nav class="breadcrumb-nav" aria-label="Breadcrumbs">
               <ol class="breadcrumb-list">
                 <li class="breadcrumb-item"><a class="breadcrumb-link" href="/en/" data-i18n="nav_accueil">Home</a></li>
                 <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></li>
@@ -277,13 +284,13 @@
               </div>
 
               <div class="article-meta-bar">
-                <div class="article-author-badge">
+                <a href="/en/stanley-mazile.html" class="article-author-badge article-author-link">
                   <img class="author-avatar author-avatar--photo" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="42" height="42">
                   <div class="author-details">
                     <span class="author-name">Stanley Mazile</span>
-                    <span class="author-role">Educa-Psy · Publication</span>
+                    <span class="author-role">Educa-Psy · Publishing</span>
                   </div>
-                </div>
+                </a>
                 <div class="article-meta-info">
                   <a href="articles.html?cat=Psychologie" class="tag tag-psychologie meta-category-badge" data-i18n="nav_psychologie">Psychology</a>
                   <span class="meta-separator" aria-hidden="true">·</span>
@@ -323,7 +330,7 @@
       <div class="article-sources-box">
         <div class="sources-header">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          <h3 class="sources-title">Sources et références documentaires</h3>
+          <h3 class="sources-title">Sources and references</h3>
         </div>
         <ol class="article-sources-numbered"><li><span class="source-num">[1]</span> <span class="source-text">Cénat, J. M. et al. (2026). « Severe depression among Haiti's internally displaced populations: Prevalence and correlates in the context of gang violence », Psychiatry Research.</span></li><li><span class="source-num">[2]</span> <span class="source-text">Ali, A. & Gibson, K. (2019). « Young People's Reasons for Feeling Suicidal: An Analysis of Posts to a Social Media Suicide Prevention Forum », Crisis. DOI : 10.1027/0227-5910/a000580</span></li><li><span class="source-num">[3]</span> <span class="source-text">Tegegne, K. T. et al. (2022). « The Association between Depression and Suicidal Ideation: A Systematic Review and Meta-Analysis », Psychology and Mental Health Care. DOI : 10.31579/2637-8892/145</span></li><li><span class="source-num">[4]</span> <span class="source-text">López Rosales, F. (2020). « Cybervictimization, Depression Suicidal Ideation, and Addictive Behavior toward Social Media », Acta de Investigación Psicológica. DOI : 10.22201/fpsi.20074719e.2020.1.337</span></li><li><span class="source-num">[5]</span> <span class="source-text">Ghanadian, H., Nejadgholi, I. & Al Osman, H. (2025). « Improving Suicidal Ideation Detection in Social Media Posts: Topic Modeling and Synthetic Data Augmentation Approach », JMIR Formative Research. DOI : 10.2196/63272</span></li><li><span class="source-num">[6]</span> <span class="source-text">International Organization for Migration (IOM Haiti). Toll-free 8840 MHPSS Helpline.</span></li><li><span class="source-num">[7]</span> <span class="source-text">Pan American Health Organization (PAHO/WHO) & MSPP Haiti (2025-2026). Mental health and psychosocial support for displaced populations.</span></li><li><span class="source-num">[8]</span> <span class="source-text">UNESCO — Youth As Researchers (Haiti). Psychosocial impacts of protracted crises and youth social media use.</span></li><li><span class="source-num">[9]</span> <span class="source-text">World Health Organization (WHO) & IASP (2023). Preventing suicide: a resource for media professionals.</span></li></ol>
       </div>
@@ -364,7 +371,7 @@
                 <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span><span data-i18n="cta_service_education">Education</span></li>
                 <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span><span data-i18n="cta_service_accompagnement">Guidance & Support</span></li>
               </ul>
-              <a class="btn btn-primary" href="/contact.html" data-i18n="cta_bouton_contact">Contact Educa-Psy →</a>
+              <a class="btn btn-primary" href="/contact.html?lang=en" data-i18n="cta_bouton_contact">Contact Educa-Psy →</a>
             </aside>
           </article>
         </div>
@@ -381,8 +388,8 @@
       <span class="tag tag-psychologie">Psychology</span>
       <h2 class="article-card-title"><a href="10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html">10 Science-Backed Rules to Stop Scrolling and Become More Productive</a></h2>
       <p class="article-card-resume">Unlocking your phone &#x27;for two minutes&#x27; and looking up forty minutes later is not a failure of willpower — infinite feeds exploit our attention circuitry. Here are 10 practical rules backed by cognitive psychology and neuroscience to break the scrolling habit and reclaim deep productivity.</p>
-      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>Stanley Mazile · 5 December 2026</span></div>
-      <a class="read-more" href="10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html">Read more →</a>
+      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span><a href="/en/stanley-mazile.html" class="author-meta-link">Stanley Mazile</a> · 5 December 2026</span></div>
+      <a class="read-more" href="10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html">Read article →</a>
     </article>
             
     <article class="article-card  cat-psychologie">
@@ -393,8 +400,8 @@
       <span class="tag tag-psychologie">Psychology</span>
       <h2 class="article-card-title"><a href="gta-6-psychologie.html">GTA 6: When Learning the Game Turns Into a TikTok Addiction</a></h2>
       <p class="article-card-resume">Quick tutorials, hidden tricks, and endless clips: since GTA 6 launched, millions of youth have been &#x27;learning&#x27; the game on TikTok. Scientific studies reveal how mixing video games with short-form feeds drives dopamine loops, attention loss, and academic burnout.</p>
-      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>Stanley Mazile · 5 December 2026</span></div>
-      <a class="read-more" href="gta-6-psychologie.html">Read more →</a>
+      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span><a href="/en/stanley-mazile.html" class="author-meta-link">Stanley Mazile</a> · 5 December 2026</span></div>
+      <a class="read-more" href="gta-6-psychologie.html">Read article →</a>
     </article>
           </div>
 </div>
@@ -444,19 +451,20 @@
         <h3 data-i18n="newsletter_titre">Subscribe to our newsletter</h3>
         <p data-i18n="newsletter_texte">Get our latest articles and sections by email.</p>
         <form id="newsletter-form" class="newsletter-form" novalidate>
-          <input type="email" id="newsletter-email" data-i18n-placeholder="newsletter_placeholder" placeholder="Votre adresse e-mail" required>
+          <input type="email" id="newsletter-email" data-i18n-placeholder="newsletter_placeholder" placeholder="Your email address" required>
           <button type="submit" id="newsletter-submit" data-i18n="newsletter_bouton">Subscribe</button>
         </form>
         <div id="newsletter-message"></div>
-        <p class="formulaire-note"><a href="/desabonnement.html" data-i18n="lien_desabonnement">Unsubscribe from the newsletter</a></p>
+        <p class="formulaire-note"><a href="/desabonnement.html?lang=en" data-i18n="lien_desabonnement">Unsubscribe from the newsletter</a></p>
       </div>
       <div class="footer-links">
         <a href="/en/" data-i18n="nav_accueil">Home</a>
         <a href="articles.html" data-i18n="nav_articles">Articles</a>
         <a href="emplois.html" data-i18n="nav_bon_a_savoir">Sections</a>
-        <a href="/contact.html" data-i18n="nav_contact">Contact</a>
-        <a href="/a-propos.html" data-i18n="nav_apropos">About</a>
-        <a href="/politique-de-confidentialite.html">Politique de confidentialité</a>
+        <a href="stanley-mazile.html" data-i18n="nav_auteur">Stanley Mazile</a>
+        <a href="/contact.html?lang=en" data-i18n="nav_contact">Contact</a>
+        <a href="/a-propos.html?lang=en" data-i18n="nav_apropos">About</a>
+        <a href="/politique-de-confidentialite.html?lang=en">Politique de confidentialité</a>
         <a href="https://educa-psy-haiti.web.app" target="_blank" rel="noopener" data-i18n="footer_site_officiel">Educa-Psy Company ↗</a>
       </div>
     </div>

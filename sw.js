@@ -2,7 +2,7 @@
    EDUCA-PSY — sw.js (Service Worker PWA)
    ============================================================ */
 
-const CACHE_NAME = 'educapsy-v23';
+const CACHE_NAME = 'educapsy-v26';
 const ASSETS_A_METTRE_EN_CACHE = [
   '/',
   '/index.html',
@@ -22,6 +22,7 @@ const ASSETS_A_METTRE_EN_CACHE = [
   '/rejoyn-application-depression.html',
   '/dissonance-cognitive.html',
   '/a-propos.html',
+  '/stanley-mazile.html',
   '/contact.html',
   '/connexion.html',
   '/style.css',

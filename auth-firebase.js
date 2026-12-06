@@ -20,22 +20,52 @@ function t(cle) {
   return window.EducaPsyI18n ? window.EducaPsyI18n.texte(cle) : cle;
 }
 
+function echapperHTML(texte) {
+  const div = document.createElement("div");
+  div.textContent = texte == null ? "" : String(texte);
+  return div.innerHTML;
+}
+
+function langueActuelle() {
+  return window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function"
+    ? window.EducaPsyI18n.langue()
+    : "fr";
+}
+
+function hrefConnexion() {
+  const lang = langueActuelle();
+  return lang !== "fr" ? `/connexion.html?lang=${encodeURIComponent(lang)}` : "/connexion.html";
+}
+
+let utilisateurCourant = null;
+let rafraichirPageAuth = null;
+
 /* ---------- Zone "connexion" commune à toutes les pages ---------- */
 
-function initAuthZone() {
+function afficherAuthZone(user) {
   const zone = document.getElementById("auth-zone");
   if (!zone) return;
 
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      zone.innerHTML = `
-        <span class="auth-user-email" title="${user.email}">${user.email}</span>
-        <button class="util-btn" id="btn-deconnexion" data-i18n="auth_deconnexion">${t("auth_deconnexion")}</button>`;
-      const btn = document.getElementById("btn-deconnexion");
-      if (btn) btn.addEventListener("click", () => signOut(auth));
-    } else {
-      zone.innerHTML = `<a class="util-btn" href="connexion.html" data-i18n="auth_lien">${t("auth_lien")}</a>`;
+  if (user) {
+    const email = echapperHTML(user.email || "");
+    zone.innerHTML = `
+      <span class="auth-user-email" title="${email}">${email}</span>
+      <button class="util-btn" id="btn-deconnexion" data-i18n="auth_deconnexion">${echapperHTML(t("auth_deconnexion"))}</button>`;
+    const btn = document.getElementById("btn-deconnexion");
+    if (btn) btn.addEventListener("click", () => signOut(auth));
+  } else {
+    zone.innerHTML = `<a class="util-btn" href="${hrefConnexion()}" data-i18n="auth_lien">${echapperHTML(t("auth_lien"))}</a>`;
+    if (window.EducaPsyI18n && typeof window.EducaPsyI18n.mettreAJourLiensLocalises === "function") {
+      window.EducaPsyI18n.mettreAJourLiensLocalises(langueActuelle());
     }
+  }
+}
+
+function initAuthZone() {
+  if (!document.getElementById("auth-zone")) return;
+  onAuthStateChanged(auth, (user) => {
+    utilisateurCourant = user || null;
+    afficherAuthZone(utilisateurCourant);
   });
 }
 
@@ -68,7 +98,7 @@ async function initGoogleSignIn() {
       await signInWithPopup(auth, provider);
     } catch (err) {
       console.error("Erreur Google Sign-In :", err.code, err.message);
-      if (messageZone) messageZone.innerHTML = `<div class="formulaire-message erreur">${traduireErreur(err.code)}</div>`;
+      if (messageZone) messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(traduireErreur(err.code))}</div>`;
     } finally {
       btnGoogle.disabled = false;
     }
@@ -89,29 +119,39 @@ function initAuthPage() {
 
   let mode = "connexion";
 
-  function majOnglets() {
+  function majOnglets(effacerMessage = true) {
     ongletConnexion.classList.toggle("active", mode === "connexion");
     ongletInscription.classList.toggle("active", mode === "inscription");
     boutonSubmit.textContent = mode === "connexion" ? t("auth_bouton_connexion") : t("auth_bouton_inscription");
-    messageZone.innerHTML = "";
+    if (effacerMessage) messageZone.innerHTML = "";
   }
 
-  ongletConnexion.addEventListener("click", () => { mode = "connexion"; majOnglets(); });
-  ongletInscription.addEventListener("click", () => { mode = "inscription"; majOnglets(); });
-  majOnglets();
-
-  onAuthStateChanged(auth, (user) => {
+  function afficherEtatConnecte(user) {
     if (user) {
       form.style.display = "none";
       zoneConnecte.style.display = "block";
       zoneConnecte.innerHTML = `
-        <p>${t("auth_connecte_comme")} <strong>${user.email}</strong></p>
-        <button class="btn btn-outline" id="btn-deconnexion-page">${t("auth_deconnexion")}</button>`;
+        <p>${echapperHTML(t("auth_connecte_comme"))} <strong>${echapperHTML(user.email || "")}</strong></p>
+        <button class="btn btn-outline" id="btn-deconnexion-page">${echapperHTML(t("auth_deconnexion"))}</button>`;
       document.getElementById("btn-deconnexion-page").addEventListener("click", () => signOut(auth));
     } else {
       form.style.display = "block";
       zoneConnecte.style.display = "none";
     }
+  }
+
+  rafraichirPageAuth = () => {
+    majOnglets(false);
+    afficherEtatConnecte(utilisateurCourant);
+  };
+
+  ongletConnexion.addEventListener("click", () => { mode = "connexion"; majOnglets(true); });
+  ongletInscription.addEventListener("click", () => { mode = "inscription"; majOnglets(true); });
+  majOnglets(true);
+
+  onAuthStateChanged(auth, (user) => {
+    utilisateurCourant = user || null;
+    afficherEtatConnecte(utilisateurCourant);
   });
 
   form.addEventListener("submit", async (e) => {
@@ -128,7 +168,7 @@ function initAuthPage() {
         await createUserWithEmailAndPassword(auth, email, motDePasse);
       }
     } catch (err) {
-      messageZone.innerHTML = `<div class="formulaire-message erreur">${traduireErreur(err.code)}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(traduireErreur(err.code))}</div>`;
     } finally {
       boutonSubmit.disabled = false;
     }
@@ -140,14 +180,14 @@ function initAuthPage() {
       e.preventDefault();
       const email = document.getElementById("auth-email").value.trim();
       if (!email) {
-        messageZone.innerHTML = `<div class="formulaire-message erreur">Indiquez d'abord votre adresse e-mail ci-dessus.</div>`;
+        messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("auth_email_requis_reset"))}</div>`;
         return;
       }
       try {
         await sendPasswordResetEmail(auth, email);
-        messageZone.innerHTML = `<div class="formulaire-message succes">E-mail de réinitialisation envoyé — vérifiez votre boîte de réception.</div>`;
+        messageZone.innerHTML = `<div class="formulaire-message succes">${echapperHTML(t("auth_reset_envoye"))}</div>`;
       } catch (err) {
-        messageZone.innerHTML = `<div class="formulaire-message erreur">${traduireErreur(err.code)}</div>`;
+        messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(traduireErreur(err.code))}</div>`;
       }
     });
   }
@@ -156,23 +196,28 @@ function initAuthPage() {
 /* ---------- Traduction des erreurs Firebase ---------- */
 
 function traduireErreur(code) {
-  const messages = {
-    "auth/invalid-email": "Adresse e-mail invalide.",
-    "auth/user-not-found": "Aucun compte ne correspond à cet e-mail.",
-    "auth/wrong-password": "Mot de passe incorrect.",
-    "auth/invalid-credential": "E-mail ou mot de passe incorrect.",
-    "auth/email-already-in-use": "Un compte existe déjà avec cet e-mail.",
-    "auth/weak-password": "Le mot de passe doit contenir au moins 6 caractères.",
-    "auth/missing-email": "Indiquez d'abord votre adresse e-mail ci-dessus.",
-    "auth/too-many-requests": "Trop de tentatives. Réessayez dans quelques minutes.",
-    "auth/popup-blocked": "La fenêtre pop-up a été bloquée par votre navigateur. Veuillez autoriser les pop-ups pour ce site.",
-    "auth/popup-closed-by-user": "Connexion annulée avant la fin.",
-    "auth/unauthorized-domain": "Ce domaine n'est pas autorisé dans Firebase Console."
+  const cles = {
+    "auth/invalid-email": "auth_err_invalid_email",
+    "auth/user-not-found": "auth_err_user_not_found",
+    "auth/wrong-password": "auth_err_wrong_password",
+    "auth/invalid-credential": "auth_err_invalid_credential",
+    "auth/email-already-in-use": "auth_err_email_in_use",
+    "auth/weak-password": "auth_err_weak_password",
+    "auth/missing-email": "auth_email_requis_reset",
+    "auth/too-many-requests": "auth_err_too_many",
+    "auth/popup-blocked": "auth_err_popup_blocked",
+    "auth/popup-closed-by-user": "auth_err_popup_closed",
+    "auth/unauthorized-domain": "auth_err_unauthorized"
   };
-  return messages[code] || "Une erreur est survenue. Réessayez.";
+  return t(cles[code] || "auth_err_defaut");
 }
 
 /* ---------- Lancement ---------- */
+
+window.addEventListener("educapsy-langue-changee", () => {
+  afficherAuthZone(utilisateurCourant);
+  if (typeof rafraichirPageAuth === "function") rafraichirPageAuth();
+});
 
 document.addEventListener("DOMContentLoaded", () => {
   initAuthZone();

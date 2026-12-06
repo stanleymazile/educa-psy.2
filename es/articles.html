@@ -14,7 +14,7 @@
 <meta property="og:description" content="Explora todos los artículos de Educa-Psy sobre educación y psicología.">
 <meta property="og:image" content="https://educa-psy.web.app/og-image.png">
 <meta property="og:url" content="https://educa-psy.web.app/es/articles.html">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Todos los artículos — Educa-Psy">
 <meta name="twitter:image" content="https://educa-psy.web.app/og-image.png">
@@ -80,7 +80,7 @@
 <script>try{localStorage.setItem("educapsy-langue","es")}catch(e){}</script>
 </head>
 <body>
-<a href="#contenu-principal" class="skip-link">Aller au contenu</a>
+<a href="#contenu-principal" class="skip-link" data-i18n="skip_to_content">Ir al contenido principal</a>
 
 <header class="site-header">
   <div class="masthead-top">
@@ -91,16 +91,16 @@
         <div class="masthead-utils">
           <div class="lang-wrapper">
             <svg class="lang-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <select id="lang-select" class="lang-select" aria-label="Langue / Language / Lang">
+            <select id="lang-select" class="lang-select" aria-label="Elegir idioma" data-i18n-aria="lang_select_aria">
               <option value="fr">FR</option>
               <option value="en">EN</option>
               <option value="ht">HT</option>
               <option value="es">ES</option>
             </select>
           </div>
-          <button id="theme-toggle" class="util-btn" type="button"><span class="icon">🌙</span><span class="label">Sombre</span></button>
-          <a href="articles.html#recherche-articles" class="util-icon-btn" aria-label="Rechercher"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
-          <a href="/connexion.html" class="topbar-auth" aria-label="Connexion"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
+          <button id="theme-toggle" class="util-btn" type="button" data-i18n-aria="theme_toggle_aria" aria-label="Cambiar tema"><span class="icon">🌙</span><span class="label">Oscuro</span></button>
+          <a href="articles.html#recherche-articles" class="util-icon-btn" aria-label="Buscar" data-i18n-aria="search_aria"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+          <a href="/connexion.html?lang=es" class="topbar-auth" aria-label="Iniciar sesión" data-i18n-aria="auth_lien"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
           <span id="auth-zone" class="auth-zone"></span>
         </div>
       </div>
@@ -114,7 +114,7 @@
           <img class="logo-mark" src="/logo.svg" alt="Educa-Psy" decoding="async" width="46" height="46">
           <span class="logo-text">Educa-Psy</span>
         </a>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">☰</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú" data-i18n-aria="menu_toggle_aria">☰</button>
       </div>
     </div>
   </div>
@@ -124,7 +124,7 @@
       <div class="mobile-quicknav">
         <a href="articles.html" data-i18n="nav_articles">Artículos</a>
         <a href="emplois.html" data-i18n="nav_bon_a_savoir">Secciones</a>
-        <a href="/abonnement.html" class="newsletter-mini-btn" data-i18n="nav_newsletter">Boletín</a>
+        <a href="/abonnement.html?lang=es" class="newsletter-mini-btn" data-i18n="nav_newsletter">Boletín</a>
       </div>
       <ul class="nav-links" id="nav-links">
         <li><a href="/es/" data-i18n="nav_accueil">Inicio</a></li>
@@ -145,8 +145,15 @@
             <li><a href="emplois.html?type=Bon+%C3%A0+savoir" data-i18n="type_savoir">Bueno saber</a></li>
           </ul>
         </li>
-        <li><a href="/a-propos.html" data-i18n="nav_apropos">Acerca de</a></li>
-        <li><a href="/contact.html" data-i18n="nav_contact">Contacto</a></li>
+        <li class="nav-dropdown">
+          <a href="/a-propos.html?lang=es" data-i18n="nav_apropos">Acerca de</a>
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="Sous-menu À propos">▾</button>
+          <ul class="nav-submenu">
+            <li><a href="/a-propos.html?lang=es" data-i18n="nav_apropos">Acerca de</a></li>
+            <li><a href="stanley-mazile.html" data-i18n="nav_auteur">Stanley Mazile</a></li>
+          </ul>
+        </li>
+        <li><a href="/contact.html?lang=es" data-i18n="nav_contact">Contacto</a></li>
       </ul>
     </div>
   </nav>
@@ -170,7 +177,7 @@
 
   <section class="page-header">
     <div class="container">
-      <nav class="breadcrumb-nav" id="breadcrumb-articles-container" aria-label="Fil d'Ariane">
+      <nav class="breadcrumb-nav" id="breadcrumb-articles-container" aria-label="Miga de pan">
         <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
           <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
             <a class="breadcrumb-link" href="/es/" itemprop="item">
@@ -188,7 +195,7 @@
           </li>
         </ol>
       </nav>
-      <h1 class="page-title" data-i18n="nav_articles">Artículos</h1>
+      <h1 class="page-title" data-i18n="tous_articles_titre">Todos los artículos</h1>
       <p class="page-subtitle" data-i18n="tagline">Educación · Psicología</p>
     </div>
   </section>
@@ -196,7 +203,7 @@
   <section class="filter-section">
     <div class="container">
       <div class="search-wrap">
-        <input type="search" id="recherche-articles" placeholder="Rechercher un article…" aria-label="Rechercher un article">
+        <input type="search" id="recherche-articles" placeholder="Buscar un artículo…" aria-label="Buscar un artículo" data-i18n-placeholder="recherche_articles_placeholder" data-i18n-aria="recherche_articles_aria">
       </div>
       <div class="filter-tabs-container">
         <button type="button" class="filter-tab active" data-cat="Tous" data-i18n="tous">Todos</button>
@@ -218,8 +225,8 @@
       <span class="tag tag-psychologie">Psicología</span>
       <h2 class="article-card-title"><a href="10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html">10 reglas para dejar de hacer scroll y volverte más productivo</a></h2>
       <p class="article-card-resume">Desbloquear el móvil «para dos minutos» y levantar la vista cuarenta minutos después no es solo falta de voluntad: el scroll infinito explota los circuitos de recompensa del cerebro. Aquí tienes 10 reglas respaldadas por la psicología cognitiva para recuperar tu enfoque y multiplicar tu productividad.</p>
-      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>Stanley Mazile · 5 de diciembre de 2026</span></div>
-      <a class="read-more" href="10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html">Leer más →</a>
+      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span><a href="/es/stanley-mazile.html" class="author-meta-link">Stanley Mazile</a> · 5 de diciembre de 2026</span></div>
+      <a class="read-more" href="10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html">Leer artículo →</a>
     </article>
 
     <article class="article-card  cat-education">
@@ -230,8 +237,8 @@
       <span class="tag tag-education">Educación</span>
       <h2 class="article-card-title"><a href="l-intelligence-artificielle-s-apprend-des-l-age-de-6-ans-en-chine.html">En China, la inteligencia artificial se aprende desde los 6 años</a></h2>
       <p class="article-card-resume">Desde septiembre de 2025 en Pekín, más de 1.400 escuelas primarias y secundarias deben impartir al menos ocho horas anuales de inteligencia artificial desde primer grado (6 años). Al mismo tiempo, China fija límites estrictos que prohíben al alumnado de primaria usar IA generativa de forma autónoma para sus tareas.</p>
-      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>Stanley Mazile · 5 de diciembre de 2026</span></div>
-      <a class="read-more" href="l-intelligence-artificielle-s-apprend-des-l-age-de-6-ans-en-chine.html">Leer más →</a>
+      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span><a href="/es/stanley-mazile.html" class="author-meta-link">Stanley Mazile</a> · 5 de diciembre de 2026</span></div>
+      <a class="read-more" href="l-intelligence-artificielle-s-apprend-des-l-age-de-6-ans-en-chine.html">Leer artículo →</a>
     </article>
 
     <article class="article-card  cat-psychologie">
@@ -242,8 +249,8 @@
       <span class="tag tag-psychologie">Psicología</span>
       <h2 class="article-card-title"><a href="gta-6-psychologie.html">GTA 6: cuando aprender el juego se convierte en una adicción en TikTok</a></h2>
       <p class="article-card-resume">Tutoriales exprés, trucos ocultos y clips en bucle: desde el lanzamiento de GTA 6, millones de jóvenes «aprenden» el juego en TikTok. Diversos estudios científicos explican cómo combinar videojuegos y vídeos cortos afecta la dopamina, la atención, la memoria y el rendimiento escolar.</p>
-      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>Stanley Mazile · 5 de diciembre de 2026</span></div>
-      <a class="read-more" href="gta-6-psychologie.html">Leer más →</a>
+      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span><a href="/es/stanley-mazile.html" class="author-meta-link">Stanley Mazile</a> · 5 de diciembre de 2026</span></div>
+      <a class="read-more" href="gta-6-psychologie.html">Leer artículo →</a>
     </article>
 
     <article class="article-card  cat-psychologie">
@@ -254,8 +261,8 @@
       <span class="tag tag-psychologie">Psicología</span>
       <h2 class="article-card-title"><a href="crises-en-haiti-depression-idees-suicidaires-reseaux-sociaux.html">Crisis en Haití: se multiplican en las redes sociales las publicaciones sobre depresión e ideas suicidas</a></h2>
       <p class="article-card-resume">Ante la inseguridad crónica, el desplazamiento forzado y la precariedad en Haití, cada vez más jóvenes y adultos expresan agotamiento emocional e ideas suicidas en TikTok, Facebook o WhatsApp. ¿Qué muestra la psicología, cómo detectar señales de alerta y dónde encontrar apoyo gratuito?</p>
-      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>Stanley Mazile · 5 de diciembre de 2026</span></div>
-      <a class="read-more" href="crises-en-haiti-depression-idees-suicidaires-reseaux-sociaux.html">Leer más →</a>
+      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span><a href="/es/stanley-mazile.html" class="author-meta-link">Stanley Mazile</a> · 5 de diciembre de 2026</span></div>
+      <a class="read-more" href="crises-en-haiti-depression-idees-suicidaires-reseaux-sociaux.html">Leer artículo →</a>
     </article>
 
     <article class="article-card  cat-psychologie">
@@ -266,8 +273,8 @@
       <span class="tag tag-psychologie">Psicología</span>
       <h2 class="article-card-title"><a href="haiti-medecins-et-psychologues-penurie-critique.html">Haití: el país cuenta con 0,3 médicos por cada 1.000 habitantes y de 1 a 2 psicólogos por cada 100.000</a></h2>
       <p class="article-card-resume">Según datos del Banco Mundial y la OMS, Haití dispone de apenas unos 0,3 médicos por cada 1.000 habitantes —un médico por más de 3.300 personas— y de 1 a 2 psicólogos por cada 100.000 habitantes. La fuga de profesionales y el cierre de hospitales agravan la crisis sanitaria y psicológica.</p>
-      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span>Stanley Mazile · 4 de diciembre de 2026</span></div>
-      <a class="read-more" href="haiti-medecins-et-psychologues-penurie-critique.html">Leer más →</a>
+      <div class="article-card-meta"><img class="article-card-author-thumb" src="/images/stanley-mazile.webp" alt="Stanley Mazile" width="22" height="22" loading="lazy" decoding="async"><span><a href="/es/stanley-mazile.html" class="author-meta-link">Stanley Mazile</a> · 4 de diciembre de 2026</span></div>
+      <a class="read-more" href="haiti-medecins-et-psychologues-penurie-critique.html">Leer artículo →</a>
     </article>
 </div>
     </div>
@@ -300,7 +307,7 @@
           <a class="social-badge" href="https://youtube.com/@educapsy" target="_blank" rel="noopener" aria-label="YouTube">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
           </a>
-          <a class="social-badge" href="https://wa.me/50936859685" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <a class="social-badge" href="https://wa.me/50936859684" target="_blank" rel="noopener" aria-label="WhatsApp">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
           </a>
         </div>
@@ -309,19 +316,20 @@
         <h3 data-i18n="newsletter_titre">Suscríbase a nuestro boletín</h3>
         <p data-i18n="newsletter_texte">Reciba nuestros últimos artículos y secciones por correo.</p>
         <form id="newsletter-form" class="newsletter-form" novalidate>
-          <input type="email" id="newsletter-email" data-i18n-placeholder="newsletter_placeholder" placeholder="Votre adresse e-mail" required>
+          <input type="email" id="newsletter-email" data-i18n-placeholder="newsletter_placeholder" placeholder="Su correo electrónico" required>
           <button type="submit" id="newsletter-submit" data-i18n="newsletter_bouton">Suscribirse</button>
         </form>
         <div id="newsletter-message"></div>
-        <p class="formulaire-note"><a href="/desabonnement.html" data-i18n="lien_desabonnement">Cancelar suscripción al boletín</a></p>
+        <p class="formulaire-note"><a href="/desabonnement.html?lang=es" data-i18n="lien_desabonnement">Cancelar suscripción al boletín</a></p>
       </div>
       <div class="footer-links">
         <a href="/es/" data-i18n="nav_accueil">Inicio</a>
         <a href="articles.html" data-i18n="nav_articles">Artículos</a>
         <a href="emplois.html" data-i18n="nav_bon_a_savoir">Secciones</a>
-        <a href="/contact.html" data-i18n="nav_contact">Contacto</a>
-        <a href="/a-propos.html" data-i18n="nav_apropos">Acerca de</a>
-        <a href="/politique-de-confidentialite.html">Politique de confidentialité</a>
+        <a href="stanley-mazile.html" data-i18n="nav_auteur">Stanley Mazile</a>
+        <a href="/contact.html?lang=es" data-i18n="nav_contact">Contacto</a>
+        <a href="/a-propos.html?lang=es" data-i18n="nav_apropos">Acerca de</a>
+        <a href="/politique-de-confidentialite.html?lang=es" data-i18n="footer_confidentialite">Política de privacidad</a>
         <a href="https://educa-psy-haiti.web.app" target="_blank" rel="noopener" data-i18n="footer_site_officiel">Empresa Educa-Psy ↗</a>
       </div>
     </div>

@@ -11,6 +11,16 @@ const EMAILJS_TEMPLATE_ID = "template_qvl72nk";
 const EMAILJS_PUBLIC_KEY  = "jk3i1fiiAn_HcLZf2";
 const BREVO_FORM_URL = "https://84946aa1.sibforms.com/v2/serve/MUIFAPHTLJkBwJPiLKdrHzvwhNGOfA7zBsxGJRVpNSk9rc48fne8FFslchqw5GaAVXwCafzMPWlDI4ZHgQRCilJ__UQzBUApa6FvOy66y1dXKghMN0R2WqRugYxWALnMRz4E5tkAxBjJH4WOiSr7vKrlAcZC4sDGxt85a50QeuMOSuye4dPF3v3Ey7MENy76ySKKSjXUrGsuR11mbQ==";
 
+function t(cle) {
+  return window.EducaPsyI18n ? window.EducaPsyI18n.texte(cle) : cle;
+}
+
+function echapperHTML(texte) {
+  const div = document.createElement("div");
+  div.textContent = texte == null ? "" : String(texte);
+  return div.innerHTML;
+}
+
 function idDepuisEmail(email) {
   return email.trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
 }
@@ -37,10 +47,13 @@ async function envoyerEmailBienvenue(email) {
 
 async function ajouterDansBrevo(email) {
   try {
+    const lang = window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function"
+      ? window.EducaPsyI18n.langue()
+      : "fr";
     const formData = new FormData();
     formData.append("EMAIL", email);
     formData.append("email_address_check", "");
-    formData.append("locale", "fr");
+    formData.append("locale", lang);
     await fetch(BREVO_FORM_URL, { method: "POST", body: formData, mode: "no-cors" });
   } catch (err) {
     console.warn("Brevo :", err);
@@ -68,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!email) return;
 
     bouton.disabled = true;
-    bouton.textContent = "En cours…";
+    bouton.textContent = t("abo_envoi_cours");
     messageZone.innerHTML = "";
 
     try {
@@ -89,14 +102,14 @@ document.addEventListener("DOMContentLoaded", () => {
       messageZone.innerHTML = `
         <div class="formulaire-message succes" style="text-align:center; padding:2rem;">
           <div style="font-size:2.5rem; margin-bottom:1rem;">🎉</div>
-          <strong>Bienvenue dans la newsletter Educa-Psy !</strong><br>
-          <span style="font-size:0.9rem; opacity:0.85;">Un email de confirmation a été envoyé à <strong>${email}</strong></span>
+          <strong>${echapperHTML(t("abo_succes_titre"))}</strong><br>
+          <span style="font-size:0.9rem; opacity:0.85;">${echapperHTML(t("abo_succes_desc"))} <strong>${echapperHTML(email)}</strong></span>
         </div>`;
     } catch (err) {
       console.error("Erreur abonnement :", err);
-      messageZone.innerHTML = `<div class="formulaire-message erreur">Une erreur est survenue. Vérifiez votre email et réessayez.</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("abo_erreur"))}</div>`;
       bouton.disabled = false;
-      bouton.textContent = "S'abonner gratuitement";
+      bouton.textContent = t("abo_bouton_gratuit");
     }
   });
 });

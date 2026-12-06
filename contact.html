@@ -57,7 +57,7 @@
 </script>
 </head>
 <body>
-<a href="#contenu-principal" class="skip-link">Aller au contenu</a>
+<a href="#contenu-principal" class="skip-link" data-i18n="skip_to_content">Aller au contenu</a>
 
 <header class="site-header">
   <div class="masthead-top">
@@ -68,16 +68,16 @@
                 <div class="masthead-utils">
           <div class="lang-wrapper">
             <svg class="lang-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <select id="lang-select" class="lang-select" aria-label="Langue / Language / Lang">
+            <select id="lang-select" class="lang-select" aria-label="Choisir la langue" data-i18n-aria="lang_select_aria">
               <option value="fr">FR</option>
               <option value="en">EN</option>
               <option value="ht">HT</option>
               <option value="es">ES</option>
             </select>
           </div>
-          <button id="theme-toggle" class="util-btn" type="button"><span class="icon">🌙</span><span class="label">Sombre</span></button>
-          <a href="articles.html#recherche-articles" class="util-icon-btn" aria-label="Rechercher"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
-          <a href="connexion.html" class="topbar-auth" aria-label="Connexion"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
+          <button id="theme-toggle" class="util-btn" type="button" data-i18n-aria="theme_toggle_aria" aria-label="Basculer le thème"><span class="icon">🌙</span><span class="label">Sombre</span></button>
+          <a href="articles.html#recherche-articles" class="util-icon-btn" aria-label="Rechercher" data-i18n-aria="search_aria"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+          <a href="connexion.html" class="topbar-auth" aria-label="Connexion" data-i18n-aria="auth_lien"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
           <span id="auth-zone" class="auth-zone"></span>
         </div>
       </div>
@@ -92,7 +92,7 @@
           <img class="logo-mark" src="logo.svg" alt="Educa-Psy" width="46" height="46" decoding="async">
           <span class="logo-text">Educa-Psy</span>
         </a>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">☰</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu" data-i18n-aria="menu_toggle_aria">☰</button>
       </div>
     </div>
   </div>
@@ -123,7 +123,14 @@
             <li><a href="emplois.html?type=Bon+%C3%A0+savoir" data-i18n="type_savoir">Bon à savoir</a></li>
           </ul>
         </li>
-        <li><a href="a-propos.html" data-i18n="nav_apropos">À propos</a></li>
+        <li class="nav-dropdown">
+          <a href="a-propos.html" data-i18n="nav_apropos">À propos</a>
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="Sous-menu À propos">▾</button>
+          <ul class="nav-submenu">
+            <li><a href="a-propos.html" data-i18n="nav_apropos">À propos</a></li>
+            <li><a href="stanley-mazile.html" data-i18n="nav_auteur">Stanley Mazile</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
       </ul>
     </div>
@@ -156,39 +163,39 @@
       <form id="contact-form" class="formulaire" novalidate>
         <div class="champ">
           <label for="contact-nom" data-i18n="contact_nom">Nom</label>
-          <input type="text" id="contact-nom" name="nom" required autocomplete="name">
+          <input type="text" id="contact-nom" name="nom" required autocomplete="name" placeholder="Votre nom" data-i18n-placeholder="contact_nom_ph">
         </div>
         <div class="champ">
           <label for="contact-email" data-i18n="contact_email">Adresse e-mail</label>
-          <input type="email" id="contact-email" name="email" required autocomplete="email">
+          <input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="vous@exemple.com" data-i18n-placeholder="contact_email_ph">
         </div>
         <div class="champ">
           <label for="contact-sujet" data-i18n="contact_sujet">Sujet</label>
-          <input type="text" id="contact-sujet" name="sujet" autocomplete="off">
+          <input type="text" id="contact-sujet" name="sujet" autocomplete="off" placeholder="Objet de votre message" data-i18n-placeholder="contact_sujet_ph">
         </div>
         <div class="champ">
           <label for="contact-texte" data-i18n="contact_message">Message</label>
-          <textarea id="contact-texte" name="message" required></textarea>
+          <textarea id="contact-texte" name="message" required placeholder="Écrivez votre message ici…" data-i18n-placeholder="contact_msg_ph"></textarea>
         </div>
         <button type="submit" id="contact-submit" class="btn btn-primary" data-i18n="contact_envoyer">Envoyer le message</button>
-        <p class="formulaire-note">Votre message est transmis directement à l'équipe Educa-Psy.</p>
+        <p class="formulaire-note" data-i18n="contact_note">Votre message est transmis directement à l'équipe Educa-Psy.</p>
       </form>
 
       <div class="coordonnees-grid">
         <div class="coordonnee-item">
-          <h3>📞 Téléphone</h3>
+          <h3 data-i18n="contact_tel_titre">📞 Téléphone</h3>
           <p><a href="tel:+50936859684">+509 3685-9684</a></p>
         </div>
         <div class="coordonnee-item">
-          <h3>✉️ E-mail</h3>
+          <h3 data-i18n="contact_email_titre">✉️ E-mail</h3>
           <p><a href="mailto:educapsyhaiti@gmail.com">educapsyhaiti@gmail.com</a></p>
         </div>
         <div class="coordonnee-item">
-          <h3>📍 Adresse</h3>
+          <h3 data-i18n="contact_adresse_titre">📍 Adresse</h3>
           <p>28, Fauché, Grand-Goâve — Haïti</p>
         </div>
         <div class="coordonnee-item">
-          <h3>🌐 Réseaux officiels</h3>
+          <h3 data-i18n="contact_reseaux_titre">🌐 Réseaux officiels</h3>
           <p style="font-size: 0.9rem; line-height: 1.6;">
             <a href="https://www.facebook.com/educapsyhaiti" target="_blank" rel="noopener">Facebook</a> · 
             <a href="https://www.instagram.com/educapsyhaiti" target="_blank" rel="noopener">Instagram</a> · 
@@ -201,7 +208,7 @@
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.272!2d-72.723!3d18.459!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDI3JzMyLjQiTiA3MsKwNDMnMjIuOCJX!5e0!3m2!1sfr!2sht!4v1710000000000!5m2!1sfr!2sht"
           width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"
           referrerpolicy="no-referrer-when-downgrade" title="Localisation Educa-Psy — Grand-Goâve, Haïti"></iframe>
-        <a class="btn btn-outline" href="https://maps.app.goo.gl/272tYULj5hqyakUE6" target="_blank" rel="noopener">Ouvrir dans Google Maps →</a>
+        <a class="btn btn-outline" href="https://maps.app.goo.gl/272tYULj5hqyakUE6" target="_blank" rel="noopener" data-i18n="contact_maps_btn">Ouvrir dans Google Maps →</a>
       </div>
     </section>
   </div>
@@ -251,9 +258,10 @@
         <a href="/" data-i18n="nav_accueil">Accueil</a>
         <a href="articles.html" data-i18n="nav_articles">Articles</a>
         <a href="emplois.html" data-i18n="nav_bon_a_savoir">Rubriques</a>
+        <a href="stanley-mazile.html" data-i18n="nav_auteur">Stanley Mazile</a>
         <a href="contact.html" data-i18n="nav_contact">Contact</a>
         <a href="a-propos.html" data-i18n="nav_apropos">À propos</a>
-        <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+        <a href="politique-de-confidentialite.html" data-i18n="footer_confidentialite">Politique de confidentialité</a>
         <a href="https://educa-psy-haiti.web.app" target="_blank" rel="noopener" data-i18n="footer_site_officiel">Entreprise Educa-Psy ↗</a>
       </div>
     </div>

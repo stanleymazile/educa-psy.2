@@ -151,6 +151,57 @@ function reinitialiserFormArticle() {
   }
 }
 
+async function autoTraduireChampsArticle(afficherStatut = true) {
+  const i18n = window.EducaPsyI18n;
+  if (!i18n || typeof i18n.traduireTexteAuto !== "function") return;
+
+  const titreFr = (document.getElementById("article-titre")?.value || "").trim();
+  const resumeFr = (document.getElementById("article-resume")?.value || "").trim();
+  const contenuFr = (document.getElementById("article-contenu")?.value || "").trim();
+  const blocsFr = contenuFr ? contenuFr.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean) : [];
+  const btn = document.getElementById("btn-auto-trad-article");
+  const messageZone = document.getElementById("article-form-message");
+
+  if (!titreFr && !resumeFr && !blocsFr.length) return;
+
+  if (btn) btn.disabled = true;
+  if (afficherStatut && messageZone) {
+    messageZone.innerHTML = `<div class="formulaire-message">Traduction automatique en cours (EN · HT · ES)…</div>`;
+  }
+
+  try {
+    await Promise.all(LANGUES.map(async (lg) => {
+      const elT = document.getElementById(`article-titre-${lg}`);
+      const elR = document.getElementById(`article-resume-${lg}`);
+      const elC = document.getElementById(`article-contenu-${lg}`);
+
+      if (elT && !elT.value.trim() && titreFr) {
+        elT.value = await i18n.traduireTexteAuto(titreFr, lg, "fr");
+      }
+      if (elR && !elR.value.trim() && resumeFr) {
+        elR.value = await i18n.traduireTexteAuto(resumeFr, lg, "fr");
+      }
+      if (elC && !elC.value.trim() && blocsFr.length && typeof i18n.traduireBlocsAuto === "function") {
+        const traduits = await i18n.traduireBlocsAuto(blocsFr, lg, "fr");
+        if (Array.isArray(traduits) && traduits.length) {
+          elC.value = traduits.join("\n\n");
+        }
+      }
+    }));
+
+    if (afficherStatut && messageZone) {
+      messageZone.innerHTML = `<div class="formulaire-message succes">Traductions automatiques générées dans les champs vides.</div>`;
+    }
+  } catch (err) {
+    console.warn("Traduction automatique article :", err);
+    if (afficherStatut && messageZone) {
+      messageZone.innerHTML = `<div class="formulaire-message erreur">Traduction automatique partielle ou indisponible.</div>`;
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 function remplirFormArticle(a) {
   articleEnEdition = a.id;
 
@@ -280,6 +331,10 @@ async function enregistrerArticle(e) {
 
     if (imageUrl) donnees.image = imageUrl;
 
+    try {
+      await autoTraduireChampsArticle(false);
+    } catch (_) {}
+
     for (const lg of LANGUES) {
       const elT = document.getElementById(`article-titre-${lg}`);
       const elR = document.getElementById(`article-resume-${lg}`);
@@ -333,9 +388,67 @@ function reinitialiserFormEmploi() {
     const elT = document.getElementById(`emploi-titre-${lg}`);
     const elL = document.getElementById(`emploi-lieu-${lg}`);
     const elR = document.getElementById(`emploi-resume-${lg}`);
+    const elD = document.getElementById(`emploi-description-${lg}`);
     if (elT) elT.value = "";
     if (elL) elL.value = "";
     if (elR) elR.value = "";
+    if (elD) elD.value = "";
+  }
+}
+
+async function autoTraduireChampsEmploi(afficherStatut = true) {
+  const i18n = window.EducaPsyI18n;
+  if (!i18n || typeof i18n.traduireTexteAuto !== "function") return;
+
+  const titreFr = (document.getElementById("emploi-titre")?.value || "").trim();
+  const lieuFr = (document.getElementById("emploi-lieu")?.value || "").trim();
+  const resumeFr = (document.getElementById("emploi-resume")?.value || "").trim();
+  const descFr = (document.getElementById("emploi-description")?.value || "").trim();
+  const blocsFr = descFr ? descFr.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean) : [];
+  const btn = document.getElementById("btn-auto-trad-emploi");
+  const messageZone = document.getElementById("emploi-form-message");
+
+  if (!titreFr && !lieuFr && !resumeFr && !blocsFr.length) return;
+
+  if (btn) btn.disabled = true;
+  if (afficherStatut && messageZone) {
+    messageZone.innerHTML = `<div class="formulaire-message">Traduction automatique en cours (EN · HT · ES)…</div>`;
+  }
+
+  try {
+    await Promise.all(LANGUES.map(async (lg) => {
+      const elT = document.getElementById(`emploi-titre-${lg}`);
+      const elL = document.getElementById(`emploi-lieu-${lg}`);
+      const elR = document.getElementById(`emploi-resume-${lg}`);
+      const elD = document.getElementById(`emploi-description-${lg}`);
+
+      if (elT && !elT.value.trim() && titreFr) {
+        elT.value = await i18n.traduireTexteAuto(titreFr, lg, "fr");
+      }
+      if (elL && !elL.value.trim() && lieuFr) {
+        elL.value = await i18n.traduireTexteAuto(lieuFr, lg, "fr");
+      }
+      if (elR && !elR.value.trim() && resumeFr) {
+        elR.value = await i18n.traduireTexteAuto(resumeFr, lg, "fr");
+      }
+      if (elD && !elD.value.trim() && blocsFr.length && typeof i18n.traduireBlocsAuto === "function") {
+        const traduits = await i18n.traduireBlocsAuto(blocsFr, lg, "fr");
+        if (Array.isArray(traduits) && traduits.length) {
+          elD.value = traduits.join("\n\n");
+        }
+      }
+    }));
+
+    if (afficherStatut && messageZone) {
+      messageZone.innerHTML = `<div class="formulaire-message succes">Traductions automatiques générées dans les champs vides.</div>`;
+    }
+  } catch (err) {
+    console.warn("Traduction automatique Rubriques :", err);
+    if (afficherStatut && messageZone) {
+      messageZone.innerHTML = `<div class="formulaire-message erreur">Traduction automatique partielle ou indisponible.</div>`;
+    }
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 
@@ -375,9 +488,11 @@ function remplirFormEmploi(o) {
     const elT = document.getElementById(`emploi-titre-${lg}`);
     const elL = document.getElementById(`emploi-lieu-${lg}`);
     const elR = document.getElementById(`emploi-resume-${lg}`);
+    const elD = document.getElementById(`emploi-description-${lg}`);
     if (elT) elT.value = o[`titre_${lg}`] || "";
     if (elL) elL.value = o[`lieu_${lg}`] || "";
     if (elR) elR.value = o[`resume_${lg}`] || "";
+    if (elD) elD.value = Array.isArray(o[`description_${lg}`]) ? o[`description_${lg}`].join("\n\n") : (o[`description_${lg}`] || "");
   }
 
   const elTitreForm = document.getElementById("titre-form-emploi");
@@ -481,18 +596,25 @@ async function enregistrerEmploi(e) {
       donnees.pdfNom = pdfNom;
     }
 
+    try {
+      await autoTraduireChampsEmploi(false);
+    } catch (_) {}
+
     for (const lg of LANGUES) {
       const elT = document.getElementById(`emploi-titre-${lg}`);
       const elL = document.getElementById(`emploi-lieu-${lg}`);
       const elR = document.getElementById(`emploi-resume-${lg}`);
+      const elD = document.getElementById(`emploi-description-${lg}`);
 
       const t = elT ? elT.value.trim() : "";
       const l = elL ? elL.value.trim() : "";
       const r = elR ? elR.value.trim() : "";
+      const d = elD ? elD.value.trim() : "";
 
       if (t) donnees[`titre_${lg}`] = t;
       if (l) donnees[`lieu_${lg}`] = l;
       if (r) donnees[`resume_${lg}`] = r;
+      if (d) donnees[`description_${lg}`] = d;
     }
 
     if (emploiEnEdition) {
@@ -546,6 +668,8 @@ async function rafraichirMessages() {
 }
 
 async function marquerMessage(id, action) {
+  const msgZone = document.getElementById("messages-form-message");
+  if (msgZone) msgZone.innerHTML = "";
   try {
     const maj = action === "repondu"
       ? { repondu: true, lu: true, dateReponse: Timestamp.now() }
@@ -555,7 +679,9 @@ async function marquerMessage(id, action) {
     rafraichirTableauDeBord();
   } catch (err) {
     console.error("Erreur marquage message :", err);
-    alert("Impossible de mettre à jour ce message : " + err.message);
+    if (msgZone) {
+      msgZone.innerHTML = `<div class="formulaire-message erreur">Impossible de mettre à jour ce message : ${echapperHTML(err.message)}</div>`;
+    }
   }
 }
 
@@ -606,11 +732,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const formArticle = document.getElementById("form-article");
   if (formArticle) formArticle.addEventListener("submit", enregistrerArticle);
 
+  const btnAutoTradArticle = document.getElementById("btn-auto-trad-article");
+  if (btnAutoTradArticle) btnAutoTradArticle.addEventListener("click", () => autoTraduireChampsArticle(true));
+
   const annulerArticle = document.getElementById("annuler-article");
   if (annulerArticle) annulerArticle.addEventListener("click", reinitialiserFormArticle);
 
   const formEmploi = document.getElementById("form-emploi");
   if (formEmploi) formEmploi.addEventListener("submit", enregistrerEmploi);
+
+  const btnAutoTradEmploi = document.getElementById("btn-auto-trad-emploi");
+  if (btnAutoTradEmploi) btnAutoTradEmploi.addEventListener("click", () => autoTraduireChampsEmploi(true));
 
   const annulerEmploi = document.getElementById("annuler-emploi");
   if (annulerEmploi) annulerEmploi.addEventListener("click", reinitialiserFormEmploi);

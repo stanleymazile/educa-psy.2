@@ -37,7 +37,7 @@
 </script>
 </head>
 <body>
-<a href="#contenu-principal" class="skip-link">Aller au contenu</a>
+<a href="#contenu-principal" class="skip-link" data-i18n="skip_to_content">Aller au contenu</a>
 
 <header class="site-header">
   <div class="masthead-top">
@@ -48,16 +48,16 @@
                 <div class="masthead-utils">
           <div class="lang-wrapper">
             <svg class="lang-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <select id="lang-select" class="lang-select" aria-label="Langue / Language / Lang">
+            <select id="lang-select" class="lang-select" aria-label="Choisir la langue" data-i18n-aria="lang_select_aria">
               <option value="fr">FR</option>
               <option value="en">EN</option>
               <option value="ht">HT</option>
               <option value="es">ES</option>
             </select>
           </div>
-          <button id="theme-toggle" class="util-btn" type="button"><span class="icon">🌙</span><span class="label">Sombre</span></button>
-          <a href="articles.html#recherche-articles" class="util-icon-btn" aria-label="Rechercher"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
-          <a href="connexion.html" class="topbar-auth" aria-label="Connexion"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
+          <button id="theme-toggle" class="util-btn" type="button" aria-label="Basculer le thème" data-i18n-aria="theme_toggle_aria"><span class="icon">🌙</span><span class="label">Sombre</span></button>
+          <a href="articles.html#recherche-articles" class="util-icon-btn" aria-label="Rechercher" data-i18n-aria="search_aria"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+          <a href="connexion.html" class="topbar-auth" aria-label="Connexion" data-i18n-aria="auth_lien"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></a>
           <span id="auth-zone" class="auth-zone"></span>
         </div>
       </div>
@@ -72,7 +72,7 @@
           <img class="logo-mark" src="logo.svg" alt="Educa-Psy" width="46" height="46" decoding="async">
           <span class="logo-text">Educa-Psy</span>
         </a>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">☰</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu" data-i18n-aria="menu_toggle_aria">☰</button>
       </div>
     </div>
   </div>
@@ -103,7 +103,14 @@
             <li><a href="emplois.html?type=Bon+%C3%A0+savoir" data-i18n="type_savoir">Bon à savoir</a></li>
           </ul>
         </li>
-        <li><a href="a-propos.html" data-i18n="nav_apropos">À propos</a></li>
+        <li class="nav-dropdown">
+          <a href="a-propos.html" data-i18n="nav_apropos">À propos</a>
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="Sous-menu À propos">▾</button>
+          <ul class="nav-submenu">
+            <li><a href="a-propos.html" data-i18n="nav_apropos">À propos</a></li>
+            <li><a href="stanley-mazile.html" data-i18n="nav_auteur">Stanley Mazile</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
       </ul>
     </div>
@@ -141,10 +148,10 @@
           <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
           <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
         </svg>
-        Continuer avec Google
+        <span data-i18n="auth_google_btn">Continuer avec Google</span>
       </button>
 
-      <div class="ou-separateur"><span>ou</span></div>
+      <div class="ou-separateur"><span data-i18n="auth_ou">ou</span></div>
 
       <div id="auth-message"></div>
 
@@ -155,10 +162,10 @@
         </div>
         <div class="champ">
           <label for="auth-mdp" data-i18n="auth_mdp">Mot de passe</label>
-          <input type="password" id="auth-mdp" required minlength="6" autocomplete="current-password">
+          <input type="password" id="auth-mdp" placeholder="••••••••" data-i18n-placeholder="auth_mdp_ph" required minlength="6" autocomplete="current-password">
         </div>
-        <button type="submit" id="auth-submit" class="btn btn-primary">Se connecter</button>
-        <p class="formulaire-note"><a href="#" id="mdp-oublie">Mot de passe oublié ?</a></p>
+        <button type="submit" id="auth-submit" class="btn btn-primary" data-i18n="auth_bouton_connexion">Se connecter</button>
+        <p class="formulaire-note"><a href="#" id="mdp-oublie" data-i18n="auth_mdp_oublie">Mot de passe oublié ?</a></p>
       </form>
 
       <div id="auth-deja-connecte" class="auth-connecte" style="display:none;"></div>
@@ -213,7 +220,7 @@
         <a href="emplois.html" data-i18n="nav_bon_a_savoir">Rubriques</a>
         <a href="contact.html" data-i18n="nav_contact">Contact</a>
         <a href="a-propos.html" data-i18n="nav_apropos">À propos</a>
-        <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+        <a href="politique-de-confidentialite.html" data-i18n="footer_confidentialite">Politique de confidentialité</a>
         <a href="https://educa-psy-haiti.web.app" target="_blank" rel="noopener" data-i18n="footer_site_officiel">Entreprise Educa-Psy ↗</a>
       </div>
     </div>

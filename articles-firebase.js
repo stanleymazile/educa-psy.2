@@ -29,20 +29,58 @@ const TAILLE_PAGE_ARTICLES = 9; // articles par page sur articles.html
 let cacheArticles = null;
 let promesseChargement = null;
 
+const LANGUE_CHEMIN_INITIAL = (() => {
+  if (typeof window === "undefined") return "fr";
+  const m = window.location.pathname.match(/^\/(en|ht|es)(\/|$)/i);
+  return m ? m[1].toLowerCase() : "fr";
+})();
+
+function langueActuelle() {
+  if (typeof window !== "undefined" && window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function") {
+    return window.EducaPsyI18n.langue();
+  }
+  if (typeof window !== "undefined") {
+    const m = window.location.pathname.match(/^\/(en|ht|es)(\/|$)/i);
+    if (m) return m[1].toLowerCase();
+    try {
+      return localStorage.getItem("educapsy-langue") || document.documentElement.lang || "fr";
+    } catch (_) {}
+  }
+  return "fr";
+}
+
+function tI18n(cle, defaut) {
+  if (typeof window !== "undefined" && window.EducaPsyI18n && typeof window.EducaPsyI18n.texte === "function") {
+    const val = window.EducaPsyI18n.texte(cle);
+    if (val && val !== cle) return val;
+  }
+  return defaut || cle;
+}
+
+function echapperHTML(texte) {
+  if (typeof document === "undefined") return String(texte == null ? "" : texte);
+  const div = document.createElement("div");
+  div.textContent = texte == null ? "" : String(texte);
+  return div.innerHTML;
+}
+
 function champLocale(article, champ, langue) {
   if (!langue || langue === "fr") return article[champ] || "";
   return article[`${champ}_${langue}`] || article[champ] || "";
 }
 
-function formaterDateFirestore(valeur) {
+function formaterDateFirestore(valeur, langue = langueActuelle()) {
   if (!valeur) return "";
+  if (typeof window !== "undefined" && window.EducaPsyI18n && typeof window.EducaPsyI18n.formaterDate === "function") {
+    return window.EducaPsyI18n.formaterDate(valeur, langue);
+  }
   const d = valeur.toDate ? valeur.toDate() : new Date(valeur);
   if (isNaN(d.getTime())) return "";
   return `${d.getUTCDate()} ${MOIS_FR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 function retirerAccents(texte) {
-  return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return String(texte || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 function slugify(texte) {
@@ -62,6 +100,13 @@ function normaliserCategorieArticle(categorie) {
   const norm = retirerAccents((categorie || "").toLowerCase()).trim();
   if (norm === "education") return "Éducation";
   return "Psychologie";
+}
+
+function libelleCategorieLocal(categorie) {
+  const norm = retirerAccents((categorie || "").toLowerCase()).trim();
+  if (norm === "education") return tI18n("nav_education", "Éducation");
+  if (norm === "psychologie") return tI18n("nav_psychologie", "Psychologie");
+  return categorie || "";
 }
 
 const ARTICLES_REMPLACES_IDS = new Set([
@@ -96,9 +141,24 @@ const ARTICLES_REMPLACES_IDS = new Set([
   "rMkOjBx8e70CUa0ag7A8"  // Ancien article archivé (santé mentale Haïti urgence invisible)
 ]);
 
-function urlArticleCanonique(article) {
-  if (article && article.urlStatique) return article.urlStatique;
-  return `article.html?id=${article ? article.id : ""}`;
+function urlArticleCanonique(article, langue = langueActuelle()) {
+  if (article && article.urlStatique) {
+    const propre = String(article.urlStatique).replace(/^\/+/, "");
+    return langue === "fr" ? `/${propre}` : `/${langue}/${propre}`;
+  }
+  return `/article.html?id=${encodeURIComponent(article ? article.id : "")}${langue && langue !== "fr" ? `&lang=${encodeURIComponent(langue)}` : ""}`;
+}
+
+function absolutiserSrcImage(url) {
+  if (!url) return "/images/logo.webp";
+  if (/^https?:\/\//i.test(url) || url.startsWith("/")) return url;
+  return "/" + url.replace(/^\.?\//, "");
+}
+
+function majLiensLocalises(langue) {
+  if (typeof window !== "undefined" && window.EducaPsyI18n && typeof window.EducaPsyI18n.mettreAJourLiensLocalises === "function") {
+    window.EducaPsyI18n.mettreAJourLiensLocalises(langue);
+  }
 }
 
 const PHOTO_AUTEUR_STANLEY = "/images/stanley-mazile.webp";
@@ -107,8 +167,15 @@ function estAuteurStanley(nomAuteur) {
   return /stanley\s+mazile/i.test(nomAuteur || "");
 }
 
+function urlAuteurStanley(langue = langueActuelle()) {
+  const l = langue && langue !== "fr" ? langue : "";
+  return l ? `/${l}/stanley-mazile.html` : "/stanley-mazile.html";
+}
+
 function avatarAuteurHTML(nomAuteur) {
-  const nom = nomAuteur || "Équipe Educa-Psy";
+  const nom = (nomAuteur && nomAuteur !== "Équipe Educa-Psy")
+    ? nomAuteur
+    : tI18n("auteur_equipe", "Équipe Educa-Psy");
   if (estAuteurStanley(nom)) {
     return `<img class="author-avatar author-avatar--photo" src="${PHOTO_AUTEUR_STANLEY}" alt="Stanley Mazile" width="42" height="42" loading="lazy">`;
   }
@@ -119,7 +186,7 @@ function avatarAuteurHTML(nomAuteur) {
     .slice(0, 2)
     .join("")
     .toUpperCase() || "EP";
-  return `<span class="author-avatar">${initiales}</span>`;
+  return `<span class="author-avatar">${echapperHTML(initiales)}</span>`;
 }
 
 function miniatureAuteurCarteHTML(nomAuteur) {
@@ -730,7 +797,7 @@ function formaterCarousel(texte) {
   const slides = images.map((img, i) => {
     const estSvg = /\.svg(?:[?#].*)?$/i.test(img.url);
     return `<div class="carousel-slide ${i === 0 ? "active" : ""}">
-       <img src="${img.url}" alt="${img.alt}" loading="lazy" onerror="this.onerror=null;this.src='images/logo.webp'">
+       <img src="${absolutiserSrcImage(img.url)}" alt="${img.alt}" loading="lazy" onerror="this.onerror=null;this.src='/images/logo.webp'">
        ${!estSvg && img.alt ? `<figcaption class="carousel-caption">${img.alt}</figcaption>` : ""}
      </div>`;
   }).join("");
@@ -738,8 +805,8 @@ function formaterCarousel(texte) {
     `<button type="button" class="carousel-dot ${i === 0 ? "active" : ""}"
        data-index="${i}" aria-label="Image ${i + 1}"></button>`).join("") : "";
   const navs = images.length > 1 ? `
-      <button type="button" class="carousel-nav prev" aria-label="Image précédente">‹</button>
-      <button type="button" class="carousel-nav next" aria-label="Image suivante">›</button>` : "";
+      <button type="button" class="carousel-nav prev" aria-label="${echapperHTML(tI18n("image_precedente", "Image précédente"))}">‹</button>
+      <button type="button" class="carousel-nav next" aria-label="${echapperHTML(tI18n("image_suivante", "Image suivante"))}">›</button>` : "";
 
   return `
     <div class="article-carousel" id="${id}" data-index="0" data-total="${images.length}">
@@ -820,7 +887,7 @@ function parserSources(texte) {
       <div class="article-sources-box">
         <div class="sources-header">
           ${iconeLien}
-          <h3 class="sources-title">Sources et liens utiles</h3>
+          <h3 class="sources-title">${echapperHTML(tI18n("sources_liens_utiles", "Sources et liens utiles"))}</h3>
         </div>
         <ul class="article-sources-links">${itemsHtml}</ul>
       </div>`;
@@ -834,7 +901,7 @@ function parserSources(texte) {
       <div class="article-sources-box">
         <div class="sources-header">
           ${iconeLivre}
-          <h3 class="sources-title">Sources et références documentaires</h3>
+          <h3 class="sources-title">${echapperHTML(tI18n("sources_references", "Sources et références documentaires"))}</h3>
         </div>
         <ol class="article-sources-numbered">${itemsHtml}</ol>
       </div>`;
@@ -858,7 +925,7 @@ function formaterEnrichissementsEnLigne(texte) {
       const figCls = estSvg ? "article-inline-figure article-svg-figure" : "article-inline-figure";
       const imgCls = estSvg ? "article-inline-image article-inline-svg" : "article-inline-image";
       const legende = !estSvg && alt ? `<figcaption class="article-inline-caption">${alt}</figcaption>` : "";
-      return proteger(`<figure class="${figCls}"><img src="${url}" alt="${alt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='images/logo.webp'">${legende}</figure>`);
+      return proteger(`<figure class="${figCls}"><img src="${absolutiserSrcImage(url)}" alt="${alt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='/images/logo.webp'">${legende}</figure>`);
     })
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) =>
       proteger(`<a href="${url}" target="_blank" rel="noopener" class="article-link">${label} <span class="ext-icon" aria-hidden="true">↗</span></a>`)
@@ -930,7 +997,7 @@ function rendreContenuArticle(contenu) {
       const figCls = estSvg ? "article-inline-figure article-svg-figure" : "article-inline-figure";
       const imgCls = estSvg ? "article-inline-image article-inline-svg" : "article-inline-image";
       const legende = !estSvg && alt ? `<figcaption class="article-inline-caption">${alt}</figcaption>` : "";
-      blocs.push(`<figure class="${figCls}"><img src="${url}" alt="${alt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='images/logo.webp'">${legende}</figure>`);
+      blocs.push(`<figure class="${figCls}"><img src="${absolutiserSrcImage(url)}" alt="${alt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='/images/logo.webp'">${legende}</figure>`);
       continue;
     }
 
@@ -989,12 +1056,12 @@ function rendreContenuArticle(contenu) {
    vers n'importe quelle page, puisque tout est déjà en mémoire). */
 function genererPaginationHTML(pageActuelle, totalPages) {
   if (totalPages <= 1) return "";
-  let boutons = `<button type="button" class="pagination-btn" data-page="prev" ${pageActuelle === 1 ? "disabled" : ""} aria-label="Page précédente">‹</button>`;
+  let boutons = `<button type="button" class="pagination-btn" data-page="prev" ${pageActuelle === 1 ? "disabled" : ""} aria-label="${echapperHTML(tI18n("page_precedente", "Page précédente"))}">‹</button>`;
   for (let i = 1; i <= totalPages; i++) {
     boutons += `<button type="button" class="pagination-btn ${i === pageActuelle ? "active" : ""}" data-page="${i}">${i}</button>`;
   }
-  boutons += `<button type="button" class="pagination-btn" data-page="next" ${pageActuelle === totalPages ? "disabled" : ""} aria-label="Page suivante">›</button>`;
-  return `<nav class="pagination" aria-label="Pagination des articles">${boutons}</nav>`;
+  boutons += `<button type="button" class="pagination-btn" data-page="next" ${pageActuelle === totalPages ? "disabled" : ""} aria-label="${echapperHTML(tI18n("page_suivante", "Page suivante"))}">›</button>`;
+  return `<nav class="pagination" aria-label="${echapperHTML(tI18n("pagination_articles", "Pagination des articles"))}">${boutons}</nav>`;
 }
 
 /* ---------- Accès Firestore (Hybride SDK + Secours REST) ---------- */
@@ -1244,11 +1311,15 @@ function squeletteArticlePageHTML() {
 /* ---------- Composants de navigation Fil d'Ariane (Breadcrumbs) ---------- */
 
 function genererFilArianeArticleHTML(article, titre) {
-  const labelAccueil = window.EducaPsyI18n ? window.EducaPsyI18n.texte("nav_accueil") : "Accueil";
-  const labelArticles = window.EducaPsyI18n ? window.EducaPsyI18n.texte("nav_articles") : "Articles";
-  const labelFilAriane = window.EducaPsyI18n ? window.EducaPsyI18n.texte("breadcrumb_label") : "Fil d'Ariane";
+  const langue = langueActuelle();
+  const labelAccueil = tI18n("nav_accueil", "Accueil");
+  const labelArticles = tI18n("nav_articles", "Articles");
+  const labelFilAriane = tI18n("breadcrumb_label", "Fil d'Ariane");
   const titreTexte = titre || article.titre || "";
   const categorie = (article.categorie || "").trim();
+  const catLabel = libelleCategorieLocal(categorie);
+  const accueilHref = langue === "fr" ? "/" : `/${langue}/`;
+  const articlesHref = langue === "fr" ? "/articles.html" : `/${langue}/articles.html`;
   const siteUrl = "https://educa-psy.web.app";
   const urlActuelle = typeof window !== "undefined" ? window.location.href : `${siteUrl}/article.html?id=${article.id}`;
 
@@ -1257,15 +1328,15 @@ function genererFilArianeArticleHTML(article, titre) {
   let position = 1;
   let itemsHtml = `
     <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a class="breadcrumb-link" href="/" itemprop="item">
-        <span itemprop="name" data-i18n="nav_accueil">${labelAccueil}</span>
+      <a class="breadcrumb-link" href="${accueilHref}" itemprop="item">
+        <span itemprop="name" data-i18n="nav_accueil">${echapperHTML(labelAccueil)}</span>
       </a>
       <meta itemprop="position" content="${position++}">
     </li>
     <li class="breadcrumb-separator" aria-hidden="true">${chevronSvg}</li>
     <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a class="breadcrumb-link" href="articles.html" itemprop="item">
-        <span itemprop="name" data-i18n="nav_articles">${labelArticles}</span>
+      <a class="breadcrumb-link" href="${articlesHref}" itemprop="item">
+        <span itemprop="name" data-i18n="nav_articles">${echapperHTML(labelArticles)}</span>
       </a>
       <meta itemprop="position" content="${position++}">
     </li>`;
@@ -1274,26 +1345,26 @@ function genererFilArianeArticleHTML(article, titre) {
     itemsHtml += `
     <li class="breadcrumb-separator" aria-hidden="true">${chevronSvg}</li>
     <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a class="breadcrumb-link" href="articles.html?cat=${encodeURIComponent(categorie)}" itemprop="item">
-        <span itemprop="name">${categorie}</span>
+      <a class="breadcrumb-link" href="${articlesHref}?cat=${encodeURIComponent(categorie)}" itemprop="item">
+        <span itemprop="name">${echapperHTML(catLabel)}</span>
       </a>
       <meta itemprop="position" content="${position++}">
     </li>`;
   }
 
-  const titreEchappeAttr = titreTexte.replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const titreEchappeContenu = titreTexte.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const titreEchappeAttr = echapperHTML(titreTexte);
+  const titreEchappeContenu = echapperHTML(titreTexte);
 
   itemsHtml += `
     <li class="breadcrumb-separator" aria-hidden="true">${chevronSvg}</li>
     <li class="breadcrumb-item current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
       <span class="breadcrumb-current" itemprop="name" title="${titreEchappeAttr}">${titreEchappeContenu}</span>
-      <link itemprop="item" href="${urlActuelle}">
+      <link itemprop="item" href="${echapperHTML(urlActuelle)}">
       <meta itemprop="position" content="${position}">
     </li>`;
 
   return `
-    <nav class="breadcrumb-nav" aria-label="${labelFilAriane}">
+    <nav class="breadcrumb-nav" aria-label="${echapperHTML(labelFilAriane)}">
       <ol class="breadcrumb-list" itemscope itemtype="https://schema.org/BreadcrumbList">
         ${itemsHtml}
       </ol>
@@ -1304,16 +1375,19 @@ function mettreAJourFilArianeArticles(catActuelle) {
   const container = document.getElementById("breadcrumb-articles-container");
   if (!container) return;
 
-  const labelAccueil = window.EducaPsyI18n ? window.EducaPsyI18n.texte("nav_accueil") : "Accueil";
-  const labelArticles = window.EducaPsyI18n ? window.EducaPsyI18n.texte("nav_articles") : "Articles";
-  const labelFilAriane = window.EducaPsyI18n ? window.EducaPsyI18n.texte("breadcrumb_label") : "Fil d'Ariane";
+  const langue = langueActuelle();
+  const labelAccueil = tI18n("nav_accueil", "Accueil");
+  const labelArticles = tI18n("nav_articles", "Articles");
+  const accueilHref = langue === "fr" ? "/" : `/${langue}/`;
+  const articlesHref = langue === "fr" ? "/articles.html" : `/${langue}/articles.html`;
   const siteUrl = "https://educa-psy.web.app";
+  const baseUrl = langue === "fr" ? siteUrl : `${siteUrl}/${langue}`;
   const chevronSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
 
   let itemsHtml = `
     <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a class="breadcrumb-link" href="/" itemprop="item">
-        <span itemprop="name" data-i18n="nav_accueil">${labelAccueil}</span>
+      <a class="breadcrumb-link" href="${accueilHref}" itemprop="item">
+        <span itemprop="name" data-i18n="nav_accueil">${echapperHTML(labelAccueil)}</span>
       </a>
       <meta itemprop="position" content="1">
     </li>
@@ -1324,22 +1398,23 @@ function mettreAJourFilArianeArticles(catActuelle) {
   if (!estFiltreCat) {
     itemsHtml += `
     <li class="breadcrumb-item current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-      <span class="breadcrumb-current" itemprop="name" data-i18n="nav_articles">${labelArticles}</span>
-      <link itemprop="item" href="${siteUrl}/articles.html">
+      <span class="breadcrumb-current" itemprop="name" data-i18n="nav_articles">${echapperHTML(labelArticles)}</span>
+      <link itemprop="item" href="${baseUrl}/articles.html">
       <meta itemprop="position" content="2">
     </li>`;
   } else {
+    const catLabel = libelleCategorieLocal(catActuelle);
     itemsHtml += `
     <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-      <a class="breadcrumb-link" href="articles.html" itemprop="item">
-        <span itemprop="name" data-i18n="nav_articles">${labelArticles}</span>
+      <a class="breadcrumb-link" href="${articlesHref}" itemprop="item">
+        <span itemprop="name" data-i18n="nav_articles">${echapperHTML(labelArticles)}</span>
       </a>
       <meta itemprop="position" content="2">
     </li>
     <li class="breadcrumb-separator" aria-hidden="true">${chevronSvg}</li>
     <li class="breadcrumb-item current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
-      <span class="breadcrumb-current" itemprop="name">${catActuelle}</span>
-      <link itemprop="item" href="${siteUrl}/articles.html?cat=${encodeURIComponent(catActuelle)}">
+      <span class="breadcrumb-current" itemprop="name">${echapperHTML(catLabel)}</span>
+      <link itemprop="item" href="${baseUrl}/articles.html?cat=${encodeURIComponent(catActuelle)}">
       <meta itemprop="position" content="3">
     </li>`;
   }
@@ -1358,15 +1433,15 @@ function mettreAJourFilArianeArticles(catActuelle) {
   script.id = "jsonld-breadcrumbs-liste";
 
   const breadcrumbElements = [
-    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": `${siteUrl}/` },
-    { "@type": "ListItem", "position": 2, "name": "Articles", "item": `${siteUrl}/articles.html` }
+    { "@type": "ListItem", "position": 1, "name": labelAccueil, "item": `${baseUrl}/` },
+    { "@type": "ListItem", "position": 2, "name": labelArticles, "item": `${baseUrl}/articles.html` }
   ];
   if (estFiltreCat) {
     breadcrumbElements.push({
       "@type": "ListItem",
       "position": 3,
-      "name": catActuelle,
-      "item": `${siteUrl}/articles.html?cat=${encodeURIComponent(catActuelle)}`
+      "name": libelleCategorieLocal(catActuelle),
+      "item": `${baseUrl}/articles.html?cat=${encodeURIComponent(catActuelle)}`
     });
   }
 
@@ -1378,50 +1453,120 @@ function mettreAJourFilArianeArticles(catActuelle) {
   document.head.appendChild(script);
 }
 
+/* ---------- Aide de traduction auto asynchrone ---------- */
+
+async function traduireArticlesListeSiBesoin(items, langue) {
+  if (!langue || langue === "fr" || !window.EducaPsyI18n || typeof window.EducaPsyI18n.traduireTexteAuto !== "function") {
+    return false;
+  }
+  const cibles = (items || []).filter(a =>
+    (a.titre && !a[`titre_${langue}`]) ||
+    (a.resume && !a[`resume_${langue}`])
+  );
+  if (!cibles.length) return false;
+
+  let modifie = false;
+  await Promise.all(cibles.map(async (a) => {
+    const taches = [];
+    if (a.titre && !a[`titre_${langue}`]) {
+      taches.push(window.EducaPsyI18n.traduireTexteAuto(a.titre, langue, "fr").then(v => {
+        if (v) { a[`titre_${langue}`] = v; modifie = true; }
+      }));
+    }
+    if (a.resume && !a[`resume_${langue}`]) {
+      taches.push(window.EducaPsyI18n.traduireTexteAuto(a.resume, langue, "fr").then(v => {
+        if (v) { a[`resume_${langue}`] = v; modifie = true; }
+      }));
+    }
+    await Promise.all(taches);
+  }));
+  return modifie;
+}
+
+async function traduireArticleDetailSiBesoin(article, langue) {
+  if (!article || !langue || langue === "fr" || !window.EducaPsyI18n || typeof window.EducaPsyI18n.traduireTexteAuto !== "function") {
+    return;
+  }
+  const taches = [];
+  if (article.titre && !article[`titre_${langue}`]) {
+    taches.push(window.EducaPsyI18n.traduireTexteAuto(article.titre, langue, "fr").then(v => {
+      if (v) article[`titre_${langue}`] = v;
+    }));
+  }
+  if (article.resume && !article[`resume_${langue}`]) {
+    taches.push(window.EducaPsyI18n.traduireTexteAuto(article.resume, langue, "fr").then(v => {
+      if (v) article[`resume_${langue}`] = v;
+    }));
+  }
+  if (article.contenu && !article[`contenu_${langue}`] && typeof window.EducaPsyI18n.traduireBlocsAuto === "function") {
+    const blocs = Array.isArray(article.contenu)
+      ? article.contenu
+      : String(article.contenu).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+    taches.push(window.EducaPsyI18n.traduireBlocsAuto(blocs, langue, "fr").then(traduits => {
+      if (Array.isArray(traduits) && traduits.length) article[`contenu_${langue}`] = traduits;
+    }));
+  }
+  await Promise.all(taches);
+}
+
 /* ---------- Gabarits HTML ---------- */
 
 function carteArticleHTML(article, featured = false) {
-  const langue = localStorage.getItem("educapsy-langue") || "fr";
+  const langue = langueActuelle();
   const slug = slugifyCategorie(article.categorie || "");
+  const catLabel = libelleCategorieLocal(article.categorie || "");
   const titre = champLocale(article, "titre", langue);
   const resume = champLocale(article, "resume", langue);
-  const hrefArticle = urlArticleCanonique(article);
-  const imageUrl = obtenirImageArticle(article);
+  const hrefArticle = urlArticleCanonique(article, langue);
+  const imageUrl = absolutiserSrcImage(obtenirImageArticle(article));
   const estImageSvg = /\.svg(?:[?#].*)?$/i.test(imageUrl || "");
   const imgLoading = featured ? `fetchpriority="high" decoding="sync"` : `loading="lazy" decoding="async"`;
+  const auteurNom = (article.auteur && article.auteur !== "Équipe Educa-Psy")
+    ? article.auteur
+    : tI18n("auteur_equipe", "Équipe Educa-Psy");
+  const lireArticle = tI18n("lire_article", "Lire l'article →");
   const image = imageUrl ? `
-    <a href="${hrefArticle}" class="article-card-media${estImageSvg ? " article-card-media--svg" : ""}" aria-label="${titre || ''}">
-      <img class="article-card-image" src="${imageUrl}" alt="${titre || ''}" ${imgLoading} width="1280" height="720" onerror="this.onerror=null;this.src='images/logo.webp'">
+    <a href="${echapperHTML(hrefArticle)}" class="article-card-media${estImageSvg ? " article-card-media--svg" : ""}" aria-label="${echapperHTML(titre || "")}">
+      <img class="article-card-image" src="${echapperHTML(imageUrl)}" alt="${echapperHTML(titre || "")}" ${imgLoading} width="1280" height="720" onerror="this.onerror=null;this.src='/images/logo.webp'">
     </a>` : "";
+  const auteurHtml = estAuteurStanley(article.auteur)
+    ? `<a href="${echapperHTML(urlAuteurStanley(langue))}" class="author-meta-link">${echapperHTML(auteurNom)}</a>`
+    : echapperHTML(auteurNom);
   return `
     <article class="article-card ${featured ? "article-card--featured" : ""} cat-${slug}">
       ${image}
-      <span class="tag tag-${slug}">${article.categorie || ""}</span>
-      <h2 class="article-card-title"><a href="${hrefArticle}">${titre || "(sans titre)"}</a></h2>
-      <p class="article-card-resume">${resume || ""}</p>
-      <div class="article-card-meta">${miniatureAuteurCarteHTML(article.auteur)}<span>${article.auteur || "Équipe Educa-Psy"} · ${formaterDateFirestore(article.date)}</span></div>
-      <a class="read-more" href="${hrefArticle}">Lire l'article →</a>
+      <span class="tag tag-${slug}">${echapperHTML(catLabel)}</span>
+      <h2 class="article-card-title"><a href="${echapperHTML(hrefArticle)}">${echapperHTML(titre) || "(sans titre)"}</a></h2>
+      <p class="article-card-resume">${echapperHTML(resume || "")}</p>
+      <div class="article-card-meta">${miniatureAuteurCarteHTML(article.auteur)}<span>${auteurHtml} · ${echapperHTML(formaterDateFirestore(article.date, langue))}</span></div>
+      <a class="read-more" href="${echapperHTML(hrefArticle)}">${echapperHTML(lireArticle)}</a>
     </article>`;
 }
 
 function articleIntrouvableHTML() {
+  const langue = langueActuelle();
+  const accueilHref = langue === "fr" ? "/" : `/${langue}/`;
   return `
     <div class="article-not-found">
-      <h1>Article introuvable</h1>
-      <p>L'article que vous cherchez n'existe pas ou a été déplacé.</p>
-      <a class="btn btn-primary" href="/">← Retour à l'accueil</a>
+      <h1>${echapperHTML(tI18n("article_introuvable_titre", "Article introuvable"))}</h1>
+      <p>${echapperHTML(tI18n("article_introuvable_texte", "L'article que vous cherchez n'existe pas ou a été déplacé."))}</p>
+      <a class="btn btn-primary" href="${accueilHref}">${echapperHTML(tI18n("retour_accueil", "← Retour à l'accueil"))}</a>
     </div>`;
 }
 
 function erreurChargementHTML() {
-  return `<p class="empty-msg">Impossible de charger les articles pour le moment. Vérifiez la configuration de votre base de données.</p>`;
+  return `<p class="empty-msg">${echapperHTML(tI18n("erreur_chargement_articles", "Impossible de charger les articles pour le moment. Vérifiez la configuration de votre base de données."))}</p>`;
 }
 
 /* ---------- Page d'accueil (aperçu minimal) ---------- */
 
+let tokenAccueilArticles = 0;
+
 async function initAccueilFirebase() {
   const zoneRecents = document.getElementById("articles-recents");
   if (!zoneRecents) return; // pas sur la page d'accueil
+  const token = ++tokenAccueilArticles;
+  const langue = langueActuelle();
 
   const zoneFeatured = document.getElementById("featured-article");
   if (zoneFeatured && !zoneFeatured.children.length) {
@@ -1434,6 +1579,7 @@ async function initAccueilFirebase() {
   let tous;
   try {
     tous = await chargerArticles();
+    if (token !== tokenAccueilArticles) return;
   } catch (err) {
     console.error("Erreur Firestore (chargerArticles) :", err);
     if (!zoneRecents.querySelector(".article-card:not(.squelette-carte)")) {
@@ -1444,7 +1590,7 @@ async function initAccueilFirebase() {
 
   if (!tous.length) {
     if (zoneFeatured) zoneFeatured.innerHTML = "";
-    zoneRecents.innerHTML = `<p class="empty-msg">Aucun article publié pour le moment.</p>`;
+    zoneRecents.innerHTML = `<p class="empty-msg">${echapperHTML(tI18n("aucun_article", "Aucun article publié pour le moment."))}</p>`;
     return;
   }
 
@@ -1453,14 +1599,28 @@ async function initAccueilFirebase() {
 
   if (zoneFeatured) zoneFeatured.innerHTML = carteArticleHTML(premier, true);
   zoneRecents.innerHTML = recents.map(a => carteArticleHTML(a)).join("")
-    || `<p class="empty-msg">Aucun autre article pour le moment.</p>`;
+    || `<p class="empty-msg">${echapperHTML(tI18n("aucun_autre_article", "Aucun autre article pour le moment."))}</p>`;
+  majLiensLocalises(langue);
+
+  if (await traduireArticlesListeSiBesoin([premier, ...recents], langue)) {
+    if (token === tokenAccueilArticles && langueActuelle() === langue) {
+      if (zoneFeatured) zoneFeatured.innerHTML = carteArticleHTML(premier, true);
+      zoneRecents.innerHTML = recents.map(a => carteArticleHTML(a)).join("")
+        || `<p class="empty-msg">${echapperHTML(tI18n("aucun_autre_article", "Aucun autre article pour le moment."))}</p>`;
+      majLiensLocalises(langue);
+    }
+  }
 }
 
 /* ---------- Page articles.html (liste complète, pagination instantanée) ---------- */
 
+let tokenListeArticles = 0;
+let listenersListeArticlesInit = false;
+
 async function initArticlesListePage() {
   const grille = document.getElementById("articles-grid");
   if (!grille) return; // pas sur la page articles.html
+  const token = ++tokenListeArticles;
 
   if (!grille.querySelector(".article-card:not(.squelette-carte)")) {
     grille.innerHTML = squelettesGrilleHTML(TAILLE_PAGE_ARTICLES);
@@ -1469,6 +1629,7 @@ async function initArticlesListePage() {
   let tous;
   try {
     tous = await chargerArticles();
+    if (token !== tokenListeArticles) return;
   } catch (err) {
     console.error("Erreur Firestore (chargerArticles) :", err);
     if (!grille.querySelector(".article-card:not(.squelette-carte)")) {
@@ -1482,7 +1643,8 @@ async function initArticlesListePage() {
   let catActuelle = !catBrut || retirerAccents(catBrut.toLowerCase()).trim() === "tous"
     ? "Tous"
     : normaliserCategorieArticle(catBrut);
-  let rechercheActuelle = "";
+  const champRecherche = document.getElementById("recherche-articles");
+  let rechercheActuelle = champRecherche && champRecherche.value ? champRecherche.value.trim() : "";
   let pageActuelle = 1;
 
   function zonePagination() {
@@ -1495,7 +1657,8 @@ async function initArticlesListePage() {
     return zone;
   }
 
-  function afficher() {
+  async function afficher(avecTraductionAuto = true) {
+    const langue = langueActuelle();
     mettreAJourFilArianeArticles(catActuelle);
     let filtres = correspondCategorie("Tous", catActuelle) || catActuelle === "Tous"
       ? tous
@@ -1504,8 +1667,10 @@ async function initArticlesListePage() {
     if (rechercheActuelle) {
       const q = retirerAccents(rechercheActuelle.toLowerCase());
       filtres = filtres.filter(a =>
-        retirerAccents((a.titre || "").toLowerCase()).includes(q) ||
-        retirerAccents((a.resume || "").toLowerCase()).includes(q));
+        retirerAccents([
+          a.titre, a.titre_en, a.titre_ht, a.titre_es,
+          a.resume, a.resume_en, a.resume_ht, a.resume_es
+        ].filter(Boolean).join(" ").toLowerCase()).includes(q));
     }
 
     const totalPages = Math.max(1, Math.ceil(filtres.length / TAILLE_PAGE_ARTICLES));
@@ -1515,7 +1680,8 @@ async function initArticlesListePage() {
     const visibles = filtres.slice(debut, debut + TAILLE_PAGE_ARTICLES);
 
     grille.innerHTML = visibles.map(a => carteArticleHTML(a)).join("")
-      || `<p class="empty-msg">Aucun article ne correspond pour l'instant — essayez une autre recherche ou une autre rubrique.</p>`;
+      || `<p class="empty-msg">${echapperHTML(tI18n("aucun_article_filtre", "Aucun article ne correspond pour l'instant — essayez une autre recherche ou une autre rubrique."))}</p>`;
+    majLiensLocalises(langue);
 
     zonePagination().innerHTML = genererPaginationHTML(pageActuelle, totalPages);
     zonePagination().querySelectorAll(".pagination-btn").forEach(bouton => {
@@ -1528,40 +1694,50 @@ async function initArticlesListePage() {
         grille.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
+
+    if (avecTraductionAuto && visibles.length) {
+      if (await traduireArticlesListeSiBesoin(visibles, langue)) {
+        if (token === tokenListeArticles && langueActuelle() === langue) {
+          afficher(false);
+        }
+      }
+    }
   }
 
   const onglets = document.querySelectorAll(".filter-tab[data-cat]");
   onglets.forEach(onglet => {
     onglet.classList.toggle("active", correspondCategorie(onglet.dataset.cat, catActuelle));
-    onglet.addEventListener("click", () => {
-      onglets.forEach(o => o.classList.remove("active"));
-      onglet.classList.add("active");
-      catActuelle = onglet.dataset.cat;
-      pageActuelle = 1;
-      const url = new URL(window.location.href);
-      if (catActuelle === "Tous") url.searchParams.delete("cat");
-      else url.searchParams.set("cat", catActuelle);
-      window.history.replaceState({}, "", url);
-      afficher();
-    });
   });
 
-  const champRecherche = document.getElementById("recherche-articles");
-  if (champRecherche) {
-    if (rechercheActuelle) {
-      champRecherche.value = rechercheActuelle;
-    }
-    champRecherche.addEventListener("input", () => {
-      rechercheActuelle = champRecherche.value.trim();
-      pageActuelle = 1;
-      afficher();
+  if (!listenersListeArticlesInit) {
+    listenersListeArticlesInit = true;
+    onglets.forEach(onglet => {
+      onglet.addEventListener("click", () => {
+        onglets.forEach(o => o.classList.remove("active"));
+        onglet.classList.add("active");
+        catActuelle = onglet.dataset.cat;
+        pageActuelle = 1;
+        const url = new URL(window.location.href);
+        if (catActuelle === "Tous") url.searchParams.delete("cat");
+        else url.searchParams.set("cat", catActuelle);
+        window.history.replaceState({}, "", url);
+        afficher();
+      });
     });
 
-    if (window.location.hash === "#recherche-articles" || rechercheActuelle) {
-      setTimeout(() => {
-        champRecherche.focus();
-        champRecherche.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 150);
+    if (champRecherche) {
+      champRecherche.addEventListener("input", () => {
+        rechercheActuelle = champRecherche.value.trim();
+        pageActuelle = 1;
+        afficher();
+      });
+
+      if (window.location.hash === "#recherche-articles" || rechercheActuelle) {
+        setTimeout(() => {
+          champRecherche.focus();
+          champRecherche.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 150);
+      }
     }
   }
 
@@ -1601,11 +1777,12 @@ function definirOuCreerMeta(attrNom, attrVal, content) {
 
 function mettreAJourMetaTags(article, titre, resume) {
   const siteUrl = "https://educa-psy.web.app";
+  const langue = langueActuelle();
   const urlParams = new URLSearchParams(window.location.search);
   const id = urlParams.get("id") || article.id || "";
   const urlArticle = article.urlStatique
-    ? `${siteUrl}/${article.urlStatique}`
-    : (id ? `${siteUrl}/article.html?id=${encodeURIComponent(id)}` : `${siteUrl}/article.html`);
+    ? `${siteUrl}${urlArticleCanonique(article, langue)}`
+    : (id ? `${siteUrl}/article.html?id=${encodeURIComponent(id)}${langue !== "fr" ? `&lang=${encodeURIComponent(langue)}` : ""}` : `${siteUrl}/article.html`);
   const imageSeo = resoudreImageRasterSeo(article);
   const d = article.date && article.date.toDate ? article.date.toDate() : new Date(article.date || Date.now());
   const dateIso = !isNaN(d.getTime()) ? d.toISOString() : new Date().toISOString();
@@ -1642,12 +1819,17 @@ function injecterDonneesStructurees(article, titre, resume, contenu = []) {
   const d = article.date && article.date.toDate ? article.date.toDate() : new Date(article.date || Date.now());
   const dateIso = !isNaN(d.getTime()) ? d.toISOString() : new Date().toISOString();
   const siteUrl = "https://educa-psy.web.app";
+  const langue = langueActuelle();
+  const baseUrl = langue === "fr" ? siteUrl : `${siteUrl}/${langue}`;
   const urlArticle = article.urlStatique
-    ? `${siteUrl}/${article.urlStatique}`
+    ? `${siteUrl}${urlArticleCanonique(article, langue)}`
     : window.location.href;
   const categorie = (article.categorie || "").trim();
+  const catLabel = libelleCategorieLocal(categorie);
   const imageSeo = resoudreImageRasterSeo(article);
-  const langue = localStorage.getItem("educapsy-langue") || "fr";
+  const auteurNom = (article.auteur && article.auteur !== "Équipe Educa-Psy")
+    ? article.auteur
+    : tI18n("auteur_equipe", "Équipe Educa-Psy");
   const motsTotal = Array.isArray(contenu)
     ? contenu.filter(b => typeof b === "string").join(" ").split(/\s+/).filter(Boolean).length
     : 0;
@@ -1656,14 +1838,14 @@ function injecterDonneesStructurees(article, titre, resume, contenu = []) {
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "Accueil",
-      "item": `${siteUrl}/`
+      "name": tI18n("nav_accueil", "Accueil"),
+      "item": `${baseUrl}/`
     },
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "Articles",
-      "item": `${siteUrl}/articles.html`
+      "name": tI18n("nav_articles", "Articles"),
+      "item": `${baseUrl}/articles.html`
     }
   ];
 
@@ -1671,8 +1853,8 @@ function injecterDonneesStructurees(article, titre, resume, contenu = []) {
     breadcrumbElements.push({
       "@type": "ListItem",
       "position": 3,
-      "name": categorie,
-      "item": `${siteUrl}/articles.html?cat=${encodeURIComponent(categorie)}`
+      "name": catLabel,
+      "item": `${baseUrl}/articles.html?cat=${encodeURIComponent(categorie)}`
     });
     breadcrumbElements.push({
       "@type": "ListItem",
@@ -1710,8 +1892,8 @@ function injecterDonneesStructurees(article, titre, resume, contenu = []) {
     "isAccessibleForFree": true,
     "author": [{
       "@type": "Person",
-      "name": article.auteur || "Équipe Educa-Psy",
-      "url": `${siteUrl}/a-propos.html`,
+      "name": auteurNom,
+      "url": estAuteurStanley(article.auteur) ? `${baseUrl}/stanley-mazile.html` : `${siteUrl}/a-propos.html`,
       ...(estAuteurStanley(article.auteur) ? { "image": `${siteUrl}${PHOTO_AUTEUR_STANLEY}` } : {})
     }],
     "publisher": {
@@ -1749,9 +1931,13 @@ function injecterDonneesStructurees(article, titre, resume, contenu = []) {
 
 /* ---------- Page Article ---------- */
 
+let tokenArticleDetail = 0;
+
 async function initArticlePageFirebase() {
   const zone = document.getElementById("article-content");
   if (!zone) return;
+  const token = ++tokenArticleDetail;
+  const langue = langueActuelle();
 
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id") || zone.dataset.articleId || "";
@@ -1759,51 +1945,56 @@ async function initArticlePageFirebase() {
   if (!id) {
     definirOuCreerMeta("name", "robots", "noindex, nofollow");
     zone.innerHTML = articleIntrouvableHTML();
-    document.title = "Article introuvable — Educa-Psy";
+    document.title = `${tI18n("article_introuvable_titre", "Article introuvable")} — Educa-Psy`;
     return;
   }
 
-  const estPreRenduFr = zone.dataset.prerendered === "1" && Boolean(zone.querySelector(".article-title"));
+  const estPreRendu = zone.dataset.prerendered === "1" && Boolean(zone.querySelector(".article-title"));
 
-  if (!estPreRenduFr && !zone.querySelector(".article-title")) {
+  if (!estPreRendu && !zone.querySelector(".article-title")) {
     zone.innerHTML = squeletteArticlePageHTML();
   }
 
   let article;
   try {
     article = await chargerArticleParId(id);
+    if (token !== tokenArticleDetail) return;
   } catch (err) {
     console.error("Erreur Firestore (chargerArticleParId) :", err);
-    if (!estPreRenduFr) zone.innerHTML = erreurChargementHTML();
+    if (!estPreRendu) zone.innerHTML = erreurChargementHTML();
     return;
   }
 
   if (!article) {
-    if (!estPreRenduFr) {
+    if (!estPreRendu) {
       definirOuCreerMeta("name", "robots", "noindex, nofollow");
       zone.innerHTML = articleIntrouvableHTML();
-      document.title = "Article introuvable — Educa-Psy";
+      document.title = `${tI18n("article_introuvable_titre", "Article introuvable")} — Educa-Psy`;
     }
     return;
   }
 
   definirOuCreerMeta("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
-  const langue = localStorage.getItem("educapsy-langue") || "fr";
-  const t = (cle, defaut) => (window.EducaPsyI18n ? window.EducaPsyI18n.texte(cle) : defaut);
+  const t = tI18n;
   const slug = slugifyCategorie(article.categorie || "");
+  const garderStatique = estPreRendu && langue === LANGUE_CHEMIN_INITIAL && !zone.dataset.dynamique;
+
+  if (!garderStatique && langue !== "fr") {
+    await traduireArticleDetailSiBesoin(article, langue);
+    if (token !== tokenArticleDetail) return;
+  }
+
   const titre = champLocale(article, "titre", langue);
   const resume = champLocale(article, "resume", langue);
 
   let contenu = [];
-  const brut = article[`contenu_${langue}`] || article.contenu;
+  const brut = (langue !== "fr" && article[`contenu_${langue}`]) ? article[`contenu_${langue}`] : article.contenu;
   if (Array.isArray(brut)) {
     contenu = brut;
   } else if (typeof brut === "string" && brut.trim()) {
     contenu = brut.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
   }
-
-  const garderStatique = estPreRenduFr && langue === "fr" && !zone.dataset.dynamique;
 
   if (!garderStatique) {
     zone.dataset.dynamique = "1";
@@ -1816,7 +2007,7 @@ async function initArticlePageFirebase() {
     const estHeroSvg = /\.svg(?:[?#].*)?$/i.test(imageUrl || "");
     const imageHero = imageUrl
       ? `<figure class="article-hero${estHeroSvg ? " article-hero--svg" : ""}">
-          <img class="article-image" src="${imageUrl}" alt="${article.imageAlt || titre || ""}" fetchpriority="high" decoding="sync" width="1280" height="720" onerror="this.onerror=null;this.src='images/logo.webp'">
+          <img class="article-image" src="${echapperHTML(absolutiserSrcImage(imageUrl))}" alt="${echapperHTML(article.imageAlt || titre || "")}" fetchpriority="high" decoding="sync" width="1280" height="720" onerror="this.onerror=null;this.src='/images/logo.webp'">
          </figure>`
       : "";
 
@@ -1827,14 +2018,13 @@ async function initArticlePageFirebase() {
     const titreShare = titre || article.titre || "Educa-Psy";
     const urlEncodee = encodeURIComponent(urlPage);
     const texteEncode = encodeURIComponent(`${titreShare} — Educa-Psy`);
+    const articlesHref = langue === "fr" ? "/articles.html" : `/${langue}/articles.html`;
 
-    const catLibelle = slug === "education"
-      ? t("nav_education", "Éducation")
-      : (slug === "psychologie" ? t("nav_psychologie", "Psychologie") : (article.categorie || "Psychologie"));
+    const catLibelle = libelleCategorieLocal(article.categorie || "Psychologie");
 
     const shareSectionHtml = `
       <div class="article-share-section">
-        <span class="share-label">${t("partager_article", "Partager cet article :")}</span>
+        <span class="share-label">${echapperHTML(t("partager_article", "Partager cet article :"))}</span>
         <div class="share-buttons-group">
           <a class="share-action-btn share-whatsapp" href="https://api.whatsapp.com/send?text=${texteEncode}%20${urlEncodee}" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
@@ -1852,30 +2042,32 @@ async function initArticlePageFirebase() {
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             LinkedIn
           </a>
-          <button type="button" class="share-action-btn share-copy" id="btn-partager" aria-label="${t("copier_lien", "Copier le lien")}">
+          <button type="button" class="share-action-btn share-copy" id="btn-partager" aria-label="${echapperHTML(t("copier_lien", "Copier le lien"))}">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span id="label-copier">${t("copier_lien", "Copier le lien")}</span>
+            <span id="label-copier">${echapperHTML(t("copier_lien", "Copier le lien"))}</span>
           </button>
         </div>
       </div>`;
 
-    const contactHref = langue && langue !== "fr" ? `contact.html?lang=${encodeURIComponent(langue)}` : "contact.html";
+    const contactHref = langue && langue !== "fr" ? `/contact.html?lang=${encodeURIComponent(langue)}` : "/contact.html";
     const ctaSectionHtml = `
       <aside class="cta-box article-cta-box" aria-labelledby="article-cta-titre">
-        <h2 id="article-cta-titre">${t("cta_titre", "Besoin d'accompagnement ?")}</h2>
-        <p>${t("cta_description", "Educa-Psy vous accompagne avec des services spécialisés adaptés à vos besoins :")}</p>
+        <h2 id="article-cta-titre">${echapperHTML(t("cta_titre", "Besoin d'accompagnement ?"))}</h2>
+        <p>${echapperHTML(t("cta_description", "Educa-Psy vous accompagne avec des services spécialisés adaptés à vos besoins :"))}</p>
         <ul class="cta-services-list">
-          <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span>${t("cta_service_psychologie", "Psychologie")}</li>
-          <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span>${t("cta_service_education", "Éducation")}</li>
-          <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span>${t("cta_service_accompagnement", "Accompagnement")}</li>
+          <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span>${echapperHTML(t("cta_service_psychologie", "Psychologie"))}</li>
+          <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span>${echapperHTML(t("cta_service_education", "Éducation"))}</li>
+          <li class="cta-service-item"><span class="cta-service-dot" aria-hidden="true"></span>${echapperHTML(t("cta_service_accompagnement", "Accompagnement"))}</li>
         </ul>
-        <a class="btn btn-primary" href="${contactHref}">${t("cta_bouton_contact", "Contacter Educa-Psy →")}</a>
+        <a class="btn btn-primary" href="${contactHref}">${echapperHTML(t("cta_bouton_contact", "Contacter Educa-Psy →"))}</a>
       </aside>`;
 
-    const nomAuteur = article.auteur || "Équipe Educa-Psy";
+    const nomAuteur = (article.auteur && article.auteur !== "Équipe Educa-Psy")
+      ? article.auteur
+      : t("auteur_equipe", "Équipe Educa-Psy");
 
     const chapeauHtml = resume
-      ? `<div class="article-chapeau"><p>${resume}</p></div>`
+      ? `<div class="article-chapeau"><p>${echapperHTML(resume)}</p></div>`
       : "";
 
     zone.innerHTML = `
@@ -1884,35 +2076,43 @@ async function initArticlePageFirebase() {
 
         <header class="article-header">
           <div class="article-kicker-wrap">
-            <a href="articles.html?cat=${encodeURIComponent(article.categorie || '')}" class="article-kicker cat-${slug}">
+            <a href="${articlesHref}?cat=${encodeURIComponent(article.categorie || '')}" class="article-kicker cat-${slug}">
               <span class="kicker-dot"></span>
-              ${article.categorie || "Actualité"}
+              ${echapperHTML(catLibelle)}
             </a>
           </div>
 
-          <h1 class="article-title">${titre || ""}</h1>
+          <h1 class="article-title">${echapperHTML(titre || "")}</h1>
 
           ${chapeauHtml}
 
           <div class="article-meta-bar">
-            <div class="article-author-badge">
-              ${avatarAuteurHTML(nomAuteur)}
-              <div class="author-details">
-                <span class="author-name">${nomAuteur}</span>
-                <span class="author-role">Educa-Psy · Publication</span>
-              </div>
-            </div>
+            ${estAuteurStanley(nomAuteur)
+              ? `<a href="${echapperHTML(urlAuteurStanley(langue))}" class="article-author-badge article-author-link">
+                  ${avatarAuteurHTML(nomAuteur)}
+                  <div class="author-details">
+                    <span class="author-name">${echapperHTML(nomAuteur)}</span>
+                    <span class="author-role">${echapperHTML(t("auteur_role_pub", "Educa-Psy · Publication"))}</span>
+                  </div>
+                </a>`
+              : `<div class="article-author-badge">
+                  ${avatarAuteurHTML(nomAuteur)}
+                  <div class="author-details">
+                    <span class="author-name">${echapperHTML(nomAuteur)}</span>
+                    <span class="author-role">${echapperHTML(t("auteur_role_pub", "Educa-Psy · Publication"))}</span>
+                  </div>
+                </div>`}
             <div class="article-meta-info">
-              <a href="articles.html?cat=${encodeURIComponent(article.categorie || '')}" class="tag tag-${slug} meta-category-badge">${catLibelle}</a>
+              <a href="${articlesHref}?cat=${encodeURIComponent(article.categorie || '')}" class="tag tag-${slug} meta-category-badge">${echapperHTML(catLibelle)}</a>
               <span class="meta-separator" aria-hidden="true">·</span>
               <span class="article-date">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                <time datetime="${dateIso}">${formaterDateFirestore(article.date)}</time>
+                <time datetime="${dateIso}">${echapperHTML(formaterDateFirestore(article.date, langue))}</time>
               </span>
               <span class="meta-separator" aria-hidden="true">·</span>
               <span class="article-readtime">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                ${tempsLecture}
+                ${echapperHTML(tempsLecture)}
               </span>
             </div>
           </div>
@@ -1929,6 +2129,7 @@ async function initArticlePageFirebase() {
       </article>`;
 
     initCarousels(zone);
+    majLiensLocalises(langue);
   }
 
   // Gestion de la barre de progression de lecture
@@ -2001,12 +2202,16 @@ async function initArticlePageFirebase() {
         2,
         article.articlesSimilairesIds || []
       );
+      if (token !== tokenArticleDetail) return;
       if (similaires.length) {
+        await traduireArticlesListeSiBesoin(similaires, langue);
+        if (token !== tokenArticleDetail) return;
         zoneSimilaires.innerHTML = `
-          <h3>${t("articles_similaires", "Articles similaires")}</h3>
+          <h3>${echapperHTML(t("articles_similaires", "Articles similaires"))}</h3>
           <div class="articles-grid articles-grid--compact">
             ${similaires.map(a => carteArticleHTML(a)).join("")}
           </div>`;
+        majLiensLocalises(langue);
       }
     } catch (err) {
       console.error("Erreur Firestore (articles similaires) :", err);
@@ -2016,6 +2221,82 @@ async function initArticlePageFirebase() {
   if (!garderStatique) {
     injecterDonneesStructurees(article, titre, resume, contenu);
   }
+}
+
+/* ---------- Page Profil Auteur (stanley-mazile.html) ---------- */
+
+let tokenAuthorPage = 0;
+let listenersAuthorInit = false;
+
+async function initAuthorProfilePage() {
+  const grille = document.getElementById("author-articles-grid");
+  if (!grille) return;
+  const token = ++tokenAuthorPage;
+  const section = document.getElementById("author-profile-section");
+  const cibleAuteur = (section && section.dataset.authorName) || "Stanley Mazile";
+  const estAuteurCible = (nom) => estAuteurStanley(cibleAuteur)
+    ? estAuteurStanley(nom)
+    : String(nom || "").toLowerCase().includes(cibleAuteur.toLowerCase());
+
+  if (!grille.querySelector(".article-card:not(.squelette-carte)")) {
+    grille.innerHTML = squelettesGrilleHTML(6);
+  }
+
+  let tous;
+  try {
+    tous = await chargerArticles();
+    if (token !== tokenAuthorPage) return;
+  } catch (err) {
+    console.error("Erreur Firestore (author articles) :", err);
+    if (!grille.querySelector(".article-card:not(.squelette-carte)")) {
+      grille.innerHTML = erreurChargementHTML();
+    }
+    return;
+  }
+
+  const articlesAuteur = tous.filter(a => estAuteurCible(a.auteur));
+  const compteurEl = document.getElementById("author-articles-count");
+  if (compteurEl) compteurEl.textContent = String(articlesAuteur.length);
+
+  let catActuelle = "Tous";
+  const boutons = document.querySelectorAll(".filter-tab[data-author-cat]");
+  const actifBtn = document.querySelector(".filter-tab[data-author-cat].active");
+  if (actifBtn && actifBtn.dataset.authorCat) {
+    catActuelle = actifBtn.dataset.authorCat;
+  }
+
+  async function afficher(avecTraductionAuto = true) {
+    const langue = langueActuelle();
+    const filtres = catActuelle === "Tous"
+      ? articlesAuteur
+      : articlesAuteur.filter(a => correspondCategorie(a.categorie, catActuelle));
+
+    grille.innerHTML = filtres.map(a => carteArticleHTML(a)).join("")
+      || `<p class="empty-msg">${echapperHTML(tI18n("aucun_article_filtre", "Aucun article ne correspond pour l'instant."))}</p>`;
+    majLiensLocalises(langue);
+
+    if (avecTraductionAuto && filtres.length) {
+      if (await traduireArticlesListeSiBesoin(filtres, langue)) {
+        if (token === tokenAuthorPage && langueActuelle() === langue) {
+          afficher(false);
+        }
+      }
+    }
+  }
+
+  if (!listenersAuthorInit) {
+    listenersAuthorInit = true;
+    boutons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        boutons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        catActuelle = btn.dataset.authorCat || "Tous";
+        afficher();
+      });
+    });
+  }
+
+  afficher();
 }
 
 /* ---------- Lancement ---------- */
@@ -2029,6 +2310,9 @@ function rechargerContenu() {
   }
   if (document.getElementById("article-content")) {
     initArticlePageFirebase();
+  }
+  if (document.getElementById("author-articles-grid")) {
+    initAuthorProfilePage();
   }
 }
 

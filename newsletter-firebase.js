@@ -52,10 +52,13 @@ async function envoyerEmailBienvenue(email) {
 
 async function ajouterDansBrevo(email) {
   try {
+    const lang = window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function"
+      ? window.EducaPsyI18n.langue()
+      : "fr";
     const formData = new FormData();
     formData.append("EMAIL", email);
     formData.append("email_address_check", ""); // champ honeypot anti-spam
-    formData.append("locale", "fr");
+    formData.append("locale", lang);
 
     await fetch(BREVO_FORM_URL, {
       method: "POST",
@@ -148,12 +151,16 @@ function initDesabonnement() {
       // Note : la désinscription Brevo se fait via le lien en bas de chaque newsletter
 
       form.reset();
+      const lang = window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function"
+        ? window.EducaPsyI18n.langue()
+        : "fr";
+      const lienAbo = `/abonnement.html?email=${encodeURIComponent(email)}${lang !== "fr" ? `&lang=${encodeURIComponent(lang)}` : ""}`;
       messageZone.innerHTML = `
         <div class="formulaire-message succes">
           ${t("desabo_succes")}<br>
           <small style="margin-top:0.5rem;display:block;">
-            Vous pouvez vous réabonner à tout moment — 
-            <a href="abonnement.html?email=${encodeURIComponent(email)}" style="color:inherit;font-weight:600;">cliquez ici</a>.
+            ${t("desabo_reabonner_texte")}
+            <a href="${lienAbo}" style="color:inherit;font-weight:600;">${t("desabo_reabonner_lien")}</a>.
           </small>
         </div>`;
     } catch (err) {

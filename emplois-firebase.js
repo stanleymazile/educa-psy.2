@@ -48,15 +48,51 @@ function echapperHTML(texte) {
   return div.innerHTML;
 }
 
-function champLocal(o, champ) {
-  let langue = "fr";
-  try {
-    langue = localStorage.getItem("educapsy-langue") || document.documentElement.lang || "fr";
-  } catch (_) {
-    langue = document.documentElement.lang || "fr";
+function langActuelle() {
+  if (window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function") {
+    return window.EducaPsyI18n.langue();
   }
+  const m = window.location.pathname.match(/^\/(en|ht|es)(\/|$)/i);
+  if (m) return m[1].toLowerCase();
+  try {
+    return localStorage.getItem("educapsy-langue") || document.documentElement.lang || "fr";
+  } catch (_) {
+    return document.documentElement.lang || "fr";
+  }
+}
+
+function t(cle, defaut) {
+  if (window.EducaPsyI18n && typeof window.EducaPsyI18n.texte === "function") {
+    const val = window.EducaPsyI18n.texte(cle);
+    if (val && val !== cle) return val;
+  }
+  return defaut || cle;
+}
+
+function champLocal(o, champ) {
+  const langue = langActuelle();
   if (!langue || langue === "fr") return o[champ] || "";
   return o[`${champ}_${langue}`] || o[champ] || "";
+}
+
+function urlFiche(o, langue = langActuelle()) {
+  if (o && o.url) {
+    const propre = String(o.url).replace(/^\/+/, "");
+    return langue === "fr" ? `/${propre}` : `/${langue}/${propre}`;
+  }
+  return `/emploi.html?id=${encodeURIComponent(o ? o.id : "")}${langue !== "fr" ? `&lang=${encodeURIComponent(langue)}` : ""}`;
+}
+
+function absolutiserSrc(url) {
+  if (!url) return "";
+  if (/^https?:\/\//i.test(url) || url.startsWith("/")) return url;
+  return "/" + url.replace(/^\.?\//, "");
+}
+
+function majLiensLocalises(langue) {
+  if (window.EducaPsyI18n && typeof window.EducaPsyI18n.mettreAJourLiensLocalises === "function") {
+    window.EducaPsyI18n.mettreAJourLiensLocalises(langue);
+  }
 }
 
 function retirerAccents(texte) {
@@ -85,13 +121,16 @@ function slugifyType(type) {
 
 function libelleType(type) {
   const cle = normaliserCleType(type);
-  if (cle === "annonces") return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_annonces") : "Annonces";
-  if (cle === "insolite") return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_insolite") : "Insolite";
-  return window.EducaPsyI18n ? window.EducaPsyI18n.texte("type_savoir") : "Bon à savoir";
+  if (cle === "annonces") return t("type_annonces", "Annonces");
+  if (cle === "insolite") return t("type_insolite", "Insolite");
+  return t("type_savoir", "Bon à savoir");
 }
 
 function formaterDateFirestore(valeur) {
   if (!valeur) return "";
+  if (window.EducaPsyI18n && typeof window.EducaPsyI18n.formaterDate === "function") {
+    return window.EducaPsyI18n.formaterDate(valeur, langActuelle());
+  }
   const d = valeur.toDate ? valeur.toDate() : new Date(valeur);
   if (isNaN(d.getTime())) return "";
   return `${d.getUTCDate()} ${MOIS_FR[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
@@ -138,6 +177,66 @@ function timestampMs(valeur) {
   return isNaN(d.getTime()) ? 0 : d.getTime();
 }
 
+async function traduireFichesListeSiBesoin(items, langue) {
+  if (!langue || langue === "fr" || !window.EducaPsyI18n || typeof window.EducaPsyI18n.traduireTexteAuto !== "function") {
+    return false;
+  }
+  const cibles = (items || []).filter(o =>
+    (o.titre && !o[`titre_${langue}`]) ||
+    (o.lieu && !o[`lieu_${langue}`]) ||
+    ((o.resume || o.description) && !o[`resume_${langue}`])
+  );
+  if (!cibles.length) return false;
+
+  let modifie = false;
+  await Promise.all(cibles.map(async (o) => {
+    const taches = [];
+    if (o.titre && !o[`titre_${langue}`]) {
+      taches.push(window.EducaPsyI18n.traduireTexteAuto(o.titre, langue, "fr").then(v => {
+        if (v) { o[`titre_${langue}`] = v; modifie = true; }
+      }));
+    }
+    if (o.lieu && !o[`lieu_${langue}`]) {
+      taches.push(window.EducaPsyI18n.traduireTexteAuto(o.lieu, langue, "fr").then(v => {
+        if (v) { o[`lieu_${langue}`] = v; modifie = true; }
+      }));
+    }
+    const resumeSource = o.resume || (o.description ? String(o.description).slice(0, 160) + (String(o.description).length > 160 ? "…" : "") : "");
+    if (resumeSource && !o[`resume_${langue}`]) {
+      taches.push(window.EducaPsyI18n.traduireTexteAuto(resumeSource, langue, "fr").then(v => {
+        if (v) { o[`resume_${langue}`] = v; modifie = true; }
+      }));
+    }
+    await Promise.all(taches);
+  }));
+  return modifie;
+}
+
+async function traduireFicheDetailSiBesoin(o, langue) {
+  if (!o || !langue || langue === "fr" || !window.EducaPsyI18n || typeof window.EducaPsyI18n.traduireTexteAuto !== "function") {
+    return;
+  }
+  const taches = [];
+  if (o.titre && !o[`titre_${langue}`]) {
+    taches.push(window.EducaPsyI18n.traduireTexteAuto(o.titre, langue, "fr").then(v => { if (v) o[`titre_${langue}`] = v; }));
+  }
+  if (o.lieu && !o[`lieu_${langue}`]) {
+    taches.push(window.EducaPsyI18n.traduireTexteAuto(o.lieu, langue, "fr").then(v => { if (v) o[`lieu_${langue}`] = v; }));
+  }
+  if (o.resume && !o[`resume_${langue}`]) {
+    taches.push(window.EducaPsyI18n.traduireTexteAuto(o.resume, langue, "fr").then(v => { if (v) o[`resume_${langue}`] = v; }));
+  }
+  if (o.description && !o[`description_${langue}`] && typeof window.EducaPsyI18n.traduireBlocsAuto === "function") {
+    const blocs = String(o.description).split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+    taches.push(window.EducaPsyI18n.traduireBlocsAuto(blocs, langue, "fr").then(traduits => {
+      if (Array.isArray(traduits) && traduits.length) {
+        o[`description_${langue}`] = traduits.join("\n\n");
+      }
+    }));
+  }
+  await Promise.all(taches);
+}
+
 export async function chargerEmplois(force = false) {
   if (cacheEmplois && !force) return cacheEmplois;
   if (promesseChargement && !force) return promesseChargement;
@@ -168,9 +267,10 @@ export async function chargerEmplois(force = false) {
 }
 
 function carteEmploiHTML(o, compact = false) {
+  const langue = langActuelle();
   const slug = slugifyType(o.type);
   const badge = libelleType(o.type);
-  const url = o.url || `emploi.html?id=${encodeURIComponent(o.id)}`;
+  const url = urlFiche(o, langue);
   const titre = champLocal(o, "titre") || "(sans titre)";
   const lieu = champLocal(o, "lieu");
   const datePub = formaterDateFirestore(o.datePublication);
@@ -178,9 +278,10 @@ function carteEmploiHTML(o, compact = false) {
   const resumeLocal = champLocal(o, "resume");
   const descLocal = champLocal(o, "description");
   const texteResume = resumeLocal || (descLocal ? String(descLocal).slice(0, 160) + (String(descLocal).length > 160 ? "…" : "") : "");
-  const lireSuite = window.EducaPsyI18n ? window.EducaPsyI18n.texte("lire_la_suite") : "Lire la suite →";
-  const mediaHtml = o.image
-    ? `<a href="${url}" class="job-card-media" tabindex="-1" aria-hidden="true"><img class="job-card-image" src="${echapperHTML(o.image)}" alt="${echapperHTML(titre)}" loading="lazy" width="1280" height="714" referrerpolicy="no-referrer" decoding="async"></a>`
+  const lireSuite = t("lire_la_suite", "Lire la suite →");
+  const imageSrc = absolutiserSrc(o.image);
+  const mediaHtml = imageSrc
+    ? `<a href="${echapperHTML(url)}" class="job-card-media" tabindex="-1" aria-hidden="true"><img class="job-card-image" src="${echapperHTML(imageSrc)}" alt="${echapperHTML(titre)}" loading="lazy" width="1280" height="714" referrerpolicy="no-referrer" decoding="async"></a>`
     : "";
 
   return `
@@ -190,11 +291,11 @@ function carteEmploiHTML(o, compact = false) {
         <span class="tag tag-${slug}">${echapperHTML(badge)}</span>
         ${o.svgMini || ""}
       </div>
-      <h3 class="job-card-title"><a href="${url}">${echapperHTML(titre)}</a></h3>
+      <h3 class="job-card-title"><a href="${echapperHTML(url)}">${echapperHTML(titre)}</a></h3>
       ${metaParts.length ? `<div class="job-card-meta">${metaParts.join(" · ")}</div>` : ""}
       ${texteResume ? `<p class="job-card-desc">${echapperHTML(texteResume)}</p>` : ""}
       <div class="job-card-footer">
-        <a href="${url}" class="see-all">${echapperHTML(lireSuite)}</a>
+        <a href="${echapperHTML(url)}" class="see-all">${echapperHTML(lireSuite)}</a>
         <div class="job-card-liens">
           ${o.pdfUrl ? `<a href="${echapperHTML(o.pdfUrl)}" target="_blank" rel="noopener" class="see-all">📄 PDF</a>` : ""}
           ${o.lien ? `<a href="${echapperHTML(o.lien)}" target="_blank" rel="noopener" class="see-all">Source ↗</a>` : ""}
@@ -215,34 +316,52 @@ function squelettesHTML(n = 3) {
 
 /* ---------- Accueil : aperçu Rubriques ---------- */
 
+let tokenAccueilEmplois = 0;
+
 async function initAccueilEmplois() {
   const zone = document.getElementById("opportunites-apercu");
   if (!zone) return;
+  const token = ++tokenAccueilEmplois;
+  const langue = langActuelle();
 
   if (!zone.querySelector(".job-card:not(.squelette)")) {
     zone.innerHTML = squelettesHTML(NB_APERCU_ACCUEIL);
   }
   try {
     const tous = await chargerEmplois();
+    if (token !== tokenAccueilEmplois) return;
     const recents = tous.slice(0, NB_APERCU_ACCUEIL);
     if (!recents.length) {
-      zone.innerHTML = `<p class="empty-msg">Aucun contenu dans « Rubriques » pour le moment.</p>`;
+      zone.innerHTML = `<p class="empty-msg">${echapperHTML(t("aucune_rubrique", "Aucun contenu dans « Rubriques » pour le moment."))}</p>`;
       return;
     }
     zone.innerHTML = recents.map(o => carteEmploiHTML(o, true)).join("");
+    majLiensLocalises(langue);
+
+    if (await traduireFichesListeSiBesoin(recents, langue)) {
+      if (token === tokenAccueilEmplois && langActuelle() === langue) {
+        zone.innerHTML = recents.map(o => carteEmploiHTML(o, true)).join("");
+        majLiensLocalises(langue);
+      }
+    }
   } catch (err) {
     console.error("Erreur Firestore (Rubriques accueil) :", err);
     if (!zone.querySelector(".job-card:not(.squelette)")) {
-      zone.innerHTML = `<p class="empty-msg">Contenu « Rubriques » temporairement indisponible.</p>`;
+      zone.innerHTML = `<p class="empty-msg">${echapperHTML(t("rubriques_indisponibles", "Contenu « Rubriques » temporairement indisponible."))}</p>`;
     }
   }
 }
 
 /* ---------- Page liste : emplois.html ---------- */
 
+let tokenListeEmplois = 0;
+let listenersListeEmploisInit = false;
+
 async function initEmploisListePage() {
   const grid = document.getElementById("emplois-grid");
   if (!grid) return;
+  const token = ++tokenListeEmplois;
+  const langue = langActuelle();
 
   const paginationZone = document.getElementById("pagination-emplois");
   const rechercheInput = document.getElementById("recherche-emplois");
@@ -250,10 +369,10 @@ async function initEmploisListePage() {
 
   const params = new URLSearchParams(window.location.search);
   let typeActif = params.get("type") || "Tous";
-  let recherche = params.get("search") || "";
+  let recherche = rechercheInput && rechercheInput.value ? rechercheInput.value : (params.get("search") || "");
   let pageCourante = 1;
 
-  if (rechercheInput && recherche) rechercheInput.value = recherche;
+  if (rechercheInput && recherche && !rechercheInput.value) rechercheInput.value = recherche;
 
   tabs.forEach(tab => {
     const estActif = correspondType(tab.dataset.type, typeActif) || (typeActif === "Tous" && tab.dataset.type === "Tous");
@@ -267,20 +386,28 @@ async function initEmploisListePage() {
   let tous = [];
   try {
     tous = await chargerEmplois();
+    if (token !== tokenListeEmplois) return;
   } catch (err) {
     console.error("Erreur Firestore (liste Rubriques) :", err);
     if (!grid.querySelector(".job-card:not(.squelette)")) {
-      grid.innerHTML = `<p class="empty-msg">Impossible de charger les fiches « Rubriques » pour le moment.</p>`;
+      grid.innerHTML = `<p class="empty-msg">${echapperHTML(t("erreur_chargement_rubriques", "Impossible de charger les fiches « Rubriques » pour le moment."))}</p>`;
     }
     return;
   }
 
-  function afficher() {
+  async function afficher(avecTraductionAuto = true) {
     const q = retirerAccents(recherche).toLowerCase().trim();
     const filtres = tous.filter(o => {
       if (!correspondType(o.type, typeActif)) return false;
       if (!q) return true;
-      const texte = retirerAccents([o.titre, o.type, o.organisation, o.lieu, o.resume, o.description].join(" ")).toLowerCase();
+      const texte = retirerAccents([
+        o.titre, o.titre_en, o.titre_ht, o.titre_es,
+        o.type, libelleType(o.type),
+        o.organisation,
+        o.lieu, o.lieu_en, o.lieu_ht, o.lieu_es,
+        o.resume, o.resume_en, o.resume_ht, o.resume_es,
+        o.description, o.description_en, o.description_ht, o.description_es
+      ].join(" ")).toLowerCase();
       return texte.includes(q);
     });
 
@@ -291,9 +418,10 @@ async function initEmploisListePage() {
     const pageItems = filtres.slice(debut, debut + TAILLE_PAGE_EMPLOIS);
 
     if (!pageItems.length) {
-      grid.innerHTML = `<p class="empty-msg">Aucun contenu trouvé pour cette sélection.</p>`;
+      grid.innerHTML = `<p class="empty-msg">${echapperHTML(t("aucune_rubrique_filtre", "Aucun contenu trouvé pour cette sélection."))}</p>`;
     } else {
       grid.innerHTML = pageItems.map(o => carteEmploiHTML(o, false)).join("");
+      majLiensLocalises(langActuelle());
     }
 
     if (paginationZone) {
@@ -301,12 +429,12 @@ async function initEmploisListePage() {
         paginationZone.innerHTML = "";
       } else {
         const btns = [];
-        btns.push(`<button type="button" class="pagination-btn" ${pageCourante === 1 ? "disabled" : ""} data-page="${pageCourante - 1}">←</button>`);
+        btns.push(`<button type="button" class="pagination-btn" ${pageCourante === 1 ? "disabled" : ""} data-page="${pageCourante - 1}" aria-label="${echapperHTML(t("page_precedente", "Page précédente"))}">←</button>`);
         for (let p = 1; p <= totalPages; p++) {
           btns.push(`<button type="button" class="pagination-btn ${p === pageCourante ? "active" : ""}" data-page="${p}">${p}</button>`);
         }
-        btns.push(`<button type="button" class="pagination-btn" ${pageCourante === totalPages ? "disabled" : ""} data-page="${pageCourante + 1}">→</button>`);
-        paginationZone.innerHTML = btns.join("");
+        btns.push(`<button type="button" class="pagination-btn" ${pageCourante === totalPages ? "disabled" : ""} data-page="${pageCourante + 1}" aria-label="${echapperHTML(t("page_suivante", "Page suivante"))}">→</button>`);
+        paginationZone.innerHTML = `<nav class="pagination" aria-label="${echapperHTML(t("pagination_articles", "Pagination"))}">${btns.join("")}</nav>`;
         paginationZone.querySelectorAll(".pagination-btn[data-page]").forEach(btn => {
           btn.addEventListener("click", () => {
             const p = parseInt(btn.dataset.page, 10);
@@ -319,28 +447,40 @@ async function initEmploisListePage() {
         });
       }
     }
+
+    if (avecTraductionAuto && pageItems.length) {
+      const lang = langActuelle();
+      if (await traduireFichesListeSiBesoin(pageItems, lang)) {
+        if (token === tokenListeEmplois && langActuelle() === lang) {
+          afficher(false);
+        }
+      }
+    }
   }
 
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-      tabs.forEach(t => t.classList.remove("active"));
-      tab.classList.add("active");
-      typeActif = tab.dataset.type || "Tous";
-      pageCourante = 1;
-      const url = new URL(window.location.href);
-      if (typeActif === "Tous") url.searchParams.delete("type");
-      else url.searchParams.set("type", typeActif);
-      window.history.replaceState({}, "", url);
-      afficher();
+  if (!listenersListeEmploisInit) {
+    listenersListeEmploisInit = true;
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        typeActif = tab.dataset.type || "Tous";
+        pageCourante = 1;
+        const url = new URL(window.location.href);
+        if (typeActif === "Tous") url.searchParams.delete("type");
+        else url.searchParams.set("type", typeActif);
+        window.history.replaceState({}, "", url);
+        afficher();
+      });
     });
-  });
 
-  if (rechercheInput) {
-    rechercheInput.addEventListener("input", () => {
-      recherche = rechercheInput.value;
-      pageCourante = 1;
-      afficher();
-    });
+    if (rechercheInput) {
+      rechercheInput.addEventListener("input", () => {
+        recherche = rechercheInput.value;
+        pageCourante = 1;
+        afficher();
+      });
+    }
   }
 
   afficher();
@@ -384,9 +524,15 @@ async function copierDansPressePapier(texte) {
 }
 
 function majMetaSEOEmploi(o) {
-  const titre = `${o.titre || "Rubriques"} — Educa-Psy`;
-  const desc = o.resume || (o.description ? String(o.description).slice(0, 155) : "Rubriques sur Educa-Psy.");
-  const url = `https://educa-psy.web.app/emploi.html?id=${encodeURIComponent(o.id)}`;
+  const langue = langActuelle();
+  const siteUrl = "https://educa-psy.web.app";
+  const base = langue === "fr" ? siteUrl : `${siteUrl}/${langue}`;
+  const titreLocal = champLocal(o, "titre") || t("nav_bon_a_savoir", "Rubriques");
+  const titre = `${titreLocal} — Educa-Psy`;
+  const resumeLocal = champLocal(o, "resume");
+  const descLocal = champLocal(o, "description");
+  const desc = resumeLocal || (descLocal ? String(descLocal).slice(0, 155) : `${t("nav_bon_a_savoir", "Rubriques")} — Educa-Psy.`);
+  const url = `${siteUrl}/emploi.html?id=${encodeURIComponent(o.id)}${langue !== "fr" ? `&lang=${encodeURIComponent(langue)}` : ""}`;
 
   document.title = titre;
   const setAttr = (sel, attr, val) => {
@@ -413,8 +559,9 @@ function majMetaSEOEmploi(o) {
     {
       "@context": "https://schema.org",
       "@type": "Article",
-      "headline": o.titre || "Rubriques",
+      "headline": titreLocal,
       "description": desc,
+      "inLanguage": langue,
       "mainEntityOfPage": { "@type": "WebPage", "@id": url },
       "datePublished": dateIso,
       "author": { "@type": "Organization", "name": o.organisation || "Educa-Psy" },
@@ -428,26 +575,32 @@ function majMetaSEOEmploi(o) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://educa-psy.web.app/" },
-        { "@type": "ListItem", "position": 2, "name": "Rubriques", "item": "https://educa-psy.web.app/emplois.html" },
-        { "@type": "ListItem", "position": 3, "name": o.titre || "Fiche", "item": url }
+        { "@type": "ListItem", "position": 1, "name": t("nav_accueil", "Accueil"), "item": `${base}/` },
+        { "@type": "ListItem", "position": 2, "name": t("nav_bon_a_savoir", "Rubriques"), "item": `${base}/emplois.html` },
+        { "@type": "ListItem", "position": 3, "name": titreLocal, "item": url }
       ]
     }
   ]);
   document.head.appendChild(script);
 }
 
+let tokenDetailEmploi = 0;
+
 async function initEmploiDetailPage() {
   const zone = document.getElementById("emploi-content");
   if (!zone) return;
+  const token = ++tokenDetailEmploi;
+  const langue = langActuelle();
 
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
+  const rubriquesHref = langue === "fr" ? "/emplois.html" : `/${langue}/emplois.html`;
+  const accueilHref = langue === "fr" ? "/" : `/${langue}/`;
 
   if (!id) {
     const robots = document.querySelector('meta[name="robots"]');
     if (robots) robots.setAttribute("content", "noindex, nofollow");
-    zone.innerHTML = `<div class="article-not-found"><h1>Contenu introuvable</h1><p>Aucune fiche « Rubriques » spécifiée.</p><a href="emplois.html" class="btn btn-primary">Voir les rubriques</a></div>`;
+    zone.innerHTML = `<div class="article-not-found"><h1>${echapperHTML(t("rubrique_introuvable_titre", "Contenu introuvable"))}</h1><p>${echapperHTML(t("rubrique_introuvable_texte", "Aucune fiche « Rubriques » spécifiée."))}</p><a href="${rubriquesHref}" class="btn btn-primary">${echapperHTML(t("voir_rubriques", "Voir les rubriques"))}</a></div>`;
     return;
   }
 
@@ -462,7 +615,8 @@ async function initEmploiDetailPage() {
   };
 
   if (redirectionsStatiques[id]) {
-    window.location.replace(redirectionsStatiques[id]);
+    const cible = (langue === "fr" ? "/" : `/${langue}/`) + redirectionsStatiques[id];
+    window.location.replace(cible);
     return;
   }
 
@@ -483,95 +637,111 @@ async function initEmploiDetailPage() {
     }
   }
 
+  if (token !== tokenDetailEmploi) return;
+
   if (!item) {
     const robots = document.querySelector('meta[name="robots"]');
     if (robots) robots.setAttribute("content", "noindex, nofollow");
-    zone.innerHTML = `<div class="article-not-found"><h1>Fiche introuvable</h1><p>Cette fiche « Rubriques » n'existe pas ou a été supprimée.</p><a href="emplois.html" class="btn btn-primary">Retour aux rubriques</a></div>`;
+    zone.innerHTML = `<div class="article-not-found"><h1>${echapperHTML(t("fiche_introuvable_titre", "Fiche introuvable"))}</h1><p>${echapperHTML(t("fiche_introuvable_texte", "Cette fiche « Rubriques » n'existe pas ou a été supprimée."))}</p><a href="${rubriquesHref}" class="btn btn-primary">${echapperHTML(t("retour_rubriques", "Retour aux rubriques"))}</a></div>`;
     return;
+  }
+
+  if (langue !== "fr") {
+    await traduireFicheDetailSiBesoin(item, langue);
+    if (token !== tokenDetailEmploi) return;
   }
 
   const robots = document.querySelector('meta[name="robots"]');
   if (robots) robots.setAttribute("content", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
   majMetaSEOEmploi(item);
 
-  const slug = slugifyType(item.type);
   const badge = libelleType(item.type);
+  const titreLocal = champLocal(item, "titre") || "";
+  const lieuLocal = champLocal(item, "lieu");
+  const resumeLocal = champLocal(item, "resume");
+  const descLocal = champLocal(item, "description");
   const datePub = formaterDateFirestore(item.datePublication);
   const dateObj = item.datePublication && item.datePublication.toDate ? item.datePublication.toDate() : new Date();
   const dateIso = !isNaN(dateObj.getTime()) ? dateObj.toISOString() : "";
 
-  const metaParts = [item.organisation, item.lieu].filter(Boolean).map(echapperHTML);
+  const metaParts = [item.organisation, lieuLocal].filter(Boolean).map(echapperHTML);
   const urlPage = window.location.href;
   const urlEncodee = encodeURIComponent(urlPage);
-  const texteEncode = encodeURIComponent(`${item.titre || "Rubriques"} — Educa-Psy`);
+  const texteEncode = encodeURIComponent(`${titreLocal || t("nav_bon_a_savoir", "Rubriques")} — Educa-Psy`);
 
   const actionsHtml = (item.lien || item.pdfUrl) ? `
     <div class="emploi-actions">
-      ${item.lien ? `<a href="${echapperHTML(item.lien)}" target="_blank" rel="noopener" class="btn btn-primary">En savoir plus ↗</a>` : ""}
-      ${item.pdfUrl ? `<a href="${echapperHTML(item.pdfUrl)}" target="_blank" rel="noopener" class="btn btn-outline">📄 ${echapperHTML(item.pdfNom || "Télécharger le PDF")}</a>` : ""}
+      ${item.lien ? `<a href="${echapperHTML(item.lien)}" target="_blank" rel="noopener" class="btn btn-primary">${echapperHTML(t("en_savoir_plus", "En savoir plus ↗"))}</a>` : ""}
+      ${item.pdfUrl ? `<a href="${echapperHTML(item.pdfUrl)}" target="_blank" rel="noopener" class="btn btn-outline">📄 ${echapperHTML(item.pdfNom || t("telecharger_pdf", "Télécharger le PDF"))}</a>` : ""}
     </div>` : "";
+
+  const imageHeroSrc = absolutiserSrc(item.image);
+  const typeParam = encodeURIComponent(normaliserCleType(item.type) === "bon a savoir" ? "Bon à savoir" : (item.type || "Bon à savoir"));
 
   zone.innerHTML = `
     <article class="single-article">
-      <nav class="breadcrumb-nav" aria-label="Fil d'Ariane">
+      <nav class="breadcrumb-nav" aria-label="${echapperHTML(t("breadcrumb_label", "Fil d'Ariane"))}">
         <ol class="breadcrumb-list">
-          <li class="breadcrumb-item"><a class="breadcrumb-link" href="/">Accueil</a></li>
+          <li class="breadcrumb-item"><a class="breadcrumb-link" href="${accueilHref}">${echapperHTML(t("nav_accueil", "Accueil"))}</a></li>
           <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></li>
-          <li class="breadcrumb-item"><a class="breadcrumb-link" href="emplois.html">Rubriques</a></li>
+          <li class="breadcrumb-item"><a class="breadcrumb-link" href="${rubriquesHref}">${echapperHTML(t("nav_bon_a_savoir", "Rubriques"))}</a></li>
           <li class="breadcrumb-separator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></li>
-          <li class="breadcrumb-item current" aria-current="page"><span class="breadcrumb-current">${echapperHTML(item.titre || "")}</span></li>
+          <li class="breadcrumb-item current" aria-current="page"><span class="breadcrumb-current">${echapperHTML(titreLocal)}</span></li>
         </ol>
       </nav>
 
       <header class="article-header">
         <div class="article-kicker-wrap">
-          <a href="emplois.html?type=${encodeURIComponent(normaliserCleType(item.type) === "bon a savoir" ? "Bon à savoir" : (item.type || "Bon à savoir"))}" class="article-kicker">
+          <a href="${rubriquesHref}?type=${typeParam}" class="article-kicker">
             <span class="kicker-dot"></span>
             ${echapperHTML(badge)}
           </a>
         </div>
-        <h1 class="article-title">${echapperHTML(item.titre || "")}</h1>
-        ${item.resume ? `<div class="article-chapeau"><p>${echapperHTML(item.resume)}</p></div>` : ""}
+        <h1 class="article-title">${echapperHTML(titreLocal)}</h1>
+        ${resumeLocal ? `<div class="article-chapeau"><p>${echapperHTML(resumeLocal)}</p></div>` : ""}
         <div class="article-meta-bar">
           <div class="article-author-badge">
             <span class="author-avatar">EP</span>
             <div class="author-details">
-              <span class="author-name">${metaParts.length ? metaParts.join(" · ") : "Équipe Educa-Psy"}</span>
-              <span class="author-role">Rubriques · ${echapperHTML(badge)}</span>
+              <span class="author-name">${metaParts.length ? metaParts.join(" · ") : echapperHTML(t("auteur_equipe", "Équipe Educa-Psy"))}</span>
+              <span class="author-role">${echapperHTML(t("rubriques_prefix", "Rubriques · "))}${echapperHTML(badge)}</span>
             </div>
           </div>
           ${datePub ? `
           <div class="article-meta-info">
             <span class="article-date">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              <time datetime="${dateIso}">${datePub}</time>
+              <time datetime="${dateIso}">${echapperHTML(datePub)}</time>
             </span>
           </div>` : ""}
         </div>
       </header>
 
-      ${item.image ? `<figure class="article-hero"><img class="article-image" src="${echapperHTML(item.image)}" alt="${echapperHTML(item.titre || "")}" width="1280" height="714" referrerpolicy="no-referrer" decoding="async"></figure>` : ""}
+      ${imageHeroSrc ? `<figure class="article-hero"><img class="article-image" src="${echapperHTML(imageHeroSrc)}" alt="${echapperHTML(titreLocal)}" width="1280" height="714" referrerpolicy="no-referrer" decoding="async"></figure>` : ""}
 
       <div class="article-body">
-        ${item.description ? rendreContenu(item.description) : (item.resume ? `<p>${echapperHTML(item.resume)}</p>` : "")}
+        ${descLocal ? rendreContenu(descLocal) : (resumeLocal ? `<p>${echapperHTML(resumeLocal)}</p>` : "")}
       </div>
 
       ${actionsHtml}
 
       <div class="article-share-section">
-        <span class="share-label">Partager cette fiche :</span>
+        <span class="share-label">${echapperHTML(t("partager_fiche", "Partager cette fiche :"))}</span>
         <div class="share-buttons-group">
           <a class="share-action-btn share-whatsapp" href="https://api.whatsapp.com/send?text=${texteEncode}%20${urlEncodee}" target="_blank" rel="noopener">WhatsApp</a>
           <a class="share-action-btn share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=${urlEncodee}" target="_blank" rel="noopener">Facebook</a>
           <a class="share-action-btn share-x" href="https://x.com/intent/tweet?text=${texteEncode}&url=${urlEncodee}&via=educapsyhaiti" target="_blank" rel="noopener">X</a>
           <a class="share-action-btn share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=${urlEncodee}" target="_blank" rel="noopener">LinkedIn</a>
-          <button type="button" class="share-action-btn share-copy" id="btn-partager-emploi"><span id="label-copier-emploi">Copier</span></button>
+          <button type="button" class="share-action-btn share-copy" id="btn-partager-emploi"><span id="label-copier-emploi">${echapperHTML(t("copier_court", "Copier"))}</span></button>
         </div>
       </div>
     </article>`;
 
+  majLiensLocalises(langue);
+
   const barreLecture = document.getElementById("reading-progress-bar");
-  if (barreLecture) {
+  if (barreLecture && !barreLecture.dataset.init) {
+    barreLecture.dataset.init = "1";
     const majBarre = () => {
       const scrollMax = document.documentElement.scrollHeight - window.innerHeight;
       if (scrollMax > 0) {
@@ -587,7 +757,7 @@ async function initEmploiDetailPage() {
   const labelCopier = document.getElementById("label-copier-emploi");
   if (btnPartager) {
     btnPartager.addEventListener("click", async () => {
-      const data = { title: item.titre || "Rubriques", text: item.resume || "", url: window.location.href };
+      const data = { title: titreLocal || t("nav_bon_a_savoir", "Rubriques"), text: resumeLocal || "", url: window.location.href };
       if (navigator.share) {
         try {
           await navigator.share(data);
@@ -596,8 +766,8 @@ async function initEmploiDetailPage() {
       }
       const ok = await copierDansPressePapier(window.location.href);
       if (labelCopier) {
-        labelCopier.textContent = ok ? "✓ Copié !" : "Lien prêt";
-        setTimeout(() => { if (labelCopier) labelCopier.textContent = "Copier"; }, 2200);
+        labelCopier.textContent = ok ? t("lien_copie", "✓ Copié !") : t("lien_pret", "Lien prêt");
+        setTimeout(() => { if (labelCopier) labelCopier.textContent = t("copier_court", "Copier"); }, 2200);
       }
     });
   }
@@ -606,13 +776,17 @@ async function initEmploiDetailPage() {
   if (zoneSimilaires) {
     try {
       const tous = await chargerEmplois();
+      if (token !== tokenDetailEmploi) return;
       const similaires = tous.filter(o => o.id !== item.id).slice(0, 2);
       if (similaires.length) {
+        await traduireFichesListeSiBesoin(similaires, langue);
+        if (token !== tokenDetailEmploi) return;
         zoneSimilaires.innerHTML = `
-          <h3>À découvrir aussi dans Rubriques</h3>
+          <h3>${echapperHTML(t("rubriques_similaires", "À découvrir aussi dans Rubriques"))}</h3>
           <div class="emplois-grid">
             ${similaires.map(o => carteEmploiHTML(o, true)).join("")}
           </div>`;
+        majLiensLocalises(langue);
       }
     } catch (err) {
       console.error("Erreur Firestore (Rubriques similaires) :", err);
@@ -620,22 +794,30 @@ async function initEmploiDetailPage() {
   }
 }
 
+let tokenSimilairesStatique = 0;
+
 async function initSimilairesPageStatique() {
   const zoneSimilaires = document.getElementById("emplois-similaires");
   if (!zoneSimilaires || document.getElementById("emploi-content")) return;
+  const token = ++tokenSimilairesStatique;
+  const langue = langActuelle();
   try {
     const tous = await chargerEmplois();
+    if (token !== tokenSimilairesStatique) return;
     const pageActuelle = (window.location.pathname.split("/").pop() || "").toLowerCase();
     const similaires = tous.filter(o => {
       const cible = (o.url || "").toLowerCase();
       return !pageActuelle || cible !== pageActuelle;
     }).slice(0, 2);
     if (similaires.length) {
+      await traduireFichesListeSiBesoin(similaires, langue);
+      if (token !== tokenSimilairesStatique) return;
       zoneSimilaires.innerHTML = `
-        <h3>À découvrir aussi dans Rubriques</h3>
+        <h3>${echapperHTML(t("rubriques_similaires", "À découvrir aussi dans Rubriques"))}</h3>
         <div class="emplois-grid">
           ${similaires.map(o => carteEmploiHTML(o, true)).join("")}
         </div>`;
+      majLiensLocalises(langue);
     }
   } catch (err) {
     console.error("Erreur chargement similaires Rubriques :", err);

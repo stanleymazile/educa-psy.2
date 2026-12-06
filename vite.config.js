@@ -5,14 +5,19 @@ import { fileURLToPath } from 'url';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
-const htmlFiles = fs
-  .readdirSync(__dirname)
-  .filter((file) => file.endsWith('.html'));
-
 const input = {};
-for (const file of htmlFiles) {
-  const name = file.replace(/\.html$/, '');
-  input[name] = resolve(__dirname, file);
+const collectHtml = (dir, prefix = '') => {
+  if (!fs.existsSync(dir)) return;
+  for (const file of fs.readdirSync(dir)) {
+    if (!file.endsWith('.html')) continue;
+    const key = (prefix ? `${prefix}/` : '') + file.replace(/\.html$/, '');
+    input[key] = resolve(dir, file);
+  }
+};
+
+collectHtml(__dirname);
+for (const langDir of ['en', 'ht', 'es']) {
+  collectHtml(resolve(__dirname, langDir), langDir);
 }
 
 export default defineConfig({
