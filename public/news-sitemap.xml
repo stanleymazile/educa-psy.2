@@ -3,63 +3,17 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://educa-psy.web.app/10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html</loc>
+    <loc>https://educa-psy.web.app/37-milliards-de-dollars-pour-2027-l-onu-lance-son-appel-humanitaire-pour-148-millions-de-personnes.html</loc>
     <news:news>
       <news:publication>
         <news:name>Educa-Psy</news:name>
         <news:language>fr</news:language>
       </news:publication>
-      <news:publication_date>2026-12-05T16:20:00.000Z</news:publication_date>
-      <news:title>10 règles pour arrêter le scroll et devenir plus productif</news:title>
-      <news:keywords>arrêter le scroll, productivité, concentration, attention, smartphone, dopamine, détox numérique, résidu d&#x27;attention, psychologie cognitive, Educa-Psy</news:keywords>
+      <news:publication_date>2026-12-07T00:00:00.000Z</news:publication_date>
+      <news:title>37 milliards de dollars pour 2027 : l&#x27;ONU lance son appel humanitaire pour 148 millions de personnes</news:title>
     </news:news>
     <image:image>
-      <image:loc>https://educa-psy.web.app/images/arreter-scroll-productivite.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/l-intelligence-artificielle-s-apprend-des-l-age-de-6-ans-en-chine.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T15:00:00.000Z</news:publication_date>
-      <news:title>L&#x27;intelligence artificielle s&#x27;apprend dès l&#x27;âge de 6 ans en Chine</news:title>
-      <news:keywords>intelligence artificielle, Chine, Pékin, école primaire, 6 ans, Ministère de l&#x27;Éducation, éducation numérique, IA générative, UNESCO, esprit critique, Educa-Psy</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/chine-ia-ecole-primaire.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/gta-6-psychologie.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T12:00:00.000Z</news:publication_date>
-      <news:title>GTA 6 : quand l&#x27;apprentissage du jeu devient une addiction sur TikTok</news:title>
-      <news:keywords>GTA 6, TikTok, addiction jeu vidéo, apprentissage, attention, mémoire, dopamine, trouble du jeu vidéo OMS, Educa-Psy</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/gta6-lancement.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://educa-psy.web.app/crises-en-haiti-depression-idees-suicidaires-reseaux-sociaux.html</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Educa-Psy</news:name>
-        <news:language>fr</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-05T10:00:00.000Z</news:publication_date>
-      <news:title>Crises en Haïti : les posts liés à la dépression et aux idées suicidaires se multiplient sur les réseaux sociaux</news:title>
-      <news:keywords>Haïti, crise, dépression, idées suicidaires, réseaux sociaux, santé mentale, jeunesse haïtienne, ligne 8840, OIM, OMS, soutien psychosocial, Educa-Psy</news:keywords>
-    </news:news>
-    <image:image>
-      <image:loc>https://educa-psy.web.app/images/haiti-depression-reseaux.webp</image:loc>
+      <image:loc>https://upload.wikimedia.org/wikipedia/commons/b/b3/A_young_woman_waits_to_receive_UK-funded_food_aid_in_Dolow%2C_Somalia%2C_28_January_2012_%286925380399%29.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

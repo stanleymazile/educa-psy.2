@@ -1390,7 +1390,8 @@ function entreesSitemap(fichier, langues, lastmod, urlFn) {
 
 function regenererSitemap(articles, fiches) {
   const ancien = existe("sitemap.xml") ? lire("sitemap.xml") : "";
-  const pagesGerees = new Set();
+  const pagesFixesRacine = ["a-propos.html", "contact.html", "abonnement.html", "politique-de-confidentialite.html"].filter(existe);
+  const pagesGerees = new Set(pagesFixesRacine.map(f => `${SITE}/${f}`));
   for (const l of LANGUES) {
     for (const f of ["index.html", "articles.html", "emplois.html", "stanley-mazile.html"]) pagesGerees.add(urlListe(l, f));
     for (const a of articles) pagesGerees.add(urlPage(l, a._page));
@@ -1407,6 +1408,8 @@ function regenererSitemap(articles, fiches) {
   const morceaux = [];
   for (const f of ["index.html", "articles.html", "emplois.html", "stanley-mazile.html"])
     morceaux.push(entreesSitemap(f, LANGUES, aujourdhui, urlListe));
+  for (const f of pagesFixesRacine)
+    morceaux.push(`  <url>\n    <loc>${SITE}/${f}</loc>\n    <lastmod>${aujourdhui}</lastmod>\n  </url>`);
   morceaux.push(...blocsConserves);
   for (const a of articles)
     morceaux.push(entreesSitemap(a._page, a._langues, (dateISO(a.date) || "").slice(0, 10) || aujourdhui, urlPage));
@@ -1551,7 +1554,8 @@ function regenererNewsSitemap(articles) {
     const t = new Date(dateISO(a.date) || 0).getTime();
     return t && t <= Date.now() + 3600 * 1000 && t >= limite;
   });
-  const entrees = recents.map(a => {
+  const cibles = recents.length ? recents : articles.slice(0, 5);
+  const entrees = cibles.map(a => {
     const iso = dateISO(a.date);
     const image = absolutiserImage(obtenirImageArticle(a));
     const imageAbs = image && image.startsWith("http") ? image : (image ? SITE + image : "");

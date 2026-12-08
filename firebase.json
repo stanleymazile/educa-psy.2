@@ -4,7 +4,23 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "dist/**",
+      "public/**",
+      "scripts/**",
+      "package*.json",
+      "tsconfig.json",
+      "vite.config.js",
+      "bun.lock",
+      "metadata.json",
+      "README.md",
+      "LICENSE"
+    ],
+    "redirects": [
+      { "source": "/index.html", "destination": "/", "type": 301 },
+      { "source": "/en/index.html", "destination": "/en/", "type": 301 },
+      { "source": "/ht/index.html", "destination": "/ht/", "type": 301 },
+      { "source": "/es/index.html", "destination": "/es/", "type": 301 }
     ]
   }
 }
