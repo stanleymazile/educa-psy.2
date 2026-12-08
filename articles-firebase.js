@@ -138,7 +138,9 @@ const ARTICLES_REMPLACES_IDS = new Set([
   "o0Cjbd65xLllH8eVUrjf", // Ancien article archivé (5 biais psychologiques)
   "pcB2bkSWnlggt7LJQzOX", // Ancien article archivé (devoirs utiles ou pas)
   "pfLJKfGkGNXjfNx9xF4X", // Ancien article archivé (une personne sur six seule OMS)
-  "rMkOjBx8e70CUa0ag7A8"  // Ancien article archivé (santé mentale Haïti urgence invisible)
+  "rMkOjBx8e70CUa0ag7A8", // Ancien article archivé (santé mentale Haïti urgence invisible)
+  "ZyyASVV8lSL4euG1r7cQ", // Article supprimé : 37 milliards de dollars pour 2027 (appel humanitaire ONU)
+  "V03cx37ZjRe4Dzz3F8cY"  // Article supprimé : PISA 2025 (lecture et mathématiques)
 ]);
 
 function urlArticleCanonique(article, langue = langueActuelle()) {
