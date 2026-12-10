@@ -33,6 +33,21 @@
     </image:image>
   </url>
   <url>
+    <loc>https://educa-psy.web.app/6-biais-cognitifs.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Educa-Psy</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T12:00:00.000Z</news:publication_date>
+      <news:title>6 biais qui influencent vos décisions</news:title>
+      <news:keywords>biais cognitifs, biais de confirmation, aversion à la perte, effet de halo, statu quo, effet de cadrage, disponibilité, psychologie cognitive, Educa-Psy</news:keywords>
+    </news:news>
+    <image:image>
+      <image:loc>https://educa-psy.web.app/images/biais-01-couverture.png</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://educa-psy.web.app/10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html</loc>
     <news:news>
       <news:publication>

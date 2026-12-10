@@ -1557,7 +1557,7 @@ function regenererNewsSitemap(articles) {
     const t = new Date(dateISO(a.date) || 0).getTime();
     return t && t <= Date.now() + 3600 * 1000 && t >= limite;
   });
-  const cibles = recents.length >= 5 ? recents : [...new Set([...recents, ...articles.slice(0, 7)])];
+  const cibles = recents.length >= 5 ? recents : [...new Set([...recents, ...articles.slice(0, 8)])];
   const entrees = cibles.map(a => {
     const iso = dateISO(a.date);
     const image = absolutiserImage(obtenirImageArticle(a));
