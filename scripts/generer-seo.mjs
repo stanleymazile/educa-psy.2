@@ -511,7 +511,9 @@ function libelleType(type, langue) {
 function carteEmploiHTML(o, compact, langue) {
   const slug = slugifyType(o.type);
   const badge = libelleType(o.type, langue);
-  const url = o._page || `emploi.html?id=${encodeURIComponent(o.id)}`;
+  const url = (langue !== "fr" && Array.isArray(o._langues) && !o._langues.includes(langue))
+    ? `/${o._page}`
+    : (o._page || `emploi.html?id=${encodeURIComponent(o.id)}`);
   const titre = champ(o, "titre", langue) || "(sans titre)";
   const lieu = champ(o, "lieu", langue);
   const datePub = formaterDate(o.datePublication, langue);
@@ -1486,7 +1488,7 @@ async function main() {
   }
   for (const f of fiches) {
     const trads = RUBRIQUES_TRAD[f._page];
-    f._langues = ["fr", ...["en", "ht", "es"].filter(l => f[`titre_${l}`] || (trads && trads[l]))];
+    f._langues = f.frUniquement ? ["fr"] : ["fr", ...["en", "ht", "es"].filter(l => f[`titre_${l}`] || (trads && trads[l]))];
   }
   fiches.sort((x, y) => String(dateISO(y.datePublication) || "").localeCompare(String(dateISO(x.datePublication) || "")));
 
@@ -1509,6 +1511,7 @@ async function main() {
   /* --- Pages fiches --- */
   for (const f of fiches) {
     if (!existe(f._page)) { console.warn(`Fiche sans page statique : ${f.titre} (${f._page}) — variantes ignorées.`); continue; }
+    if (f.frUniquement) continue;
     ecrire(f._page, ajouterSousMenuAuteurNav(ajouterLienAuteurFooter(injecterHreflang(lire(f._page), f._page, f._langues))));
     for (const l of f._langues) {
       if (l === "fr") continue;

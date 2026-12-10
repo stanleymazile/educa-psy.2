@@ -44,7 +44,7 @@ const PAGES_LISTES_LOCALISEES = new Set([
 const PAGES_FR_UNIQUEMENT = new Set([
   "6-reflexes-mieux-gerer-stress.html",
   "6-habitudes-enfant-mieux-apprendre.html",
-  "6-biais-cognitifs.html"
+  "bon-a-savoir-biais-cognitifs.html"
 ]);
 
 function normaliserCodeLangue(code) {

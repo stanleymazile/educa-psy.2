@@ -6,7 +6,7 @@
     <description>Actualités et ressources en éducation et psychologie.</description>
     <language>fr</language>
     <atom:link href="https://educa-psy.web.app/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 10 Dec 2026 18:21:50 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 19:13:53 GMT</lastBuildDate>
     <image>
       <url>https://educa-psy.web.app/logo.png</url>
       <title>Educa-Psy</title>
@@ -31,16 +31,6 @@
       <dc:creator>Stanley Mazile</dc:creator>
       <category>Éducation</category>
       <description><![CDATA[Parents, enseignants : de petits gestes qui comptent. Voici 6 habitudes simples pour aider votre enfant à mieux apprendre : routine d'étude, féliciter l'effort, lire ensemble, un coin calme, écouter et dialoguer avec l'école.]]></description>
-    </item>
-
-    <item>
-      <title>6 biais qui influencent vos décisions</title>
-      <link>https://educa-psy.web.app/6-biais-cognitifs.html</link>
-      <guid isPermaLink="true">https://educa-psy.web.app/6-biais-cognitifs.html</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <dc:creator>Stanley Mazile</dc:creator>
-      <category>Psychologie</category>
-      <description><![CDATA[Notre cerveau nous joue des tours sans qu'on s'en rende compte. Voici 6 biais qui influencent nos décisions : le biais de confirmation, l'aversion à la perte, l'effet de halo, le statu quo, l'effet de cadrage et la disponibilité. Reconnaissez-les pour mieux choisir.]]></description>
     </item>
 
     <item>

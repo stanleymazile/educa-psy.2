@@ -36,6 +36,19 @@ const FICHES_SAVOIR_INTEGREES = [
     resume_ht: "Inyon Ewopeyèn ap ranfòse mezi regilasyon kont defilman san fen, lekti otomatik ak algoritm ki kreye depandans pou pwoteje atansyon ak byennèt dijital jèn yo.",
     resume_es: "La Unión Europea refuerza su acción normativa contra el desplazamiento infinito, la reproducción automática y los algoritmos adictivos para proteger la atención y el bienestar digital de los jóvenes.",
     description: "L'Union européenne accélère son offensive contre les interfaces numériques conçues pour capter l'attention de manière prolongée, en particulier auprès des enfants et des adolescents.\n\n## Les fonctionnalités directement visées par Bruxelles\n\nDans le cadre de l'application du règlement sur les services numériques (Digital Services Act — DSA), la Commission européenne cible plusieurs mécanismes jugés addictifs sur les grandes plateformes sociales et vidéo :\n\n- Le défilement infini (infinite scroll), qui supprime les points d'arrêt naturels de lecture ;\n- La lecture automatique des vidéos en continu (autoplay) ;\n- Les notifications push répétées destinées à provoquer un retour immédiat sur l'application ;\n- Les fils de recommandation hyper-personnalisés qui encouragent une navigation passive et prolongée ;\n- L'absence ou la faiblesse des réglages protecteurs activés par défaut pour les comptes de mineurs.\n\n## Des procédures déjà engagées et un cadre législatif renforcé\n\nEn 2026, la Commission européenne a franchi de nouvelles étapes dans ses procédures visant les grandes plateformes, à commencer par TikTok, ainsi que dans ses contrôles continus auprès d'acteurs majeurs comme Instagram, Facebook et YouTube. Bruxelles prépare également de nouveaux textes, dont le Digital Fairness Act et les travaux autour de la protection renforcée des mineurs en ligne, afin d'inscrire explicitement la lutte contre la conception addictive (addictive design) dans le droit européen.\n\n## Ce que cela change pour l'éducation numérique\n\n- Pour les élèves et les étudiants : des plateformes tenues de proposer des limites de temps effectives, des pauses visibles et des comptes moins intrusifs par défaut ;\n- Pour les familles et les écoles : des outils de contrôle parental et de gestion du temps d'écran plus clairs, accompagnés de repères pour favoriser un usage équilibré des écrans."
+  },
+  {
+    id: "biais-cognitifs-bon-a-savoir",
+    type: "Bon à savoir",
+    url: "bon-a-savoir-biais-cognitifs.html",
+    frUniquement: true,
+    image: "/images/biais-01-couverture.png",
+    organisation: "Stanley Mazile",
+    lieu: "Psychologie",
+    datePublication: "2026-12-10T12:00:00.000Z",
+    titre: "6 biais qui influencent vos décisions",
+    resume: "Notre cerveau nous joue des tours sans qu'on s'en rende compte. Voici 6 biais qui influencent nos décisions : le biais de confirmation, l'aversion à la perte, l'effet de halo, le statu quo, l'effet de cadrage et la disponibilité. Reconnaissez-les pour mieux choisir.",
+    description: "Un biais cognitif est un raccourci de la pensée : notre cerveau va vite, il simplifie, et il se trompe parfois. Ce n'est pas une maladie : c'est une réaction mentale normale, que tout le monde vit. Les connaître, c'est déjà mieux choisir."
   }
 ];
 
@@ -78,6 +91,7 @@ function champLocal(o, champ) {
 function urlFiche(o, langue = langActuelle()) {
   if (o && o.url) {
     const propre = String(o.url).replace(/^\/+/, "");
+    if (o.frUniquement) return `/${propre}`;
     return langue === "fr" ? `/${propre}` : `/${langue}/${propre}`;
   }
   return `/emploi.html?id=${encodeURIComponent(o ? o.id : "")}${langue !== "fr" ? `&lang=${encodeURIComponent(langue)}` : ""}`;
@@ -611,11 +625,13 @@ async function initEmploiDetailPage() {
     "tuteur-ia-harvard": "tuteur-ia-harvard.html",
     "cerveau-lavage-sommeil": "cerveau-lavage-sommeil.html",
     "rejoyn-application-depression": "rejoyn-application-depression.html",
-    "dissonance-cognitive": "dissonance-cognitive.html"
+    "dissonance-cognitive": "dissonance-cognitive.html",
+    "biais-cognitifs-bon-a-savoir": "bon-a-savoir-biais-cognitifs.html"
   };
 
   if (redirectionsStatiques[id]) {
-    const cible = (langue === "fr" ? "/" : `/${langue}/`) + redirectionsStatiques[id];
+    const frUniquement = redirectionsStatiques[id] === "bon-a-savoir-biais-cognitifs.html";
+    const cible = (frUniquement || langue === "fr" ? "/" : `/${langue}/`) + redirectionsStatiques[id];
     window.location.replace(cible);
     return;
   }
