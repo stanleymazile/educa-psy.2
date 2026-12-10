@@ -3,6 +3,36 @@
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
+    <loc>https://educa-psy.web.app/6-reflexes-mieux-gerer-stress.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Educa-Psy</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T12:00:00.000Z</news:publication_date>
+      <news:title>6 réflexes pour mieux gérer son stress</news:title>
+      <news:keywords>gérer son stress, stress, respiration, sommeil, émotions, santé mentale, bien-être, psychologie, Educa-Psy</news:keywords>
+    </news:news>
+    <image:image>
+      <image:loc>https://educa-psy.web.app/images/stress-couverture.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://educa-psy.web.app/6-habitudes-enfant-mieux-apprendre.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Educa-Psy</news:name>
+        <news:language>fr</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-10T12:00:00.000Z</news:publication_date>
+      <news:title>6 habitudes pour aider votre enfant à mieux apprendre</news:title>
+      <news:keywords>aider son enfant à apprendre, éducation, parentalité, devoirs, lecture, motivation, confiance en soi, Educa-Psy</news:keywords>
+    </news:news>
+    <image:image>
+      <image:loc>https://educa-psy.web.app/images/education-01-couverture.png</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://educa-psy.web.app/10-regles-pour-arreter-le-scroll-et-devenir-plus-productif.html</loc>
     <news:news>
       <news:publication>

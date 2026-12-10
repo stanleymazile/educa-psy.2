@@ -41,6 +41,11 @@ const PAGES_LISTES_LOCALISEES = new Set([
   "stanley-mazile.html"
 ]);
 
+const PAGES_FR_UNIQUEMENT = new Set([
+  "6-reflexes-mieux-gerer-stress.html",
+  "6-habitudes-enfant-mieux-apprendre.html"
+]);
+
 function normaliserCodeLangue(code) {
   if (!code || typeof code !== "string") return "";
   const bas = code.toLowerCase().trim().split(/[-_]/)[0];
@@ -1380,6 +1385,13 @@ function mettreAJourLiensLocalises(langue) {
       return;
     }
 
+    if (PAGES_FR_UNIQUEMENT.has(nomFichier)) {
+      url.searchParams.delete("lang");
+      const q = url.searchParams.toString();
+      a.setAttribute("href", "/" + nomFichier + (q ? "?" + q : "") + hash);
+      return;
+    }
+
     // Pages statiques d'articles et fiches Rubriques (toutes générées dans /en/, /ht/, /es/)
     if (nomFichier.endsWith(".html") && !nomFichier.includes("/")) {
       if (surPrefixeNonFr || l !== "fr") {
@@ -1435,6 +1447,8 @@ function appliquerTraductions(langue) {
 }
 
 function urlVarianteLangue(langue) {
+  const nomCourant = (window.location.pathname.split("/").pop() || "").toLowerCase();
+  if (PAGES_FR_UNIQUEMENT.has(nomCourant)) return "";
   const l = normaliserCodeLangue(langue);
   if (!l) return "";
   const alt = document.querySelector(`link[rel="alternate"][hreflang="${l}"]`);

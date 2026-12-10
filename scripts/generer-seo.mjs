@@ -463,7 +463,9 @@ function carteArticleHTML(article, featured, langue) {
   const slug = slugifyCategorie(article.categorie || "");
   const titre = champ(article, "titre", langue);
   const resume = champ(article, "resume", langue);
-  const hrefArticle = article._page;
+  const hrefArticle = (langue !== "fr" && Array.isArray(article._langues) && !article._langues.includes(langue))
+    ? `/${article._page}`
+    : article._page;
   const imageUrl = absolutiserImage(obtenirImageArticle(article));
   const estImageSvg = /\.svg(?:[?#].*)?$/i.test(imageUrl || "");
   const imgLoading = featured ? `fetchpriority="high" decoding="sync"` : `loading="lazy" decoding="async"`;
@@ -1436,7 +1438,7 @@ async function main() {
   for (const a of articles) {
     a._dataId = a.id;
     a._page = pagesArticles[a.id] || a.urlStatique || (slugify(a.titre) + ".html");
-    a._langues = ["fr", ...["en", "ht", "es"].filter(l => a[`titre_${l}`] && a[`contenu_${l}`])];
+    a._langues = a.frUniquement ? ["fr"] : ["fr", ...["en", "ht", "es"].filter(l => a[`titre_${l}`] && a[`contenu_${l}`])];
   }
   articles.sort((x, y) => String(dateISO(y.date) || "").localeCompare(String(dateISO(x.date) || "")));
 
@@ -1494,6 +1496,7 @@ async function main() {
   const gabaritDefaut = lire("gta-6-psychologie.html");
   for (const a of articles) {
     const pageExiste = existe(a._page);
+    if (a.frUniquement && pageExiste) continue;
     const gabarit = pageExiste ? lire(a._page) : gabaritDefaut;
     if (!pageExiste) ecrire(a._page, construirePageArticle(a, "fr", gabaritDefaut, articles));
     else ecrire(a._page, ameliorerPageArticleExistante(a, gabarit, articles));
@@ -1554,7 +1557,7 @@ function regenererNewsSitemap(articles) {
     const t = new Date(dateISO(a.date) || 0).getTime();
     return t && t <= Date.now() + 3600 * 1000 && t >= limite;
   });
-  const cibles = recents.length ? recents : articles.slice(0, 5);
+  const cibles = recents.length >= 5 ? recents : [...new Set([...recents, ...articles.slice(0, 7)])];
   const entrees = cibles.map(a => {
     const iso = dateISO(a.date);
     const image = absolutiserImage(obtenirImageArticle(a));

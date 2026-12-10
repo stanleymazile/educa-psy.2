@@ -26,6 +26,7 @@ function langueTicker() {
 function hrefArticleTicker(a, lang) {
   if (a.urlStatique) {
     const propre = String(a.urlStatique).replace(/^\/+/, "");
+    if (a.frUniquement) return `/${propre}`;
     return lang === "fr" ? `/${propre}` : `/${lang}/${propre}`;
   }
   return `/article.html?id=${encodeURIComponent(a.id)}${lang !== "fr" ? `&lang=${encodeURIComponent(lang)}` : ""}`;
