@@ -13,6 +13,12 @@ function t(cle) {
   return window.EducaPsyI18n ? window.EducaPsyI18n.texte(cle) : cle;
 }
 
+function echapperHTML(texte) {
+  const div = document.createElement("div");
+  div.textContent = texte == null ? "" : String(texte);
+  return div.innerHTML;
+}
+
 function initFormulaireContact() {
   const form = document.getElementById("contact-form");
   if (!form) return; // pas sur la page contact
@@ -23,13 +29,16 @@ function initFormulaireContact() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
+    const honeypot = form.querySelector('input[name="_gotcha"]');
+    if (honeypot && honeypot.value.trim()) return;
+
     const nom = document.getElementById("contact-nom").value.trim();
     const email = document.getElementById("contact-email").value.trim();
     const sujet = document.getElementById("contact-sujet").value.trim();
     const message = document.getElementById("contact-texte").value.trim();
 
     if (!nom || !email || !message) {
-      messageZone.innerHTML = `<div class="formulaire-message erreur">${t("champs_obligatoires")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("champs_obligatoires"))}</div>`;
       return;
     }
 
@@ -60,10 +69,10 @@ function initFormulaireContact() {
         })
       }).catch(() => {});
       form.reset();
-      messageZone.innerHTML = `<div class="formulaire-message succes">${t("contact_succes")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message succes">${echapperHTML(t("contact_succes"))}</div>`;
     } catch (err) {
       console.error("Erreur Firestore (contact) :", err);
-      messageZone.innerHTML = `<div class="formulaire-message erreur">${t("contact_erreur")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("contact_erreur"))}</div>`;
     } finally {
       bouton.disabled = false;
       bouton.textContent = t("contact_envoyer");

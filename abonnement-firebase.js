@@ -5,59 +5,10 @@
 
 import { db } from "./firebase-config.js";
 import { doc, setDoc, updateDoc, getDoc, Timestamp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
-
-const EMAILJS_SERVICE_ID  = "service_ncxaav8";
-const EMAILJS_TEMPLATE_ID = "template_qvl72nk";
-const EMAILJS_PUBLIC_KEY  = "jk3i1fiiAn_HcLZf2";
-const BREVO_FORM_URL = "https://84946aa1.sibforms.com/v2/serve/MUIFAPHTLJkBwJPiLKdrHzvwhNGOfA7zBsxGJRVpNSk9rc48fne8FFslchqw5GaAVXwCafzMPWlDI4ZHgQRCilJ__UQzBUApa6FvOy66y1dXKghMN0R2WqRugYxWALnMRz4E5tkAxBjJH4WOiSr7vKrlAcZC4sDGxt85a50QeuMOSuye4dPF3v3Ey7MENy76ySKKSjXUrGsuR11mbQ==";
+import { echapperHTML, idDepuisEmail, notifierInscriptionNewsletter } from "./newsletter-shared.js";
 
 function t(cle) {
   return window.EducaPsyI18n ? window.EducaPsyI18n.texte(cle) : cle;
-}
-
-function echapperHTML(texte) {
-  const div = document.createElement("div");
-  div.textContent = texte == null ? "" : String(texte);
-  return div.innerHTML;
-}
-
-function idDepuisEmail(email) {
-  return email.trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
-}
-
-function chargerEmailJS() {
-  return new Promise((resolve) => {
-    if (window.emailjs) { resolve(); return; }
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-    script.onload = () => { window.emailjs.init(EMAILJS_PUBLIC_KEY); resolve(); };
-    script.onerror = () => resolve();
-    document.head.appendChild(script);
-  });
-}
-
-async function envoyerEmailBienvenue(email) {
-  try {
-    await chargerEmailJS();
-    await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email });
-  } catch (err) {
-    console.warn("EmailJS :", err);
-  }
-}
-
-async function ajouterDansBrevo(email) {
-  try {
-    const lang = window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function"
-      ? window.EducaPsyI18n.langue()
-      : "fr";
-    const formData = new FormData();
-    formData.append("EMAIL", email);
-    formData.append("email_address_check", "");
-    formData.append("locale", lang);
-    await fetch(BREVO_FORM_URL, { method: "POST", body: formData, mode: "no-cors" });
-  } catch (err) {
-    console.warn("Brevo :", err);
-  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -77,6 +28,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const honeypot = form.querySelector('input[name="_gotcha"]');
+    if (honeypot && honeypot.value.trim()) return;
+
     const email = document.getElementById("abonnement-email").value.trim();
     if (!email) return;
 
@@ -95,8 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Nouvel abonné : crée le document complet
         await setDoc(docRef, { email, date: Timestamp.now(), actif: true });
       }
-      await envoyerEmailBienvenue(email);
-      await ajouterDansBrevo(email);
+      await notifierInscriptionNewsletter(email);
 
       form.style.display = "none";
       messageZone.innerHTML = `

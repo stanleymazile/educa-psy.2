@@ -3,72 +3,15 @@
    ============================================================
    Inscription newsletter →
    1. Enregistrement dans Firestore
-   2. Email de bienvenue via EmailJS
-   3. Ajout automatique dans Brevo (envoi newsletter hebdo)
+   2. Email de bienvenue via EmailJS + ajout dans Brevo (en parallèle)
    ============================================================ */
 
 import { db } from "./firebase-config.js";
 import { doc, setDoc, updateDoc, getDoc, Timestamp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
-
-/* ── Clés ─────────────────────────────────────────────────── */
-const EMAILJS_SERVICE_ID  = "service_ncxaav8";
-const EMAILJS_TEMPLATE_ID = "template_qvl72nk";
-const EMAILJS_PUBLIC_KEY  = "jk3i1fiiAn_HcLZf2";
-
-const BREVO_FORM_URL = "https://84946aa1.sibforms.com/v2/serve/MUIFAPHTLJkBwJPiLKdrHzvwhNGOfA7zBsxGJRVpNSk9rc48fne8FFslchqw5GaAVXwCafzMPWlDI4ZHgQRCilJ__UQzBUApa6FvOy66y1dXKghMN0R2WqRugYxWALnMRz4E5tkAxBjJH4WOiSr7vKrlAcZC4sDGxt85a50QeuMOSuye4dPF3v3Ey7MENy76ySKKSjXUrGsuR11mbQ==";
+import { echapperHTML, idDepuisEmail, notifierInscriptionNewsletter } from "./newsletter-shared.js";
 
 function t(cle) {
   return window.EducaPsyI18n ? window.EducaPsyI18n.texte(cle) : cle;
-}
-
-function idDepuisEmail(email) {
-  return email.trim().toLowerCase().replace(/[^a-z0-9@._-]/g, "_");
-}
-
-/* ── EmailJS ──────────────────────────────────────────────── */
-
-function chargerEmailJS() {
-  return new Promise((resolve) => {
-    if (window.emailjs) { resolve(); return; }
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
-    script.onload = () => { window.emailjs.init(EMAILJS_PUBLIC_KEY); resolve(); };
-    script.onerror = () => { console.warn("EmailJS non chargé."); resolve(); };
-    document.head.appendChild(script);
-  });
-}
-
-async function envoyerEmailBienvenue(email) {
-  try {
-    await chargerEmailJS();
-    await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { to_email: email });
-    console.log("Email de bienvenue envoyé :", email);
-  } catch (err) {
-    console.warn("Erreur EmailJS (non bloquant) :", err);
-  }
-}
-
-/* ── Brevo (formulaire embed — aucune clé API exposée) ─────── */
-
-async function ajouterDansBrevo(email) {
-  try {
-    const lang = window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function"
-      ? window.EducaPsyI18n.langue()
-      : "fr";
-    const formData = new FormData();
-    formData.append("EMAIL", email);
-    formData.append("email_address_check", ""); // champ honeypot anti-spam
-    formData.append("locale", lang);
-
-    await fetch(BREVO_FORM_URL, {
-      method: "POST",
-      body: formData,
-      mode: "no-cors" // cross-origin — réponse opaque mais envoi confirmé
-    });
-    console.log("Contact soumis à Brevo :", email);
-  } catch (err) {
-    console.warn("Erreur Brevo (non bloquant) :", err);
-  }
 }
 
 /* ── Widget newsletter (toutes les pages) ─────────────────── */
@@ -82,9 +25,12 @@ function initNewsletter() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    const honeypot = form.querySelector('input[name="_gotcha"]');
+    if (honeypot && honeypot.value.trim()) return;
+
     const email = document.getElementById("newsletter-email").value.trim();
     if (!email) {
-      messageZone.innerHTML = `<div class="formulaire-message erreur">${t("champs_obligatoires")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("champs_obligatoires"))}</div>`;
       return;
     }
 
@@ -101,17 +47,14 @@ function initNewsletter() {
         await setDoc(docRef, { email, date: Timestamp.now(), actif: true });
       }
 
-      // 2. Email de bienvenue
-      await envoyerEmailBienvenue(email);
-
-      // 3. Brevo
-      await ajouterDansBrevo(email);
+      // 2. Email de bienvenue + Brevo en parallèle
+      await notifierInscriptionNewsletter(email);
 
       form.reset();
-      messageZone.innerHTML = `<div class="formulaire-message succes">${t("newsletter_succes")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message succes">${echapperHTML(t("newsletter_succes"))}</div>`;
     } catch (err) {
       console.error("Erreur newsletter :", err);
-      messageZone.innerHTML = `<div class="formulaire-message erreur">${t("contact_erreur")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("contact_erreur"))}</div>`;
     } finally {
       bouton.disabled = false;
     }
@@ -131,7 +74,7 @@ function initDesabonnement() {
     e.preventDefault();
     const email = document.getElementById("desabo-email").value.trim();
     if (!email) {
-      messageZone.innerHTML = `<div class="formulaire-message erreur">${t("champs_obligatoires")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("champs_obligatoires"))}</div>`;
       return;
     }
 
@@ -157,15 +100,15 @@ function initDesabonnement() {
       const lienAbo = `/abonnement.html?email=${encodeURIComponent(email)}${lang !== "fr" ? `&lang=${encodeURIComponent(lang)}` : ""}`;
       messageZone.innerHTML = `
         <div class="formulaire-message succes">
-          ${t("desabo_succes")}<br>
+          ${echapperHTML(t("desabo_succes"))}<br>
           <small style="margin-top:0.5rem;display:block;">
-            ${t("desabo_reabonner_texte")}
-            <a href="${lienAbo}" style="color:inherit;font-weight:600;">${t("desabo_reabonner_lien")}</a>.
+            ${echapperHTML(t("desabo_reabonner_texte"))}
+            <a href="${echapperHTML(lienAbo)}" style="color:inherit;font-weight:600;">${echapperHTML(t("desabo_reabonner_lien"))}</a>.
           </small>
         </div>`;
     } catch (err) {
       console.error("Erreur désabonnement :", err);
-      messageZone.innerHTML = `<div class="formulaire-message erreur">${t("desabo_erreur")}</div>`;
+      messageZone.innerHTML = `<div class="formulaire-message erreur">${echapperHTML(t("desabo_erreur"))}</div>`;
     } finally {
       bouton.disabled = false;
     }
@@ -178,4 +121,3 @@ document.addEventListener("DOMContentLoaded", () => {
   initNewsletter();
   initDesabonnement();
 });
-
