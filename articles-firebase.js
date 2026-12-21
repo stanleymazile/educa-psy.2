@@ -732,7 +732,7 @@ const ARTICLES_PUBLIES_LOCAUX = [
     auteur: "Stanley Mazile",
     date: "2026-12-10T12:00:00.000Z",
     dateModif: "2026-12-10T12:00:00.000Z",
-    image: "images/stress-couverture.png",
+    image: "images/stress-couverture.webp",
     imageWidth: 1080,
     imageHeight: 1350,
     imageAlt: "Affiche : 6 réflexes pour mieux gérer son stress",
@@ -742,36 +742,36 @@ const ARTICLES_PUBLIES_LOCAUX = [
     contenu: [
       "Le stress fait partie de la vie, mais il se gère. Voici 6 réflexes simples et concrets, à essayer dès aujourd'hui.",
       "## 1. Respirer lentement",
-      "![Réflexe 1 : respirer lentement](images/stress-01-respirer.png)",
+      "![Réflexe 1 : respirer lentement](images/stress-01-respirer.webp)",
       "**En bref :** Ralentir la respiration, avec une expiration plus longue que l'inspiration, aide le corps à sortir du mode alerte.",
       "**Exemple :** Avant une réunion ou un examen : inspirez 4 secondes, expirez 6 secondes, cinq fois de suite.",
       "**Réflexe :** Expirez plus longtemps que vous n'inspirez.",
       "## 2. Nommer ce que l'on ressent",
-      "![Réflexe 2 : nommer ce que l'on ressent](images/stress-02-nommer.png)",
+      "![Réflexe 2 : nommer ce que l'on ressent](images/stress-02-nommer.webp)",
       "**En bref :** Mettre des mots sur une émotion aide à prendre du recul et à mieux la gérer.",
       "**Exemple :** « Je suis anxieux parce que demain est important » plutôt que « tout va mal ».",
       "**Réflexe :** Dites-le à voix haute ou écrivez-le.",
       "## 3. Bouger son corps",
-      "![Réflexe 3 : bouger son corps](images/stress-03-bouger.png)",
+      "![Réflexe 3 : bouger son corps](images/stress-03-bouger.webp)",
       "**En bref :** Marcher ou s'étirer aide à relâcher les tensions accumulées dans le corps pendant les moments de stress.",
       "**Exemple :** Dix minutes de marche entre deux tâches, ou quelques étirements au réveil.",
       "**Réflexe :** Un peu chaque jour vaut mieux qu'un grand effort rare.",
       "## 4. Protéger son sommeil",
-      "![Réflexe 4 : protéger son sommeil](images/stress-04-sommeil.png)",
+      "![Réflexe 4 : protéger son sommeil](images/stress-04-sommeil.webp)",
       "**En bref :** Dormir trop peu rend plus irritable et plus sensible au stress de la journée suivante.",
       "**Exemple :** Se coucher à heure régulière et laisser le téléphone loin du lit.",
       "**Réflexe :** Gardez des horaires de sommeil réguliers.",
       "## 5. Découper les problèmes",
-      "![Réflexe 5 : découper les problèmes](images/stress-05-decouper.png)",
+      "![Réflexe 5 : découper les problèmes](images/stress-05-decouper.webp)",
       "**En bref :** Un gros problème paraît moins écrasant lorsqu'on le divise en petites étapes réalisables.",
       "**Exemple :** Lister trois actions pour aujourd'hui plutôt que trente pour la semaine.",
       "**Réflexe :** Une seule chose à la fois.",
       "## 6. En parler à quelqu'un",
-      "![Réflexe 6 : en parler à quelqu'un](images/stress-06-parler.png)",
+      "![Réflexe 6 : en parler à quelqu'un](images/stress-06-parler.webp)",
       "**En bref :** Partager ses difficultés avec un proche de confiance ou un professionnel allège la charge mentale.",
       "**Exemple :** Appeler un ami de confiance, ou consulter un psychologue si la détresse dure.",
       "**Réflexe :** Demander de l'aide est une force.",
-      "![Educa-Psy : prenez soin de votre esprit — contacts](images/stress-07-contact.png)",
+      "![Educa-Psy : prenez soin de votre esprit — contacts](images/stress-07-contact.webp)",
       "*Ces conseils sont généraux et ne remplacent pas l'avis d'un professionnel de la santé.*"
     ]
   },
@@ -783,7 +783,7 @@ const ARTICLES_PUBLIES_LOCAUX = [
     auteur: "Stanley Mazile",
     date: "2026-12-10T12:00:00.000Z",
     dateModif: "2026-12-10T12:00:00.000Z",
-    image: "images/education-01-couverture.png",
+    image: "images/education-01-couverture.webp",
     imageWidth: 1080,
     imageHeight: 1350,
     imageAlt: "Affiche : 6 habitudes pour aider votre enfant à mieux apprendre",
@@ -793,36 +793,36 @@ const ARTICLES_PUBLIES_LOCAUX = [
     contenu: [
       "Parents, enseignants : de petits gestes qui comptent. Voici 6 habitudes simples pour aider votre enfant à mieux apprendre.",
       "## 1. Une routine d'étude",
-      "![Habitude 1 : une routine d'étude](images/education-02-routine-d-etude.png)",
+      "![Habitude 1 : une routine d'étude](images/education-02-routine-d-etude.webp)",
       "**En bref :** Un horaire régulier rassure l'enfant et l'aide à prendre l'habitude de travailler.",
       "**Exemple :** Même heure chaque soir, 30 minutes sans distraction, avec une courte pause.",
       "**Réflexe :** La régularité compte plus que la durée.",
       "## 2. Féliciter l'effort",
-      "![Habitude 2 : féliciter l'effort](images/education-03-feliciter-l-effort.png)",
+      "![Habitude 2 : féliciter l'effort](images/education-03-feliciter-l-effort.webp)",
       "**En bref :** Valoriser l'effort, et pas seulement la note, nourrit la motivation et la confiance en soi.",
       "**Exemple :** « Tu as bien persévéré sur ce problème » plutôt que seulement « Bravo, 18/20 ».",
       "**Réflexe :** Louez le travail, pas seulement le résultat.",
       "## 3. Lire ensemble",
-      "![Habitude 3 : lire ensemble](images/education-04-lire-ensemble.png)",
+      "![Habitude 3 : lire ensemble](images/education-04-lire-ensemble.webp)",
       "**En bref :** La lecture partagée enrichit le vocabulaire et donne le goût d'apprendre.",
       "**Exemple :** Quinze minutes de lecture avant le coucher, en alternant les pages.",
       "**Réflexe :** Demandez-lui de raconter ce qu'il a lu.",
       "## 4. Un coin calme",
-      "![Habitude 4 : un coin calme](images/education-05-coin-calme.png)",
+      "![Habitude 4 : un coin calme](images/education-05-coin-calme.webp)",
       "**En bref :** Un espace dédié, bien éclairé et peu bruyant, aide l'enfant à se concentrer.",
       "**Exemple :** Une table, de la lumière, les cahiers à portée de main et le téléphone loin.",
       "**Réflexe :** Peu de bruit, peu d'écrans.",
       "## 5. Écouter les difficultés",
-      "![Habitude 5 : écouter les difficultés](images/education-06-ecouter.png)",
+      "![Habitude 5 : écouter les difficultés](images/education-06-ecouter.webp)",
       "**En bref :** Quand un enfant peine, il y a souvent une raison : fatigue, peur de se tromper, besoin d'aide.",
       "**Exemple :** Demander « Qu'est-ce qui est difficile pour toi ? » avant de gronder.",
       "**Réflexe :** Comprendre avant de corriger.",
       "## 6. Dialoguer avec l'école",
-      "![Habitude 6 : dialoguer avec l'école](images/education-07-ecole.png)",
+      "![Habitude 6 : dialoguer avec l'école](images/education-07-ecole.webp)",
       "**En bref :** Parents et enseignants se complètent : l'enfant progresse mieux quand ils communiquent.",
       "**Exemple :** Rencontrer l'enseignant régulièrement, pas seulement en cas de problème.",
       "**Réflexe :** Une équipe autour de l'enfant.",
-      "![Educa-Psy : accompagnons chaque enfant — contacts](images/education-08-contact.png)",
+      "![Educa-Psy : accompagnons chaque enfant — contacts](images/education-08-contact.webp)",
       "*Les prestations et modalités sont à confirmer avec l'équipe selon le contexte.*"
     ]
   }
@@ -901,9 +901,11 @@ function formaterCarousel(texte) {
   const id = `carousel-${compteurCarousel++}`;
   const slides = images.map((img, i) => {
     const estSvg = /\.svg(?:[?#].*)?$/i.test(img.url);
+    const src = echapperHTML(absolutiserSrcImage(img.url));
+    const alt = echapperHTML(img.alt);
     return `<div class="carousel-slide ${i === 0 ? "active" : ""}">
-       <img src="${absolutiserSrcImage(img.url)}" alt="${img.alt}" loading="lazy" onerror="this.onerror=null;this.src='/images/logo.webp'">
-       ${!estSvg && img.alt ? `<figcaption class="carousel-caption">${img.alt}</figcaption>` : ""}
+       <img src="${src}" alt="${alt}" loading="lazy" onerror="this.onerror=null;this.src='/images/logo.webp'">
+       ${!estSvg && img.alt ? `<figcaption class="carousel-caption">${alt}</figcaption>` : ""}
      </div>`;
   }).join("");
   const dots = images.length > 1 ? images.map((_, i) =>
@@ -986,7 +988,7 @@ function parserSources(texte) {
 
   if (liens.length > 0) {
     const itemsHtml = liens.map(l =>
-      `<li><a href="${l.url}" target="_blank" rel="noopener" class="source-link"><span class="source-icon">↗</span><span class="source-text">${l.titre}</span></a></li>`
+      `<li><a href="${echapperHTML(l.url)}" target="_blank" rel="noopener" class="source-link"><span class="source-icon">↗</span><span class="source-text">${echapperHTML(l.titre)}</span></a></li>`
     ).join("");
     return `
       <div class="article-sources-box">
@@ -1029,11 +1031,13 @@ function formaterEnrichissementsEnLigne(texte) {
       const estSvg = /\.svg(?:[?#].*)?$/i.test(url);
       const figCls = estSvg ? "article-inline-figure article-svg-figure" : "article-inline-figure";
       const imgCls = estSvg ? "article-inline-image article-inline-svg" : "article-inline-image";
-      const legende = !estSvg && alt ? `<figcaption class="article-inline-caption">${alt}</figcaption>` : "";
-      return proteger(`<figure class="${figCls}"><img src="${absolutiserSrcImage(url)}" alt="${alt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='/images/logo.webp'">${legende}</figure>`);
+      const safeAlt = echapperHTML(alt);
+      const safeSrc = echapperHTML(absolutiserSrcImage(url));
+      const legende = !estSvg && alt ? `<figcaption class="article-inline-caption">${safeAlt}</figcaption>` : "";
+      return proteger(`<figure class="${figCls}"><img src="${safeSrc}" alt="${safeAlt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='/images/logo.webp'">${legende}</figure>`);
     })
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) =>
-      proteger(`<a href="${url}" target="_blank" rel="noopener" class="article-link">${label} <span class="ext-icon" aria-hidden="true">↗</span></a>`)
+      proteger(`<a href="${echapperHTML(url)}" target="_blank" rel="noopener" class="article-link">${echapperHTML(label)} <span class="ext-icon" aria-hidden="true">↗</span></a>`)
     )
     .replace(/\*\*\s*([^*]+?)\s*\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^\*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>')
@@ -1087,7 +1091,7 @@ function rendreContenuArticle(contenu) {
       const match = t.match(/!\[youtube\]\((https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([^\s)]+))\)/);
       if (match && match[2]) {
         const cleanId = match[2].split("?")[0].split("&")[0];
-        blocs.push(`<div class="video-container"><iframe src="https://www.youtube-nocookie.com/embed/${cleanId}" title="Vidéo YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`);
+        if (/^[a-zA-Z0-9_-]{6,20}$/.test(cleanId)) blocs.push(`<div class="video-container"><iframe src="https://www.youtube-nocookie.com/embed/${cleanId}" title="Vidéo YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`);
       }
       continue;
     }
@@ -1101,8 +1105,10 @@ function rendreContenuArticle(contenu) {
       const estSvg = /\.svg(?:[?#].*)?$/i.test(url);
       const figCls = estSvg ? "article-inline-figure article-svg-figure" : "article-inline-figure";
       const imgCls = estSvg ? "article-inline-image article-inline-svg" : "article-inline-image";
-      const legende = !estSvg && alt ? `<figcaption class="article-inline-caption">${alt}</figcaption>` : "";
-      blocs.push(`<figure class="${figCls}"><img src="${absolutiserSrcImage(url)}" alt="${alt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='/images/logo.webp'">${legende}</figure>`);
+      const safeAlt = echapperHTML(alt);
+      const safeSrc = echapperHTML(absolutiserSrcImage(url));
+      const legende = !estSvg && alt ? `<figcaption class="article-inline-caption">${safeAlt}</figcaption>` : "";
+      blocs.push(`<figure class="${figCls}"><img src="${safeSrc}" alt="${safeAlt}" loading="lazy" class="${imgCls}" onerror="this.onerror=null;this.src='/images/logo.webp'">${legende}</figure>`);
       continue;
     }
 

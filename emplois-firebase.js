@@ -61,6 +61,13 @@ function echapperHTML(texte) {
   return div.innerHTML;
 }
 
+function securiserUrl(url) {
+  const brut = String(url || "").trim();
+  if (!brut) return "";
+  if (/^(https?:\/\/|\/(?!\/)|\.\/)/i.test(brut)) return echapperHTML(brut);
+  return "";
+}
+
 function langActuelle() {
   if (window.EducaPsyI18n && typeof window.EducaPsyI18n.langue === "function") {
     return window.EducaPsyI18n.langue();
@@ -311,8 +318,8 @@ function carteEmploiHTML(o, compact = false) {
       <div class="job-card-footer">
         <a href="${echapperHTML(url)}" class="see-all">${echapperHTML(lireSuite)}</a>
         <div class="job-card-liens">
-          ${o.pdfUrl ? `<a href="${echapperHTML(o.pdfUrl)}" target="_blank" rel="noopener" class="see-all">📄 PDF</a>` : ""}
-          ${o.lien ? `<a href="${echapperHTML(o.lien)}" target="_blank" rel="noopener" class="see-all">Source ↗</a>` : ""}
+          ${o.pdfUrl ? `<a href="${securiserUrl(o.pdfUrl)}" target="_blank" rel="noopener" class="see-all">📄 PDF</a>` : ""}
+          ${o.lien ? `<a href="${securiserUrl(o.lien)}" target="_blank" rel="noopener" class="see-all">Source ↗</a>` : ""}
         </div>
       </div>
     </article>`;
@@ -687,8 +694,8 @@ async function initEmploiDetailPage() {
 
   const actionsHtml = (item.lien || item.pdfUrl) ? `
     <div class="emploi-actions">
-      ${item.lien ? `<a href="${echapperHTML(item.lien)}" target="_blank" rel="noopener" class="btn btn-primary">${echapperHTML(t("en_savoir_plus", "En savoir plus ↗"))}</a>` : ""}
-      ${item.pdfUrl ? `<a href="${echapperHTML(item.pdfUrl)}" target="_blank" rel="noopener" class="btn btn-outline">📄 ${echapperHTML(item.pdfNom || t("telecharger_pdf", "Télécharger le PDF"))}</a>` : ""}
+      ${item.lien ? `<a href="${securiserUrl(item.lien)}" target="_blank" rel="noopener" class="btn btn-primary">${echapperHTML(t("en_savoir_plus", "En savoir plus ↗"))}</a>` : ""}
+      ${item.pdfUrl ? `<a href="${securiserUrl(item.pdfUrl)}" target="_blank" rel="noopener" class="btn btn-outline">📄 ${echapperHTML(item.pdfNom || t("telecharger_pdf", "Télécharger le PDF"))}</a>` : ""}
     </div>` : "";
 
   const imageHeroSrc = absolutiserSrc(item.image);

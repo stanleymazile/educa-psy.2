@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Règles de sécurité Firebase Storage pour Educa-Psy.
+// À relire puis déployer avec : firebase deploy --only storage
+service firebase.storage {
+  match /b/{bucket}/o {
+    function estAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['stanleymazile@gmail.com'];
+    }
+
+    // Lecture publique des médias publiés, envoi/suppression réservés à l'admin
+    // avec restriction de type et taille (10 Mo max).
+    match /{allPaths=**} {
+      allow read: if true;
+      allow write: if estAdmin()
+        && request.resource != null
+        && request.resource.size < 10 * 1024 * 1024
+        && (
+          request.resource.contentType.matches('image/.*')
+          || request.resource.contentType == 'application/pdf'
+        );
+      allow delete: if estAdmin();
+    }
+  }
+}

@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// Règles de sécurité Firestore pour Educa-Psy.
+// À relire puis déployer avec : firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['stanleymazile@gmail.com'];
+    }
+
+    // Contenu public (articles et rubriques) : lecture ouverte, écriture admin uniquement
+    match /articles/{articleId} {
+      allow read: if true;
+      allow write: if estAdmin();
+    }
+
+    match /emplois/{emploiId} {
+      allow read: if true;
+      allow write: if estAdmin();
+    }
+
+    // Formulaire de contact : création publique validée, lecture/gestion admin uniquement
+    match /messages/{messageId} {
+      allow create: if request.resource.data.keys().hasAll(['nom', 'email', 'message', 'date', 'lu'])
+        && request.resource.data.nom is string
+        && request.resource.data.nom.size() > 0 && request.resource.data.nom.size() <= 120
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 3 && request.resource.data.email.size() <= 200
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 5000
+        && request.resource.data.lu == false;
+      allow read, update, delete: if estAdmin();
+    }
+
+    // Newsletter :
+    // - Interdit de lister tous les abonnés (list réservé à l'admin).
+    // - Recommandation : à terme, déplacer la vérification/désinscription derrière
+    //   une Cloud Function avec jeton par e-mail afin de supprimer get/update publics.
+    match /newsletter/{emailId} {
+      allow list: if estAdmin();
+      allow get: if true;
+      allow create: if request.resource.data.keys().hasAll(['email', 'date', 'actif'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() > 3 && request.resource.data.email.size() <= 200
+        && request.resource.data.actif is bool;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['actif', 'date'])
+        && request.resource.data.actif is bool;
+      allow delete: if estAdmin();
+    }
+
+    // Refus par défaut pour toute autre collection
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -49,6 +49,13 @@ function echapperHTML(texte) {
   return div.innerHTML;
 }
 
+function securiserUrl(url) {
+  const brut = String(url || "").trim();
+  if (!brut) return "";
+  if (/^(https?:\/\/|\/(?!\/)|\.\/)/i.test(brut)) return echapperHTML(brut);
+  return "";
+}
+
 /* ---------- Gestionnaire de Thème Admin ---------- */
 
 function initThemeAdmin() {
@@ -239,7 +246,7 @@ function remplirFormArticle(a) {
   const elApercu = document.getElementById("article-image-actuelle");
   if (elApercu) {
     elApercu.innerHTML = a.image
-      ? `<div class="admin-apercu-actuel"><img src="${a.image}" alt=""><span>Image actuelle — un nouvel envoi la remplacera</span></div>`
+      ? `<div class="admin-apercu-actuel"><img src="${securiserUrl(a.image)}" alt=""><span>Image actuelle — un nouvel envoi la remplacera</span></div>`
       : "";
   }
 
@@ -262,8 +269,8 @@ async function rafraichirListeArticles() {
           <div class="admin-liste-item-meta">${echapperHTML(normaliserCategorieArticle(a.categorie))} · ${formaterDateAffichage(a.date)}${a.aLaUne ? " · À la une" : ""}${LANGUES.filter(lg => a[`titre_${lg}`]).map(lg => ` · ${lg.toUpperCase()}✓`).join("")}</div>
         </div>
         <div class="admin-liste-actions">
-          <button type="button" data-id="${a.id}" class="btn-modif-art">Modifier</button>
-          <button type="button" data-id="${a.id}" class="supprimer btn-suppr-art">Supprimer</button>
+          <button type="button" data-id="${echapperHTML(a.id)}" class="btn-modif-art">Modifier</button>
+          <button type="button" data-id="${echapperHTML(a.id)}" class="supprimer btn-suppr-art">Supprimer</button>
         </div>
       </div>`).join("") || `<p class="empty-msg">Aucun article pour le moment.</p>`;
 
@@ -273,7 +280,7 @@ async function rafraichirListeArticles() {
       b.addEventListener("click", () => supprimerArticle(b.dataset.id)));
   } catch (err) {
     console.error("Erreur chargement articles :", err);
-    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${err.message}</p>`;
+    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${echapperHTML(err.message)}</p>`;
   }
 }
 
@@ -360,7 +367,7 @@ async function enregistrerArticle(e) {
     await rafraichirListeArticles();
   } catch (err) {
     console.error("Erreur enregistrement article :", err);
-    if (messageZone) messageZone.innerHTML = `<div class="formulaire-message erreur">Erreur : ${err.message}</div>`;
+    if (messageZone) messageZone.innerHTML = `<div class="formulaire-message erreur">Erreur : ${echapperHTML(err.message)}</div>`;
   } finally {
     if (bouton) bouton.disabled = false;
   }
@@ -524,8 +531,8 @@ async function rafraichirListeEmplois() {
           <div class="admin-liste-item-meta">${echapperHTML(o.type === "Savoir" || !o.type ? "Bon à savoir" : o.type)}${o.organisation ? " · " + echapperHTML(o.organisation) : ""}${o.lieu ? " · " + echapperHTML(o.lieu) : ""} · ${formaterDateAffichage(o.datePublication)}</div>
         </div>
         <div class="admin-liste-actions">
-          <button type="button" data-id="${o.id}" class="btn-modif-emp">Modifier</button>
-          <button type="button" data-id="${o.id}" class="supprimer btn-suppr-emp">Supprimer</button>
+          <button type="button" data-id="${echapperHTML(o.id)}" class="btn-modif-emp">Modifier</button>
+          <button type="button" data-id="${echapperHTML(o.id)}" class="supprimer btn-suppr-emp">Supprimer</button>
         </div>
       </div>`).join("") || `<p class="empty-msg">Aucune fiche Rubriques pour le moment.</p>`;
 
@@ -535,7 +542,7 @@ async function rafraichirListeEmplois() {
       b.addEventListener("click", () => supprimerEmploi(b.dataset.id)));
   } catch (err) {
     console.error("Erreur chargement Rubriques :", err);
-    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${err.message}</p>`;
+    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${echapperHTML(err.message)}</p>`;
   }
 }
 
@@ -628,7 +635,7 @@ async function enregistrerEmploi(e) {
     await rafraichirListeEmplois();
   } catch (err) {
     console.error("Erreur enregistrement Rubriques :", err);
-    if (messageZone) messageZone.innerHTML = `<div class="formulaire-message erreur">Erreur : ${err.message}</div>`;
+    if (messageZone) messageZone.innerHTML = `<div class="formulaire-message erreur">Erreur : ${echapperHTML(err.message)}</div>`;
   } finally {
     if (bouton) bouton.disabled = false;
   }
@@ -649,8 +656,8 @@ async function rafraichirMessages() {
         ? `<span class="msg-badge repondu">Répondu${m.dateReponse ? " le " + formaterDateAffichage(m.dateReponse) : ""}</span>`
         : (m.lu ? `<span class="msg-badge lu">Lu</span>` : `<span class="msg-badge attente">En attente</span>`);
       const boutons = [];
-      if (!m.repondu) boutons.push(`<button type="button" class="util-btn" data-action="repondu" data-id="${m.id}">Marquer comme répondu</button>`);
-      if (!m.lu && !m.repondu) boutons.push(`<button type="button" class="util-btn" data-action="lu" data-id="${m.id}">Marquer comme lu</button>`);
+      if (!m.repondu) boutons.push(`<button type="button" class="util-btn" data-action="repondu" data-id="${echapperHTML(m.id)}">Marquer comme répondu</button>`);
+      if (!m.lu && !m.repondu) boutons.push(`<button type="button" class="util-btn" data-action="lu" data-id="${echapperHTML(m.id)}">Marquer comme lu</button>`);
       return `
       <div class="admin-liste-item">
         <div>
@@ -663,7 +670,7 @@ async function rafraichirMessages() {
     }).join("") || `<p class="empty-msg">Aucun message.</p>`;
   } catch (err) {
     console.error("Erreur chargement messages :", err);
-    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${err.message}</p>`;
+    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${echapperHTML(err.message)}</p>`;
   }
 }
 
@@ -719,7 +726,7 @@ async function rafraichirNewsletter() {
       || `<p class="empty-msg">Aucun abonné actif.</p>`);
   } catch (err) {
     console.error("Erreur chargement newsletter :", err);
-    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${err.message}</p>`;
+    zone.innerHTML = `<p class="empty-msg">Erreur de chargement : ${echapperHTML(err.message)}</p>`;
   }
 }
 

@@ -3,7 +3,7 @@
   "name": "Educa-Psy — Éducation et Psychologie",
   "short_name": "Educa-Psy",
   "description": "Actualités et ressources en éducation et psychologie.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#FAF6ED",
